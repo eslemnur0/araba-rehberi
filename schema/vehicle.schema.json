@@ -1,0 +1,667 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eslemnur0.github.io/araba-rehberi/schema/vehicle.schema.json",
+  "title": "Araba Rehberi Doğrulanmış Araç Veri Şeması",
+  "description": "Her kasa, motor-şanzıman, paket-yıl, 3 kademeli kronik/bakım/geri çağırma ve piyasa tarifesi kaydı için alan bazlı kaynak ve güven (provenance) üst verisi zorunlu sıkı şema.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "ttl_policy_days",
+    "market_config",
+    "generations",
+    "powertrains",
+    "trims",
+    "issues"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "generated_at": {
+      "$ref": "#/$defs/isoDate"
+    },
+    "ttl_policy_days": {
+      "type": "object",
+      "required": ["EPDK", "TSB", "GIB", "TNB", "OEM_TR_PDF", "ADAC", "SPRITMONITOR", "RAPEX", "SERVICE_TR"],
+      "additionalProperties": false,
+      "properties": {
+        "EPDK": { "type": "integer", "const": 7 },
+        "TSB": { "type": "integer", "const": 35 },
+        "GIB": { "type": "integer", "const": 365 },
+        "TNB": { "type": "integer", "const": 365 },
+        "OEM_TR_PDF": { "type": "integer", "minimum": 14, "maximum": 90 },
+        "ADAC": { "type": "integer", "minimum": 90, "maximum": 730 },
+        "SPRITMONITOR": { "type": "integer", "minimum": 30, "maximum": 365 },
+        "RAPEX": { "type": "integer", "minimum": 14, "maximum": 90 },
+        "SERVICE_TR": { "type": "integer", "minimum": 30, "maximum": 365 }
+      }
+    },
+    "market_config": {
+      "$ref": "#/$defs/marketConfig"
+    },
+    "generations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/generation" }
+    },
+    "powertrains": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/powertrain" }
+    },
+    "trims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/trimYear" }
+    },
+    "issues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issueCatalogEntry" }
+    }
+  },
+  "$defs": {
+    "isoDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "OEM_TR_PDF",
+        "TSB",
+        "GIB",
+        "EPDK",
+        "TNB",
+        "ADAC",
+        "SPRITMONITOR",
+        "RAPEX",
+        "SERVICE_TR"
+      ]
+    },
+    "sourceRef": {
+      "type": "object",
+      "required": ["source_name", "source_type", "ref", "fetched_at"],
+      "additionalProperties": false,
+      "properties": {
+        "source_name": { "type": "string", "minLength": 2 },
+        "source_type": { "$ref": "#/$defs/sourceType" },
+        "ref": { "type": "string", "minLength": 2 },
+        "fetched_at": { "$ref": "#/$defs/isoDate" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["status", "sources", "verified_at", "ttl_days"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["VERIFIED", "SINGLE_SOURCE", "CONFLICT", "NEEDS_VERIFY"]
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceRef" }
+        },
+        "verified_at": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$"
+        },
+        "ttl_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "trackedNumber": {
+      "type": "object",
+      "required": ["value", "provenance"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": ["number", "null"], "minimum": 0 },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "trackedString": {
+      "type": "object",
+      "required": ["value", "provenance"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "marketConfig": {
+      "type": "object",
+      "required": ["fuel_prices_tl", "mtv_2027_estimate", "tsb_snapshot", "tnb_transfer_fee"],
+      "additionalProperties": false,
+      "properties": {
+        "fuel_prices_tl": {
+          "type": "object",
+          "required": ["B", "D", "L", "E", "city", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "B": { "type": "number", "minimum": 1, "maximum": 500 },
+            "D": { "type": "number", "minimum": 1, "maximum": 500 },
+            "L": { "type": "number", "minimum": 1, "maximum": 500 },
+            "E": { "type": "number", "minimum": 0.5, "maximum": 100 },
+            "city": { "type": "string", "minLength": 2 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "mtv_2027_estimate": {
+          "type": "object",
+          "required": ["ydo_percent", "ev_discount_ratio", "base_tariff_year", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "ydo_percent": { "type": "number", "minimum": 0, "maximum": 200 },
+            "ev_discount_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+            "base_tariff_year": { "type": "integer", "minimum": 2020, "maximum": 2035 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "tsb_snapshot": {
+          "type": "object",
+          "required": ["period_label", "package_count", "brand_count", "model_count", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "period_label": { "type": "string", "minLength": 3 },
+            "package_count": { "type": "integer", "minimum": 1 },
+            "brand_count": { "type": "integer", "minimum": 1 },
+            "model_count": { "type": "integer", "minimum": 1 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "tnb_transfer_fee": {
+          "type": "object",
+          "required": ["proportional_rate_per_thousand", "min_fee_tl", "base_year", "law_ref", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "proportional_rate_per_thousand": { "type": "number", "minimum": 0, "maximum": 100 },
+            "min_fee_tl": { "type": "integer", "minimum": 100, "maximum": 100000 },
+            "base_year": { "type": "integer", "minimum": 2020, "maximum": 2035 },
+            "law_ref": { "type": "string", "minLength": 3 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "required": [
+        "generation_id",
+        "brand",
+        "model",
+        "chassis_code",
+        "display_name",
+        "tr_sale_years",
+        "facelift_years",
+        "dimensions_mm",
+        "entry_type",
+        "trunk_liters",
+        "fuel_tank_liters",
+        "rear_suspension",
+        "euro_ncap",
+        "pros",
+        "cons",
+        "photo_map",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "generation_id": { "type": "string", "minLength": 3 },
+        "brand": { "type": "string", "minLength": 2 },
+        "model": { "type": "string", "minLength": 1 },
+        "chassis_code": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string", "minLength": 1 },
+        "tr_sale_years": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1995, "maximum": 2030 }
+        },
+        "facelift_years": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1995, "maximum": 2030 }
+        },
+        "dimensions_mm": {
+          "type": "object",
+          "required": ["length", "width", "height", "wheelbase", "ground_clearance"],
+          "additionalProperties": false,
+          "properties": {
+            "length": { "$ref": "#/$defs/trackedNumber" },
+            "width": { "$ref": "#/$defs/trackedNumber" },
+            "height": { "$ref": "#/$defs/trackedNumber" },
+            "wheelbase": { "$ref": "#/$defs/trackedNumber" },
+            "ground_clearance": { "$ref": "#/$defs/trackedNumber" }
+          }
+        },
+        "entry_type": {
+          "type": "string",
+          "enum": ["Alçak", "Orta", "Yüksek SUV"]
+        },
+        "trunk_liters": {
+          "type": "object",
+          "required": ["standard", "standard_max", "folded", "sliding_seat_note", "body_overrides", "powertrain_overrides", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "standard": { "type": ["integer", "null"], "minimum": 0, "maximum": 4000 },
+            "standard_max": { "type": ["integer", "null"], "minimum": 0, "maximum": 4000 },
+            "folded": { "type": ["integer", "null"], "minimum": 0, "maximum": 6000 },
+            "sliding_seat_note": { "type": ["string", "null"] },
+            "body_overrides": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["length_mm", "standard_text"],
+                "additionalProperties": false,
+                "properties": {
+                  "length_mm": { "type": ["integer", "null"], "minimum": 2000, "maximum": 7000 },
+                  "standard_text": { "type": "string" }
+                }
+              }
+            },
+            "powertrain_overrides": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["match_pattern", "years", "trunk_text"],
+                "additionalProperties": false,
+                "properties": {
+                  "match_pattern": { "type": "string" },
+                  "years": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": { "type": "integer", "minimum": 1995, "maximum": 2030 }
+                  },
+                  "length_mm": { "type": ["integer", "null"], "minimum": 2000, "maximum": 7000 },
+                  "trunk_text": { "type": "string" },
+                  "body_code": { "type": ["string", "null"] }
+                }
+              }
+            },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "fuel_tank_liters": {
+          "type": "object",
+          "required": ["min", "max", "raw_text", "is_ev", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": ["number", "null"], "minimum": 10, "maximum": 160 },
+            "max": { "type": ["number", "null"], "minimum": 10, "maximum": 160 },
+            "raw_text": { "type": "string" },
+            "is_ev": { "type": "boolean" },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "rear_suspension": {
+          "type": "object",
+          "required": ["value", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "value": { "type": ["string", "null"], "enum": ["Bağımsız", "Torsiyon", "Karma (motora göre)", null] },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "euro_ncap": {
+          "type": ["object", "null"],
+          "required": ["stars", "test_year", "adult_pct", "child_pct", "vru_pct", "assist_pct", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "stars": { "type": "integer", "minimum": 0, "maximum": 5 },
+            "test_year": { "type": "integer", "minimum": 2005, "maximum": 2030 },
+            "adult_pct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+            "child_pct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+            "vru_pct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+            "assist_pct": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+            "note": { "type": ["string", "null"] },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "pros": { "type": "array", "items": { "type": "string", "minLength": 2 } },
+        "cons": { "type": "array", "items": { "type": "string", "minLength": 2 } },
+        "photo_map": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["years", "gallery_file", "thumb_file", "count"],
+            "additionalProperties": false,
+            "properties": {
+              "years": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": { "type": "integer", "minimum": 1995, "maximum": 2030 }
+              },
+              "gallery_file": { "type": "string", "minLength": 3 },
+              "thumb_file": { "type": "string", "minLength": 3 },
+              "count": { "type": "integer", "minimum": 1 },
+              "note": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "powertrain": {
+      "type": "object",
+      "required": [
+        "powertrain_id",
+        "brand",
+        "model",
+        "years",
+        "display_name",
+        "family_id",
+        "engine_code",
+        "cylinders",
+        "displacement_l",
+        "fuel_subtype",
+        "power",
+        "torque",
+        "timing",
+        "transmission",
+        "curb_weight_kg",
+        "zero_to_hundred_s",
+        "top_speed_kmh",
+        "real_consumption",
+        "lpg_compatibility",
+        "variant_overrides",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "powertrain_id": { "type": "string", "minLength": 3 },
+        "brand": { "type": "string", "minLength": 2 },
+        "model": { "type": "string", "minLength": 1 },
+        "years": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1995, "maximum": 2030 }
+        },
+        "display_name": { "type": "string", "minLength": 2 },
+        "family_id": { "type": ["string", "null"] },
+        "engine_code": { "type": ["string", "null"] },
+        "cylinders": { "type": ["integer", "null"], "minimum": 2, "maximum": 16 },
+        "displacement_l": { "type": ["number", "null"], "minimum": 0.6, "maximum": 7.0 },
+        "fuel_subtype": {
+          "type": "string",
+          "enum": [
+            "Benzin",
+            "Dizel",
+            "Benzin (Hafif hibrit)",
+            "Dizel (Hafif hibrit)",
+            "Tam hibrit",
+            "Şarjlı hibrit",
+            "Benzin + LPG",
+            "Elektrik"
+          ]
+        },
+        "power": {
+          "type": "object",
+          "required": ["hp", "rpm", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "hp": { "type": ["integer", "null"], "minimum": 30, "maximum": 1500 },
+            "rpm": { "type": ["integer", "null"], "minimum": 1000, "maximum": 10000 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "torque": {
+          "type": "object",
+          "required": ["nm", "rpm", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "nm": { "type": ["integer", "null"], "minimum": 50, "maximum": 2000 },
+            "rpm": { "type": ["integer", "null"], "minimum": 500, "maximum": 8000 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "timing": {
+          "type": "object",
+          "required": ["type", "change_km", "change_years", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "type": ["string", "null"], "enum": ["Kayış", "Zincir", "Yağ içinde kayış", "Yok", null] },
+            "change_km": { "type": ["integer", "null"], "minimum": 30000, "maximum": 300000 },
+            "change_years": { "type": ["integer", "null"], "minimum": 3, "maximum": 15 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "transmission": {
+          "type": "object",
+          "required": ["type", "code", "gears", "clutch_type", "oil_change_km", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "type": ["string", "null"] },
+            "code": { "type": ["string", "null"] },
+            "gears": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+            "clutch_type": {
+              "type": ["string", "null"],
+              "enum": ["Islak", "Kuru", "Tork konvertör", "CVT", "e-CVT", "Manuel", "Robotize", "Tek vites", null]
+            },
+            "oil_change_km": { "type": ["integer", "null"], "minimum": 30000, "maximum": 150000 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "curb_weight_kg": {
+          "type": "object",
+          "required": ["min", "max", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": ["integer", "null"], "minimum": 600, "maximum": 3600 },
+            "max": { "type": ["integer", "null"], "minimum": 600, "maximum": 3600 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "zero_to_hundred_s": {
+          "type": "object",
+          "required": ["min", "max", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": ["number", "null"], "minimum": 1.8, "maximum": 30.0 },
+            "max": { "type": ["number", "null"], "minimum": 1.8, "maximum": 30.0 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "top_speed_kmh": { "$ref": "#/$defs/trackedNumber" },
+        "real_consumption": {
+          "type": "object",
+          "required": ["city", "combined", "highway", "unit", "sample_n", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "city": { "type": ["number", "null"], "minimum": 1, "maximum": 40 },
+            "combined": { "type": ["number", "null"], "minimum": 1, "maximum": 35 },
+            "highway": { "type": ["number", "null"], "minimum": 1, "maximum": 35 },
+            "unit": { "type": "string", "enum": ["lt/100km", "kWh/100km"] },
+            "sample_n": { "type": ["integer", "null"], "minimum": 0 },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "lpg_compatibility": {
+          "type": "object",
+          "required": ["compatible", "reason", "provenance"],
+          "additionalProperties": false,
+          "properties": {
+            "compatible": { "type": ["string", "null"], "enum": ["Uygun", "Masraflı / Direkt Enjeksiyon", "Fabrika Çıkışlı", "Uygulanmaz", null] },
+            "reason": { "type": ["string", "null"] },
+            "provenance": { "$ref": "#/$defs/provenance" }
+          }
+        },
+        "variant_overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["match", "reason", "overrides"],
+            "additionalProperties": false,
+            "properties": {
+              "match": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 2 },
+              "overrides": { "type": "object" }
+            }
+          }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "trimYear": {
+      "type": "object",
+      "required": [
+        "trim_id",
+        "brand",
+        "model",
+        "model_year",
+        "trim_name",
+        "rank",
+        "standard_features",
+        "missing_key_features",
+        "tsb_code",
+        "kasko_series",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "trim_id": { "type": "string", "minLength": 3 },
+        "brand": { "type": "string", "minLength": 2 },
+        "model": { "type": "string", "minLength": 1 },
+        "model_year": { "type": "integer", "minimum": 2012, "maximum": 2030 },
+        "trim_name": { "type": "string", "minLength": 1 },
+        "rank": { "type": ["integer", "null"], "minimum": 1, "maximum": 30 },
+        "standard_features": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "missing_key_features": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "tsb_code": { "type": ["string", "null"] },
+        "kasko_series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["year", "value_tl"],
+            "additionalProperties": false,
+            "properties": {
+              "year": { "type": "integer", "minimum": 2012, "maximum": 2030 },
+              "value_tl": { "type": "integer", "minimum": 10000 }
+            }
+          }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "issueItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "tier",
+        "km_range",
+        "age_range",
+        "symptom",
+        "inspection_step",
+        "cost_special_tl",
+        "cost_dealer_tl",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "title": { "type": "string", "minLength": 3 },
+        "tier": {
+          "type": "string",
+          "enum": ["severe_chronic", "known_weakness", "mandatory_maintenance"]
+        },
+        "km_range": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0, "maximum": 500000 }
+        },
+        "age_range": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0, "maximum": 30 }
+        },
+        "symptom": { "type": "string" },
+        "inspection_step": { "type": "string" },
+        "cost_special_tl": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "cost_dealer_tl": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "issueCatalogEntry": {
+      "type": "object",
+      "required": [
+        "entry_id",
+        "scope_type",
+        "brand",
+        "model",
+        "years",
+        "severe_chronic",
+        "known_weakness",
+        "mandatory_maintenance",
+        "exempt_issues",
+        "recalls",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "entry_id": { "type": "string", "minLength": 2 },
+        "scope_type": { "type": "string", "enum": ["chronic_rule", "model_engine_profile"] },
+        "brand": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "years": {
+          "type": ["array", "null"],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1995, "maximum": 2030 }
+        },
+        "severe_chronic": { "type": "array", "items": { "$ref": "#/$defs/issueItem" } },
+        "known_weakness": { "type": "array", "items": { "$ref": "#/$defs/issueItem" } },
+        "mandatory_maintenance": { "type": "array", "items": { "$ref": "#/$defs/issueItem" } },
+        "exempt_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "reason", "provenance"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string", "minLength": 2 },
+              "reason": { "type": "string", "minLength": 4 },
+              "provenance": { "$ref": "#/$defs/provenance" }
+            }
+          }
+        },
+        "recalls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rapex_code", "year", "affected_years", "summary", "free_fix", "provenance"],
+            "additionalProperties": false,
+            "properties": {
+              "rapex_code": { "type": ["string", "null"] },
+              "year": { "type": ["integer", "null"], "minimum": 2005, "maximum": 2030 },
+              "affected_years": { "type": "string" },
+              "summary": { "type": "string", "minLength": 4 },
+              "free_fix": { "type": "boolean" },
+              "provenance": { "$ref": "#/$defs/provenance" }
+            }
+          }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "araba-rehberi",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "node scripts/data-pipeline/ingest_staging.mjs",
+    "audit": "node scripts/data-pipeline/audit_existing_and_staging.mjs",
+    "report": "node scripts/data-pipeline/generate_audit_report.mjs",
+    "promote": "node scripts/data-pipeline/promote_verified.mjs",
+    "promote:strict": "node scripts/data-pipeline/promote_verified.mjs --strict",
+    "pipeline": "node scripts/data-pipeline/run_pipeline.mjs",
+    "pipeline:strict": "node scripts/data-pipeline/run_pipeline.mjs --strict"
+  }
+}

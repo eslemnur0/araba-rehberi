@@ -19,140 +19,263 @@
 @font-face{font-family:"Barlow Semi Condensed";src:url(y-d700x.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:"Barlow Semi Condensed";src:url(y-d700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{--b:1;color-scheme:light dark;--dar:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
---bg:light-dark(#ffffff,#121416);--alt:light-dark(#e9ecee,#23272b);--ink:light-dark(#14171a,#f1f3f4);--soft:light-dark(#4b5359,#b3babf);
---line:light-dark(#aeb5ba,#4a5157);--ana:light-dark(#1b3fa6,#9db7ff);--anaust:light-dark(#ffffff,#0d1530);
---kir:light-dark(#b3141b,#ff8d86);--kirust:light-dark(#ffffff,#2b0a08);--sar:light-dark(#8a5200,#f0b95a);--yes:light-dark(#1d6137,#86cf9f);--guv:env(safe-area-inset-top,0px)}
+--bg:light-dark(#F7F5F0,#141413);--kart:light-dark(#FFFFFF,#1C1C1A);--alt:light-dark(#EFECE5,#262522);--ink:light-dark(#161614,#F4F2EC);--soft:light-dark(#57534E,#B5B0A8);
+--line:light-dark(#E4E0D8,#35332E);--ana:light-dark(#1D4ED8,#93B4FF);--anaust:light-dark(#FFFFFF,#0B142C);
+--kir:light-dark(#B91C1C,#FCA5A5);--kir-bg:light-dark(#FEF2F2,#2B1111);--kirust:light-dark(#FFFFFF,#2B0A08);
+--sar:light-dark(#B45309,#FCD34D);--sar-bg:light-dark(#FEF3C7,#2B200B);
+--yes:light-dark(#166534,#86EFAC);--yes-bg:light-dark(#ECFDF3,#102619);--yesust:light-dark(#FFFFFF,#072212);
+--guv:env(safe-area-inset-top,0px)}
 :root.buyuk{--b:1.18}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}html,body{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 calc(17px*var(--b))/1.5 Barlow,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0 0 auto;height:var(--guv);background:#14171a;z-index:8}
-main{max-width:720px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) calc(150px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-h1,h2,h3,.num,.btn,.sek,.tab,.fy,.cv,.kare dd,.dl dd{font-family:var(--dar);font-variant-numeric:tabular-nums}
-h1{font-size:calc(34px*var(--b));line-height:1.1;font-weight:700;margin:0;text-wrap:balance;outline:0}
-h2{font-size:calc(23px*var(--b));line-height:1.2;font-weight:700;margin:38px 0 12px;padding-top:9px;border-top:2px solid var(--ink);text-wrap:balance}
-h3{font-size:calc(20px*var(--b));line-height:1.25;font-weight:700;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 calc(16.5px*var(--b))/1.52 Barlow,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--guv);background:#161614;z-index:8}
+main{max-width:720px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) calc(156px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2,h3,.num,.btn,.sek,.tab,.fy,.cv,.kare dd,.dl dd,.dam,.kd-r,.trc-num,.ml-top b,.tl-pay b,.cmp-delta{font-family:var(--dar);font-variant-numeric:tabular-nums}
+h1{font-size:calc(33px*var(--b));line-height:1.1;font-weight:700;margin:0;text-wrap:balance;outline:0}
+h2{font-size:calc(22px*var(--b));line-height:1.22;font-weight:700;margin:34px 0 12px;padding-top:10px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:calc(19px*var(--b));line-height:1.25;font-weight:700;margin:0}
 p{margin:8px 0}a{color:var(--ana);text-underline-offset:3px}b{font-weight:700}
-.s{color:var(--soft);font-size:calc(17px*var(--b))}.k{font-size:calc(16px*var(--b));color:var(--soft)}
+.s{color:var(--soft);font-size:calc(16px*var(--b))}.k{font-size:calc(14.5px*var(--b));color:var(--soft);line-height:1.45}
 [hidden]{display:none!important}
 button,select,input,textarea{font:inherit;color:inherit;border-radius:0;-webkit-appearance:none;appearance:none}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ana);outline-offset:2px}
 
 /* Başlıklar */
 .ust{padding:calc(16px + var(--guv)) 0 2px}.ust p{color:var(--soft);margin:6px 0 0}
-/* Geri, başparmağın altında: alt çubuğun hemen üstünde */
-.geri{position:fixed;z-index:4;left:max(0px,calc(50vw - 360px));bottom:calc(66px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;min-height:54px;padding:0 20px 0 16px;font:700 calc(19px*var(--b))/1 var(--dar);text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-left:0;border-bottom:0}.geri svg{width:11px;height:18px}
+.geri{position:fixed;z-index:6;left:max(0px,calc(50vw - 360px));bottom:calc(66px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;min-height:52px;padding:0 18px 0 14px;font:700 calc(18px*var(--b))/1 var(--dar);text-decoration:none;color:var(--ink);background:var(--kart);border:2px solid var(--ink);border-left:0;border-bottom:0}.geri svg{width:11px;height:18px}
 .ust.ev{padding:calc(22px + var(--guv)) 0 0}
-.ust.ev h1{font-size:calc(19px*var(--b));font-weight:600;line-height:1.35}.ust.ev h1 b{display:block;font-size:calc(35px*var(--b));line-height:1.1;color:var(--ana);border-bottom:2px solid var(--ink);padding:3px 0 7px;margin:0 0 7px}
-.ust.ev.dar h1{display:none}.ust.ev.dar{padding:calc(10px + var(--guv)) 0 10px;position:sticky;top:0;z-index:4;background:var(--bg)}
-.arak{position:relative;margin-top:20px}.dar .arak{margin:0}.arak svg{position:absolute;left:14px;top:50%;width:25px;height:25px;margin-top:-12px}
-.arak input{min-height:62px;padding-left:50px;border:2px solid var(--ink);font-size:calc(20px*var(--b))}.arak input::placeholder{color:var(--soft);opacity:1}
-.bas h1{margin-top:16px}.bas>p{margin:4px 0 0;font-size:calc(18px*var(--b));line-height:1.35}
-.gk{position:relative;margin:0 calc(50% - 50vw);padding-top:var(--guv);border-bottom:2px solid var(--ink)}
-.gs{background:var(--bg);color:var(--ink)}
-.gs{position:absolute;right:0;bottom:0;padding:5px 12px;font-weight:700;font-size:calc(17px*var(--b))}
+.ust.ev h1{font-size:calc(18px*var(--b));font-weight:600;line-height:1.35}.ust.ev h1 b{display:block;font-size:calc(34px*var(--b));line-height:1.1;color:var(--ana);border-bottom:2px solid var(--ink);padding:3px 0 7px;margin:0 0 7px}
+.ust.ev.dar h1{display:none}.ust.ev.dar{padding:calc(10px + var(--guv)) 0 10px;position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.arak{position:relative;margin-top:18px}.dar .arak{margin:0}.arak svg{position:absolute;left:14px;top:50%;width:24px;height:24px;margin-top:-12px;color:var(--soft)}
+.arak input{min-height:58px;padding-left:48px;border:2px solid var(--ink);background:var(--kart);font-size:calc(19px*var(--b))}.arak input::placeholder{color:var(--soft);opacity:1}
+.bas h1{margin-top:14px}.bas>p{margin:4px 0 0;font-size:calc(17.5px*var(--b));line-height:1.35}
+.gk{position:relative;margin:0 calc(50% - 50vw);padding-top:var(--guv);border-bottom:2px solid var(--ink);background:var(--alt)}
+.gk-tag{position:absolute;left:12px;top:calc(12px + var(--guv));z-index:2;background:var(--ink);color:var(--bg);padding:5px 10px;font:700 calc(14.5px*var(--b))/1.15 var(--dar);letter-spacing:.02em;max-width:calc(100% - 24px)}
+.gs{position:absolute;right:10px;bottom:10px;z-index:2;background:var(--kart);color:var(--ink);border:1.5px solid var(--ink);padding:4px 10px;font:700 calc(14.5px*var(--b))/1.15 var(--dar);display:inline-flex;align-items:center;gap:8px}
+.gs-dots{display:inline-flex;gap:4px;align-items:center}.gs-dots i{width:6px;height:6px;background:var(--line);display:block}.gs-dots i.on{background:var(--ana);width:12px}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}
 .gal div{flex:0 0 100%;aspect-ratio:3/2;background:var(--alt) no-repeat;scroll-snap-align:start;scroll-snap-stop:always}
-.deger{border:2px solid var(--ink);padding:9px 14px 12px;margin-top:16px}.deger span{display:block;font-size:calc(16px*var(--b));color:var(--soft);line-height:1.35}.deger b{display:block;font-size:calc(42px*var(--b));line-height:1.08}
-.kim{position:fixed;z-index:4;top:0;left:0;right:0;padding:var(--guv) max(16px,calc(50vw - 344px)) 0;background:var(--bg);display:none;align-items:center;min-height:calc(48px + var(--guv))}.kim.ac1{display:grid}.kim span{min-width:0;font:700 calc(18px*var(--b))/1.2 var(--dar);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deger{border:2px solid var(--ink);background:var(--kart);padding:11px 14px 12px;margin-top:14px}.deger span{display:block;font-size:calc(15px*var(--b));color:var(--soft);line-height:1.35}.deger b{display:block;font-size:calc(40px*var(--b));line-height:1.08;margin-top:2px}
+.kim{position:fixed;z-index:4;top:0;left:0;right:0;padding:var(--guv) max(16px,calc(50vw - 344px)) 0;background:var(--kart);border-bottom:1px solid var(--line);display:none;align-items:center;min-height:calc(48px + var(--guv))}.kim.ac1{display:grid}.kim span{min-width:0;font:700 calc(17.5px*var(--b))/1.2 var(--dar);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 3 Saniyede Karar Damgası */
+.kd{border:2px solid var(--ink);background:var(--kart);padding:12px 14px 14px;margin-top:12px}
+.kd-ust{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.kd-ust span{font:700 calc(14px*var(--b))/1 var(--dar);letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.kd-roz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kd-r{padding:8px 8px 9px;border:1.5px solid var(--line);background:var(--bg);min-width:0}
+.kd-r small{display:block;font:600 calc(14px*var(--b))/1.15 Barlow,sans-serif;color:var(--soft)}
+.kd-r b{display:block;font-size:calc(17px*var(--b));line-height:1.18;margin-top:3px;overflow-wrap:anywhere}
+.kd-r.st1{background:var(--yes-bg);border-color:var(--yes)}.kd-r.st1 b{color:var(--yes)}
+.kd-r.st2{background:var(--sar-bg);border-color:var(--sar)}.kd-r.st2 b{color:var(--sar)}
+.kd-r.st3{background:var(--kir-bg);border-color:var(--kir)}.kd-r.st3 b{color:var(--kir)}
+.kd-huk{margin:11px 0 0;font-size:calc(16px*var(--b));line-height:1.45;color:var(--ink)}
+.pay-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.pay-btn{min-height:46px;padding:7px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:700 calc(15.5px*var(--b))/1.15 var(--dar);display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.pay-btn.wa{border-color:var(--yes);color:var(--yes);background:var(--yes-bg)}
+.pay-btn:active{background:var(--alt)}
 
 /* Sekmeler */
-.sek{position:sticky;top:calc(var(--guv) + 48px);z-index:3;display:grid;grid-auto-flow:column;grid-auto-columns:auto;margin:22px calc(50% - 50vw) 0;padding:0 calc(50vw - 50%);background:var(--bg);border-bottom:2px solid var(--ink)}
-.sek button{min-height:52px;padding:0 4px;border:0;background:none;font-weight:700;font-size:calc(18px*var(--b));color:var(--ink)}
+.sek{position:sticky;top:calc(var(--guv) + 48px);z-index:3;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:18px calc(50% - 50vw) 0;padding:0 calc(50vw - 50%);background:var(--kart);border-top:1px solid var(--line);border-bottom:2px solid var(--ink)}
+.sek button{min-height:50px;padding:0 3px;border:0;background:none;font-weight:700;font-size:calc(16.5px*var(--b));color:var(--ink);min-width:0}
 .sek button+button{border-left:1px solid var(--line)}.sek button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-#pan>h2:first-child{margin-top:18px;border:0;padding:0}#pan{min-height:80vh;padding-top:2px}#pan>.kare:first-child{margin-top:20px}
+#pan>h2:first-child{margin-top:18px;border:0;padding:0}#pan{min-height:80vh;padding-top:2px}#pan>.kare:first-child{margin-top:16px}
 
-/* Çizgili kutular: seçilen, tükenmezle işaretlenmiş gibi mavi olur */
-.izg{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}.izg>*{min-height:54px;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 5px;border:0;background:var(--bg);color:var(--ink);font:600 calc(18px*var(--b))/1.15 var(--dar);font-variant-numeric:tabular-nums;text-decoration:none;overflow-wrap:anywhere}
+/* Çizgili kutular: seçilen, tükenmez kalem kobalt mavisi olur */
+.izg{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}.izg>*{min-height:52px;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 5px;border:0;background:var(--kart);color:var(--ink);font:600 calc(17.5px*var(--b))/1.15 var(--dar);font-variant-numeric:tabular-nums;text-decoration:none;overflow-wrap:anywhere}
 .u3{grid-template-columns:repeat(3,1fr)}.u5{grid-template-columns:repeat(5,1fr)}.u4{grid-template-columns:repeat(4,1fr)}.izg .iki2{grid-column:span 2}
 .izg.tur{grid-template-columns:repeat(5,auto)}.izg.tur+.list{margin-top:4px}
 .buyuk .u3.mar{grid-template-columns:1fr 1fr}.buyuk .izg.tur{grid-template-columns:repeat(6,1fr)}.buyuk .izg.tur>*{grid-column:span 2}.buyuk .izg.tur>:nth-child(n+4){grid-column:span 3}
 .izg [aria-pressed=true],.izg [aria-current]{background:var(--ana);color:var(--anaust);font-weight:700}
-.izg.yil{margin-top:18px}.izg.yil>*{min-height:48px}
+.izg.yil{margin-top:16px}.izg.yil>*{min-height:46px}
 
 /* Listeler */
 .list{list-style:none;margin:0;padding:0}
-.kf{display:block;width:100%;height:auto;aspect-ratio:3/2;background:var(--alt);object-fit:cover}.kf.bos{display:flex;align-items:center;justify-content:center;color:var(--soft)}.kf.bos svg{width:58%;opacity:.7}
-.sat{display:grid;grid-template-columns:116px 1fr;gap:13px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;min-height:76px}
-.sat>*{min-width:0;overflow-wrap:anywhere}.sat.p{grid-template-columns:1fr auto}.sat.f3{grid-template-columns:116px 1fr auto}.sat .s{display:block;line-height:1.3;font-size:calc(16px*var(--b))}.sat .f{display:block;font-weight:700;font-size:calc(20px*var(--b));margin-top:3px}
-.fy{text-align:right;font-weight:700;font-size:calc(20px*var(--b));line-height:1.2;white-space:nowrap;overflow-wrap:normal!important}.fy small{display:block;font:500 calc(16px*var(--b))/1.3 Barlow,sans-serif;color:var(--soft)}
+.kf{display:block;width:100%;height:auto;aspect-ratio:3/2;background:var(--alt);object-fit:cover;border:1px solid var(--line)}.kf.bos{display:flex;align-items:center;justify-content:center;color:var(--soft)}.kf.bos svg{width:58%;opacity:.7}
+.sat{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;min-height:74px}
+.sat>*{min-width:0;overflow-wrap:anywhere}.sat.p{grid-template-columns:1fr auto}.sat.f3{grid-template-columns:112px 1fr auto}.sat .s{display:block;line-height:1.32;font-size:calc(15.5px*var(--b))}.sat .f{display:block;font-weight:700;font-size:calc(19.5px*var(--b));margin-top:3px}
+.fy{text-align:right;font-weight:700;font-size:calc(19.5px*var(--b));line-height:1.2;white-space:nowrap;overflow-wrap:normal!important}.fy small{display:block;font:500 calc(15px*var(--b))/1.3 Barlow,sans-serif;color:var(--soft)}
 .sat .dam{margin-top:5px}
-@media(max-width:350px){.sat.f3,.sat{grid-template-columns:92px 1fr;gap:11px}.sat.p{grid-template-columns:1fr auto}.sat.f3 .fy{grid-column:2;text-align:left}.sat.f3 .fy small{display:inline;margin-left:7px}}
-.buyuk .sat.f3{grid-template-columns:104px 1fr}.buyuk .sat.f3 .fy{grid-column:2;text-align:left}.buyuk .sat.f3 .fy small{display:inline;margin-left:7px}
+@media(max-width:350px){.sat.f3,.sat{grid-template-columns:90px 1fr;gap:10px}.sat.p{grid-template-columns:1fr auto}.sat.f3 .fy{grid-column:2;text-align:left}.sat.f3 .fy small{display:inline;margin-left:7px}}
+.buyuk .sat.f3{grid-template-columns:102px 1fr}.buyuk .sat.f3 .fy{grid-column:2;text-align:left}.buyuk .sat.f3 .fy small{display:inline;margin-left:7px}
 
 /* Düğme ve alanlar */
-.btn{min-height:54px;padding:9px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;font-size:calc(19px*var(--b));display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;text-align:center;line-height:1.2}
-.btn.bos{background:transparent;color:var(--ink)}.btn.tam{width:100%}.btn:disabled{opacity:.55;cursor:default}.btn:active{background:var(--alt);color:var(--ink)}
-.isr::before{content:"";flex:none;width:21px;height:21px;border:2px solid currentColor}
+.btn{min-height:52px;padding:9px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;font-size:calc(18px*var(--b));display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;text-align:center;line-height:1.2}
+.btn.bos{background:var(--kart);color:var(--ink)}.btn.tam{width:100%}.btn:disabled{opacity:.55;cursor:default}.btn:active{background:var(--alt);color:var(--ink)}
+.isr::before{content:"";flex:none;width:19px;height:19px;border:2px solid currentColor}
 .isr:not(.bos){background:var(--ana);border-color:var(--ana);color:var(--anaust)}.isr:not(.bos)::before{background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%)}
-.dug{display:grid;gap:10px;margin-top:14px}.dug.iki{grid-template-columns:1fr 1fr}
+.dug{display:grid;gap:10px;margin-top:12px}.dug.iki{grid-template-columns:1fr 1fr}
 .cips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-.cip{display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 13px 6px 11px;border:1px solid var(--line);background:var(--bg);font:600 calc(18px*var(--b))/1.1 var(--dar)}.cip::before{content:"";width:17px;height:17px;border:2px solid currentColor}
+.cip{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 12px 6px 10px;border:1.5px solid var(--line);background:var(--kart);font:600 calc(17px*var(--b))/1.1 var(--dar)}.cip::before{content:"";width:16px;height:16px;border:2px solid currentColor}
 .cip[aria-pressed=true]{background:var(--ana);border-color:var(--ana);color:var(--anaust)}.cip[aria-pressed=true]::before{background:linear-gradient(45deg,transparent 42%,currentColor 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,currentColor 42% 58%,transparent 58%)}
-input,select,textarea{width:100%;min-height:54px;padding:10px 12px;border:1px solid var(--ink);background:var(--bg);font-size:calc(19px*var(--b));color:var(--ana)}input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}textarea{min-height:110px;resize:vertical}
+input,select,textarea{width:100%;min-height:52px;padding:10px 12px;border:1.5px solid var(--ink);background:var(--kart);font-size:calc(18px*var(--b));color:var(--ana)}input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}textarea{min-height:110px;resize:vertical}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:8px 8px;background-position:calc(100% - 20px) 55%,calc(100% - 12px) 55%;background-repeat:no-repeat;padding-right:36px}
-#q{color:var(--ana);font-weight:700}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:22px;height:22px;background:linear-gradient(45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--ink) 45% 55%,transparent 55%)}
-label{display:block;font-size:calc(17px*var(--b))}label>input,label>select,label>textarea{margin-top:5px;font-weight:700}
-form{display:grid;gap:14px;margin-top:18px}.ikili{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}.ikili>*{min-width:0}
-.tik{display:flex;gap:12px;align-items:center;min-height:52px;margin-top:8px;font-size:calc(18px*var(--b));line-height:1.3}.tik input{flex:none;width:26px;height:26px;min-height:0;padding:0;margin:0;border:2px solid var(--ink)}.tik input:checked{border-color:var(--ana);background:linear-gradient(45deg,transparent 43%,var(--ana) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--ana) 43% 57%,transparent 57%)}
-.kmg{border:2px solid var(--ink);margin:16px 0 8px}.kmg>label{padding:9px 13px 0;font-weight:700}.kmr{display:grid;grid-template-columns:82px 1fr 82px;align-items:stretch;padding:8px 13px 12px;gap:8px}.kmr button{border:1px solid var(--ink);background:var(--bg);font:700 calc(18px*var(--b))/1.1 var(--dar);min-height:58px;padding:0}.kmr input{text-align:center;font:700 calc(27px*var(--b))/1 var(--dar);border:0;border-bottom:2px solid var(--ana);min-height:58px;padding:0}
+#q{color:var(--ana);font-weight:700}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:30px;height:30px;background:linear-gradient(45deg,transparent 46%,var(--ink) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--ink) 46% 54%,transparent 54%)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;min-height:44px;padding:0;border:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:var(--line);border:1px solid var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-10px;background:var(--ana);border:2px solid var(--kart);outline:2px solid var(--ink)}
+input[type=range]::-moz-range-track{height:8px;background:var(--line);border:1px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:0;background:var(--ana);border:2px solid var(--kart);outline:2px solid var(--ink)}
+label{display:block;font-size:calc(16px*var(--b))}label>input,label>select,label>textarea{margin-top:5px;font-weight:700}
+form{display:grid;gap:14px;margin-top:16px}.ikili{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ikili>*{min-width:0}
+.tik{display:flex;gap:12px;align-items:center;min-height:50px;margin-top:8px;font-size:calc(17px*var(--b));line-height:1.3}.tik input{flex:none;width:24px;height:24px;min-height:0;padding:0;margin:0;border:2px solid var(--ink);background:var(--kart)}.tik input:checked{border-color:var(--ana);background:linear-gradient(45deg,transparent 43%,var(--ana) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--ana) 43% 57%,transparent 57%)}
+.kmg{border:2px solid var(--ink);background:var(--kart);margin:14px 0 10px}.kmg>label{padding:10px 13px 0;font-weight:700}.kmr{display:grid;grid-template-columns:78px 1fr 78px;align-items:stretch;padding:8px 13px 10px;gap:8px}.kmr button{border:1.5px solid var(--ink);background:var(--bg);font:700 calc(17px*var(--b))/1.1 var(--dar);min-height:52px;padding:0}.kmr input{text-align:center;font:700 calc(26px*var(--b))/1 var(--dar);border:0;border-bottom:2px solid var(--ana);background:transparent;min-height:52px;padding:0}
+.kmg-sl{padding:0 13px 8px}.kmg-sl-uc{display:flex;justify-content:space-between;font:600 calc(14px*var(--b))/1 var(--dar);color:var(--soft);margin-top:-4px}
 .kmg .izg{border-width:1px 0 0}.kmg button:active{background:var(--alt)}
-.sil{border:0;background:none;color:var(--ink);min-height:46px;padding:0;font-weight:600;text-decoration:underline}
+.sil{border:0;background:none;color:var(--ink);min-height:44px;padding:0;font-weight:600;text-decoration:underline}
 
 /* Bilgi parçaları */
-.kare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:2px solid var(--ink);margin:18px 0 0}.kare div{padding:9px 13px 11px;background:var(--bg);min-width:0}.kare div:last-child:nth-child(odd){grid-column:1/-1}.kare dt{font-size:calc(16px*var(--b));color:var(--soft);line-height:1.3}.kare dd{margin:2px 0 0;font-weight:700;font-size:calc(22px*var(--b));line-height:1.15;overflow-wrap:anywhere}
-.dam{display:inline-block;font:700 calc(16px*var(--b))/1 var(--dar);padding:5px 8px 6px;border:2px solid currentColor}.dam.s3{background:var(--kir);border-color:var(--kir);color:var(--kirust)}
-.kare .s,.cv .s{font:500 calc(16px*var(--b))/1.3 Barlow,sans-serif}.s3{color:var(--kir)}.s2{color:var(--sar)}.s1{color:var(--yes)}
-.risk{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;text-align:left;margin-top:12px;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);line-height:1.35}.risk b{display:block;font:700 calc(20px*var(--b))/1.25 var(--dar)}.risk.kotu{border-color:var(--kir)}.risk.kotu b{color:var(--kir)}.risk svg{width:11px;height:18px}
-.not{border:2px solid var(--ink);padding:13px 14px;margin:18px 0}.not>:first-child{margin-top:0}.not>:last-child{margin-bottom:0}.duz{background:var(--alt);padding:11px 14px;margin-top:14px}
-summary{min-height:56px;display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;line-height:1.35}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;margin-left:auto;font:600 calc(30px*var(--b))/1 var(--dar);width:20px;text-align:center}details[open]>summary::after{content:"\2212"}
-.ac{border-bottom:1px solid var(--line)}.ac>summary{padding:10px 0}.ac>summary b{display:block;font:700 calc(20px*var(--b))/1.25 var(--dar)}.ac>summary .dam{margin:0 0 6px}.ic{padding:0 0 16px}.ic>:first-child{margin-top:0}
-.dl{display:grid;grid-template-columns:1fr auto;margin:0}.dl>*{padding:11px 0;border-bottom:1px solid var(--line);margin:0}.dl dd{text-align:right;font-weight:700;font-size:calc(19px*var(--b));line-height:1.35;padding-left:14px;max-width:54vw}
-.ae{list-style:none;margin:6px 0;padding:0}.ae li{padding:5px 0 5px 20px;position:relative;line-height:1.35}.ae li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:2px;background:currentColor}.ae.ar li::before,.ae.ek li::before{background:none;top:3px;font:700 calc(20px*var(--b))/1.35 var(--dar)}.ae.ar li::before{content:"+";left:0}.ae.ek li::before{content:"\2212";left:0}.aek{margin-top:4px}
-.yb{border:1px solid var(--line);border-width:1px 0 0}.yb a{display:grid;grid-template-columns:44px 1fr 96px;gap:10px;align-items:center;min-height:46px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);font-size:calc(18px*var(--b))}.yb i{height:14px;background:var(--line)}.yb b{text-align:right;font-weight:600}.yb a[aria-current] i{background:var(--ink)}.yb a[aria-current] *{font-weight:700}
-.duz2{margin:6px 0 18px;padding:0;list-style:none}.duz2 li{padding:10px 0 10px 36px;position:relative;border-bottom:1px solid var(--line);line-height:1.4}.duz2 li::before{content:"";position:absolute;left:2px;top:12px;width:19px;height:19px;border:2px solid var(--ink)}
-.arb{margin:22px 0 2px}.arz{padding:16px 0 14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:0 10px}.arz>*{grid-column:2;min-width:0}.arz>.no{grid-column:1;grid-row:1;font:700 calc(18px*var(--b))/26px var(--dar);width:28px;height:28px;text-align:center;border:1px solid var(--ink)}.arz.yok1{display:block}.arz p{margin:3px 0}.arz .ust1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;margin:7px 0 4px;font:700 calc(19px*var(--b))/1.2 var(--dar)}
-.kmb{position:relative;height:18px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%);border:1px solid var(--ink);margin:12px 0 0}.kmb i{position:absolute;top:0;bottom:0;background:var(--yes)}.kmb .z3{background:var(--kir)}.kmb .z2{background:var(--sar)}.kmb u{position:absolute;top:-6px;bottom:-6px;width:5px;margin-left:-2px;background:var(--ana);outline:1px solid var(--bg)}
-.uc{display:flex;justify-content:space-between;font-size:calc(16px*var(--b));color:var(--soft)}
-.sema{margin:16px 0 0}.sema svg{display:block;width:100%;height:auto}.sema .g{fill:none;stroke:var(--ink);stroke-width:2}.sema .c{fill:none;stroke:var(--line);stroke-width:1.5}.sema .t{fill:var(--ink)}.sema text{font:700 calc(17px*var(--b))/1 var(--dar);text-anchor:middle;fill:var(--ink)}.sema rect.n{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.sema .n3 rect.n{fill:var(--kir);stroke:var(--kir)}.sema .n3 text{fill:var(--kirust)}
-.yl{color:var(--ink);letter-spacing:.06em;white-space:nowrap}.yl i{color:var(--line);font-style:normal}.nc{font-size:calc(18px*var(--b))}.nb{display:grid;grid-template-columns:1fr auto;padding:7px 0}.nb .bar{grid-column:1/-1}
-.bar{height:8px;background:var(--alt);margin-top:6px}.bar i{display:block;height:8px;background:var(--soft)}.iyi+.bar i{background:var(--yes)}
+.kare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:2px solid var(--ink);margin:16px 0 0}.kare div{padding:10px 12px 11px;background:var(--kart);min-width:0}.kare div:last-child:nth-child(odd){grid-column:1/-1}.kare dt{font-size:calc(15px*var(--b));color:var(--soft);line-height:1.25}.kare dd{margin:3px 0 0;font-weight:700;font-size:calc(21px*var(--b));line-height:1.15;overflow-wrap:anywhere}
+.trc{display:block;font:500 calc(14.5px*var(--b))/1.32 Barlow,sans-serif;color:var(--soft);margin-top:4px}
+.dam{display:inline-block;font:700 calc(15px*var(--b))/1 var(--dar);padding:5px 8px 6px;border:1.5px solid currentColor}.dam.s3{background:var(--kir);border-color:var(--kir);color:var(--kirust)}.dam.s2{background:var(--sar-bg);border-color:var(--sar);color:var(--sar)}.dam.s1{background:var(--yes-bg);border-color:var(--yes);color:var(--yes)}
+.kare .s,.cv .s{font:500 calc(15px*var(--b))/1.3 Barlow,sans-serif}.s3{color:var(--kir)}.s2{color:var(--sar)}.s1{color:var(--yes)}
+.risk{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;text-align:left;margin-top:12px;padding:12px 14px;border:2px solid var(--ink);background:var(--kart);line-height:1.35}.risk b{display:block;font:700 calc(19.5px*var(--b))/1.25 var(--dar)}.risk.kotu{border-color:var(--kir);background:var(--kir-bg)}.risk.kotu b{color:var(--kir)}.risk svg{width:11px;height:18px}
+.not{border:2px solid var(--ink);background:var(--kart);padding:13px 14px;margin:16px 0}.not>:first-child{margin-top:0}.not>:last-child{margin-bottom:0}.duz{background:var(--alt);border-left:4px solid var(--ana);padding:10px 13px;margin-top:12px}
+summary{min-height:52px;display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;line-height:1.35}summary::-webkit-details-marker{display:none}summary::after{content:"+";flex:none;margin-left:auto;font:600 calc(28px*var(--b))/1 var(--dar);width:20px;text-align:center}details[open]>summary::after{content:"\2212"}
+.ac{border-bottom:1px solid var(--line)}.ac>summary{padding:10px 0}.ac>summary b{display:block;font:700 calc(19.5px*var(--b))/1.25 var(--dar)}.ac>summary .dam{margin:0 0 6px}.ic{padding:0 0 16px}.ic>:first-child{margin-top:0}
+.dl{display:grid;grid-template-columns:1fr auto;margin:0}.dl>*{padding:10px 0;border-bottom:1px solid var(--line);margin:0}.dl dd{text-align:right;font-weight:700;font-size:calc(18.5px*var(--b));line-height:1.35;padding-left:14px;max-width:54vw}
+.ae{list-style:none;margin:6px 0;padding:0}.ae li{padding:5px 0 5px 20px;position:relative;line-height:1.38}.ae li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:2px;background:currentColor}.ae.ar li::before,.ae.ek li::before{background:none;top:3px;font:700 calc(20px*var(--b))/1.35 var(--dar)}.ae.ar li::before{content:"+";left:0;color:var(--yes)}.ae.ek li::before{content:"\2212";left:0;color:var(--kir)}.aek{margin-top:4px}
+.yb{border:1px solid var(--line);border-width:1px 0 0;background:var(--kart)}.yb a{display:grid;grid-template-columns:46px 1fr 94px;gap:10px;align-items:center;min-height:46px;padding:0 8px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);font-size:calc(17.5px*var(--b))}.yb i{height:12px;background:var(--line)}.yb b{text-align:right;font-weight:600}.yb a[aria-current]{background:var(--alt)}.yb a[aria-current] i{background:var(--ana)}.yb a[aria-current] *{font-weight:700}
+.duz2{margin:6px 0 18px;padding:0;list-style:none}.duz2 li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--line);line-height:1.42}.duz2 li::before{content:"";position:absolute;left:2px;top:12px;width:18px;height:18px;border:2px solid var(--ink)}
+.arb{margin:20px 0 2px}.arz{padding:14px 0 13px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:0 10px}.arz>*{grid-column:2;min-width:0}.arz>.no{grid-column:1;grid-row:1;font:700 calc(17px*var(--b))/26px var(--dar);width:28px;height:28px;text-align:center;border:1.5px solid var(--ink);background:var(--kart)}.arz.yok1{display:block}.arz p{margin:3px 0}.arz .ust1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:7px 0 4px;font:700 calc(18px*var(--b))/1.2 var(--dar)}
+.kmb{position:relative;height:16px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%);border:1.5px solid var(--ink);background-color:var(--kart);margin:10px 0 0}.kmb i{position:absolute;top:0;bottom:0;background:var(--yes)}.kmb .z3{background:var(--kir)}.kmb .z2{background:var(--sar)}.kmb u{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;background:var(--ana);outline:1px solid var(--kart)}
+.uc{display:flex;justify-content:space-between;font-size:calc(14.5px*var(--b));color:var(--soft);margin-top:2px}
+.sema{margin:14px 0 0;background:var(--kart);border:1.5px solid var(--line);padding:10px}.sema svg{display:block;width:100%;height:auto}.sema .g{fill:none;stroke:var(--ink);stroke-width:2}.sema .c{fill:none;stroke:var(--line);stroke-width:1.5}.sema .t{fill:var(--ink)}.sema text{font:700 calc(16px*var(--b))/1 var(--dar);text-anchor:middle;fill:var(--ink)}.sema rect.n{fill:var(--kart);stroke:var(--ink);stroke-width:1.5}.sema .n3 rect.n{fill:var(--kir);stroke:var(--kir)}.sema .n3 text{fill:var(--kirust)}
+.yl{color:var(--ink);letter-spacing:.06em;white-space:nowrap}.yl i{color:var(--line);font-style:normal}.nc{font-size:calc(17.5px*var(--b))}.nb{display:grid;grid-template-columns:1fr auto;padding:7px 0}.nb .bar{grid-column:1/-1}
+.bar{height:8px;background:var(--alt);margin-top:6px;border:1px solid var(--line)}.bar i{display:block;height:100%;background:var(--soft)}.iyi+.bar i{background:var(--yes)}
+
+/* 1) Canlı KM Risk Zaman Çizelgesi (Sorunlar sekmesi) */
+.tl-kutu{border:2px solid var(--ink);background:var(--kart);padding:13px 14px;margin:14px 0}
+.tl-bas{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.tl-bas b{font:700 calc(17px*var(--b))/1.2 var(--dar)}
+.tl-bas span{font:700 calc(15px*var(--b))/1 var(--dar);color:var(--ana)}
+.tl-svg{display:block;width:100%;height:auto;overflow:visible}
+.tl-pin-list{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tl-chip{font:600 calc(14.5px*var(--b))/1.2 var(--dar);padding:5px 8px;border:1.5px solid var(--line);background:var(--bg);color:var(--soft)}
+.tl-chip.akt{color:var(--ink);border-color:var(--ink);background:var(--kart)}
+.tl-chip.akt.s3{background:var(--kir-bg);border-color:var(--kir);color:var(--kir)}
+.tl-chip.akt.s2{background:var(--sar-bg);border-color:var(--sar);color:var(--sar)}
+.tl-chip.akt.s1{background:var(--yes-bg);border-color:var(--yes);color:var(--yes)}
+.tl-pay{margin-top:12px;padding:10px 12px;border:1.5px solid var(--ink);background:var(--sar-bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.tl-pay span{font-size:calc(15px*var(--b));color:var(--ink);font-weight:600}
+.tl-pay b{font-size:calc(21px*var(--b));color:var(--sar)}
+.tl-pay.yok{background:var(--bg);border-color:var(--line)}.tl-pay.yok b{color:var(--soft);font-size:calc(16px*var(--b))}
+
+/* 2) Dokunulabilir Araç Bölge Krokisi (Alırken - Aracın Başında Modu) */
+.krk{border:2px solid var(--ink);background:var(--kart);padding:12px 12px 14px;margin:14px 0}
+.krk-ust{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.krk-ust b{font:700 calc(17px*var(--b))/1.2 var(--dar)}
+.krk-svg{display:block;width:100%;height:auto;margin:4px 0 8px}
+.krk-svg .car-o{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.krk-svg .car-l{fill:none;stroke:var(--line);stroke-width:1.4}
+.krk-pin{cursor:pointer}
+.krk-pin circle{fill:var(--kart);stroke:var(--ink);stroke-width:2}
+.krk-pin text{font:700 15px/1 var(--dar);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.krk-pin.sec circle{fill:var(--ana);stroke:var(--ana)}.krk-pin.sec text{fill:var(--anaust)}
+.krk-pin.ok circle{fill:var(--yes-bg);stroke:var(--yes)}.krk-pin.ok text{fill:var(--yes)}
+.krk-pin.err circle{fill:var(--kir);stroke:var(--kir)}.krk-pin.err text{fill:var(--kirust)}
+.krk-bolg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.krk-b{min-height:44px;padding:5px 6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 calc(14.5px*var(--b))/1.15 var(--dar);text-align:center}
+.krk-b[aria-pressed=true]{border-color:var(--ana);background:var(--ana);color:var(--anaust)}
+.krk-b.err{border-color:var(--kir);background:var(--kir-bg);color:var(--kir)}.krk-b.err[aria-pressed=true]{background:var(--kir);color:var(--kirust)}
+.krk-b.ok{border-color:var(--yes);background:var(--yes-bg);color:var(--yes)}
+.chk-list{list-style:none;margin:8px 0 16px;padding:0;display:grid;gap:8px}
+.chk-it{border:1.5px solid var(--line);background:var(--kart);padding:10px 12px}
+.chk-it.st-err{border-color:var(--kir);background:var(--kir-bg)}
+.chk-it.st-ok{border-color:var(--yes);background:var(--yes-bg)}
+.chk-meta{font:700 calc(14px*var(--b))/1.1 var(--dar);color:var(--soft);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.chk-txt{font-size:calc(16px*var(--b));line-height:1.4;margin:0}
+.chk-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.chk-act button{min-height:44px;padding:5px 8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 calc(15px*var(--b))/1 var(--dar)}
+.chk-act button.a-ok[aria-pressed=true]{background:var(--yes);border-color:var(--yes);color:var(--yesust)}
+.chk-act button.a-err[aria-pressed=true]{background:var(--kir);border-color:var(--kir);color:var(--kirust)}
+.paz-oz{border:2px solid var(--ink);background:var(--kart);padding:12px 14px;margin:14px 0}
+.paz-oz.has-err{border-color:var(--kir);background:var(--kir-bg)}
+
+/* 3) Orantılı Maliyet Dağılım Çubuğu (Masraf sekmesi) */
+.ml-kutu{border:2px solid var(--ink);background:var(--kart);padding:13px 14px;margin:14px 0}
+.ml-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ml-top span{font-size:calc(15px*var(--b));color:var(--soft)}
+.ml-top b{font-size:calc(30px*var(--b));line-height:1.05;color:var(--ink)}
+.ml-mod{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1.5px solid var(--ink);margin:12px 0}
+.ml-mod button{min-height:46px;border:0;background:var(--bg);color:var(--ink);font:700 calc(15.5px*var(--b))/1.1 var(--dar);padding:4px}
+.ml-mod button[aria-pressed=true]{background:var(--ana);color:var(--anaust)}
+.ml-bar{display:flex;height:26px;border:1.5px solid var(--ink);background:var(--alt);overflow:hidden;margin:12px 0 10px}
+.ml-bar span{display:block;height:100%;transition:width .2s ease}
+.ml-seg-y{background:var(--ana)}.ml-seg-b{background:var(--sar)}.ml-seg-s{background:var(--soft)}.ml-seg-m{background:var(--yes)}
+.ml-leg{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.ml-leg div{display:flex;align-items:center;gap:9px;font-size:calc(16px*var(--b));min-width:0;padding:4px 0;border-bottom:1px dashed var(--line)}
+.ml-leg div:last-child{border-bottom:0}
+.ml-leg i{flex:none;width:13px;height:13px;display:block;border:1px solid var(--ink)}
+.ml-leg strong{margin-left:auto;font:700 calc(17px*var(--b))/1 var(--dar);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Etkileşimli Karne Satırları (Açılır "Neden?" Kartları) */
+.kn{margin:20px 0 8px}
+.kr-item{border-bottom:1px solid var(--line);background:var(--kart);border-left:5px solid var(--r);margin-bottom:4px;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+.kr-btn{display:grid;grid-template-columns:1fr auto 54px 20px;gap:8px;align-items:center;width:100%;min-height:50px;padding:8px 10px;border:0;background:none;color:var(--ink);text-align:left;font-size:calc(16.5px*var(--b))}
+.kr-btn b{font:700 calc(17px*var(--b))/1.15 var(--dar);color:var(--r);text-align:right;max-width:34vw}
+.kr-btn i{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.kr-btn u{height:12px;background:var(--r)}.kr-btn u.bos{background:none;border:1px solid var(--line)}
+.kr-ok{font-size:calc(16px*var(--b));color:var(--soft);text-align:center;transition:transform .18s ease}
+.kr-item.open .kr-ok{transform:rotate(180deg);color:var(--ana)}
+.kr-det{padding:0 12px 12px;border-top:1px dashed var(--line);background:var(--bg);font-size:calc(15.5px*var(--b));line-height:1.45}
+.kr-ham{font:700 calc(15px*var(--b))/1.3 var(--dar);font-variant-numeric:tabular-nums;color:var(--ink);margin:9px 0 6px}
+.kr-pos{height:9px;background:var(--line);position:relative;margin:6px 0 4px;border:1px solid var(--ink)}
+.kr-pos i{display:block;height:100%;background:var(--r)}
+.kr-pos-lbl{display:flex;justify-content:space-between;font:600 calc(14px*var(--b))/1 var(--dar);color:var(--soft)}
+.kr-git{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--ana);font:700 calc(15.5px*var(--b))/1 var(--dar);text-decoration:underline;margin-top:4px}
+
+/* Güven Mührü (Veri & Kaynak Doğrulaması Bandı) */
+.muhur{border:1.5px solid var(--ink);background:var(--kart);margin:20px 0 10px}
+.muhur>summary{padding:10px 13px;min-height:54px;gap:10px}
+.muhur-ust{min-width:0}
+.muhur-ust b{display:block;font:700 calc(17px*var(--b))/1.2 var(--dar)}
+.muhur-ust small{display:block;font-size:calc(14.5px*var(--b));color:var(--soft);margin-top:2px}
+.muhur-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.muhur-tag{font:700 calc(14px*var(--b))/1 var(--dar);padding:3px 7px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.muhur-tag.ok{background:var(--yes-bg);border-color:var(--yes);color:var(--yes)}
+.muhur-tag.ss{background:var(--sar-bg);border-color:var(--sar);color:var(--sar)}
+.muhur-ic{padding:0 13px 14px;border-top:1px solid var(--line);font-size:calc(15px*var(--b))}
 
 /* Karşılaştırma */
-.cmp{margin:18px -4px 0}.cr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;padding:0 4px}.cr>*{min-width:0;padding:0 7px}.cr>*+*{border-left:1px solid var(--line)}.cr>:first-child{padding-left:0}.cr>:last-child{padding-right:0}
-.cb{position:sticky;top:var(--guv);background:var(--bg);z-index:2;border-bottom:2px solid var(--ink);padding:9px 4px 8px}.cd{margin-top:8px}.cd>div{display:flex;flex-direction:column;gap:10px;min-width:0;overflow-wrap:anywhere}.cd .s{font-size:calc(16px*var(--b));line-height:1.3}.cd .btn{margin-top:auto;min-height:48px;padding:4px;border-width:1px;font-size:calc(18px*var(--b))}.cv small{display:block;font:500 calc(16px*var(--b))/1.3 Barlow,sans-serif}.cv.yv{color:var(--soft);font-weight:600}.cb b{display:block;line-height:1.15;overflow-wrap:anywhere;font:700 calc(19px*var(--b))/1.15 var(--dar)}.cb a{color:inherit;text-decoration:none}
-.cs{font-size:calc(16px*var(--b));background:var(--alt);padding:4px 8px;margin:14px 4px 7px}.cv{font-weight:700;font-size:calc(19px*var(--b));line-height:1.25;overflow-wrap:anywhere}.cv.iyi{color:var(--yes)}
-.cl{font-size:calc(16px*var(--b));line-height:1.3;margin:0 0 10px;overflow-wrap:anywhere}.cl b{display:block}
-.fav{padding-bottom:20px;border-bottom:2px solid var(--ink)}.fav .sat{border:0}
+.cmp{margin:16px -4px 0}.cr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;padding:0 4px}.cr>*{min-width:0;padding:0 7px}.cr>*+*{border-left:1px solid var(--line)}.cr>:first-child{padding-left:0}.cr>:last-child{padding-right:0}
+.cb{position:sticky;top:var(--guv);background:var(--kart);z-index:2;border-bottom:2px solid var(--ink);padding:9px 4px 8px}.cd{margin-top:8px}.cd>div{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}.cd .s{font-size:calc(15px*var(--b));line-height:1.3}.cd .btn{margin-top:auto;min-height:44px;padding:4px;border-width:1.5px;font-size:calc(16.5px*var(--b))}.cv small{display:block;font:500 calc(14.5px*var(--b))/1.3 Barlow,sans-serif}.cv.yv{color:var(--soft);font-weight:600}.cb b{display:block;line-height:1.15;overflow-wrap:anywhere;font:700 calc(18px*var(--b))/1.15 var(--dar)}.cb a{color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.cs{font-size:calc(15px*var(--b));font-weight:700;background:var(--alt);border-top:1px solid var(--line);padding:5px 8px;margin:12px 4px 7px}.cv{font-weight:700;font-size:calc(18px*var(--b));line-height:1.25;overflow-wrap:anywhere}.cv.iyi{color:var(--yes)}
+.cmp-delta{display:block;width:fit-content;margin-top:4px;padding:3px 6px;font:700 calc(14px*var(--b))/1.15 var(--dar);background:var(--yes-bg);color:var(--yes);border:1px solid var(--yes)}
+.cmp-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:8px 13px;margin:14px 0 4px;border:2px solid var(--ink);background:var(--kart);color:var(--ink);font:700 calc(16.5px*var(--b))/1.2 var(--dar)}
+.cmp-toggle[aria-pressed=true]{background:var(--ana);border-color:var(--ana);color:var(--anaust)}
+.cl{font-size:calc(15.5px*var(--b));line-height:1.35;margin:0 0 8px;overflow-wrap:anywhere}.cl b{display:block}
+.fav{padding-bottom:18px;border-bottom:2px solid var(--ink)}.fav .sat{border:0}
 
 /* Alt çubuk */
-.tab{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--ink);padding:0 4px env(safe-area-inset-bottom)}
-.tab div{display:grid;grid-template-columns:repeat(4,auto);max-width:720px;margin:auto}
-.tab a{min-height:66px;padding-top:4px;border-top:5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:calc(16px*var(--b));font-weight:600;color:var(--soft);text-decoration:none;white-space:nowrap}
-.tab svg{width:26px;height:26px;stroke-width:2.2}.tab a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}
-.rap{overflow-wrap:anywhere}.rap h3{margin:22px 0 6px}.rap ul{margin:6px 0;padding-left:20px}.rap li{margin:5px 0}.kay a{display:block;padding:8px 0;overflow-wrap:anywhere}
-#duy{position:fixed;z-index:9;left:16px;right:16px;top:calc(8px + env(safe-area-inset-top));bottom:auto;max-width:420px;margin:0 auto;background:var(--ink);color:var(--bg);padding:14px 16px;font-weight:700;text-align:center}
-@media(max-width:350px){.buyuk .deger b{font-size:calc(33px*var(--b))}.buyuk .sek button{font-size:calc(14.5px*var(--b));padding:0 2px}.kmr{grid-template-columns:70px 1fr 70px;padding:8px 8px 10px;gap:6px}.buyuk .kmr input{font-size:calc(21px*var(--b))}.buyuk .sat.f3{grid-template-columns:92px 1fr}.buyuk .sat.f3 .fy small{display:block;margin:0}}
+.tab{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--kart);border-top:2px solid var(--ink);padding:0 4px env(safe-area-inset-bottom)}
+.tab div{display:grid;grid-template-columns:repeat(4,1fr);max-width:720px;margin:auto}
+.tab a{min-height:64px;padding-top:4px;border-top:4px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:calc(15px*var(--b));font-weight:600;color:var(--soft);text-decoration:none;white-space:nowrap}
+.tab svg{width:24px;height:24px;stroke-width:2.2}.tab a[aria-current]{color:var(--ana);font-weight:700;border-color:var(--ana)}
+.rap{overflow-wrap:anywhere}.rap h3{margin:22px 0 6px}.rap ul{margin:6px 0;padding-left:20px}.rap li{margin:5px 0}.kay a{display:flex;align-items:center;min-height:44px;padding:6px 0;overflow-wrap:anywhere}
+#duy{position:fixed;z-index:9;left:auto;right:14px;top:auto;bottom:calc(74px + env(safe-area-inset-bottom));max-width:min(320px,calc(100vw - 126px));margin:0;background:var(--ink);color:var(--bg);border:2px solid var(--kart);padding:10px 14px;font-weight:700;font-size:calc(15.5px*var(--b));line-height:1.25;text-align:center}
+@media(max-width:390px){.kd-roz{gap:6px}.kd-r{padding:7px 6px}.kd-r b{font-size:calc(15.5px*var(--b))}.krk-bolg{grid-template-columns:repeat(2,minmax(0,1fr))}.sek button{font-size:calc(15px*var(--b))}}
+@media(max-width:350px){.buyuk .deger b{font-size:calc(33px*var(--b))}.buyuk .sek button{font-size:calc(14px*var(--b));padding:0 2px}.kmr{grid-template-columns:68px 1fr 68px;padding:8px 8px 10px;gap:6px}.buyuk .kmr input{font-size:calc(21px*var(--b))}.buyuk .sat.f3{grid-template-columns:90px 1fr}.buyuk .sat.f3 .fy small{display:block;margin:0}}
 
 /* Renkli teknik açıklamalar: solda renk şeridi, yanında hüküm */
 .r1{--r:var(--yes)}.r2{--r:var(--sar)}.r3{--r:var(--kir)}
-.tkl{margin:0}.tk{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:12px 0 13px 14px;border-bottom:1px solid var(--line);border-left:6px solid var(--line)}.tk.r1,.tk.r2,.tk.r3{border-left-color:var(--r)}
-.tk dt{font-size:calc(18px*var(--b))}.tk dd{margin:0;text-align:right;font:700 calc(21px*var(--b))/1.25 var(--dar);font-variant-numeric:tabular-nums;max-width:56vw}.tk dd small{display:block;font:500 calc(16px*var(--b))/1.3 Barlow,sans-serif;color:var(--soft)}
-.tk p{grid-column:1/-1;margin:5px 0 0;font-size:calc(17px*var(--b));line-height:1.42;color:var(--soft)}.tk p b{color:var(--r)}
-.huk{display:block;width:100%;text-align:left;margin:16px 0;padding:12px 14px 13px;border:2px solid var(--r);border-left-width:8px;background:var(--bg);color:var(--ink)}.huk span{display:block;font-size:calc(17px*var(--b));color:var(--soft)}.huk>b{display:block;font:700 calc(29px*var(--b))/1.15 var(--dar);color:var(--r)}.huk p{margin:4px 0 0;font-size:calc(17px*var(--b));line-height:1.42}
-.et{display:inline-block;font:700 calc(16px*var(--b))/1 var(--dar);color:var(--r);border:2px solid var(--r);padding:4px 7px 5px;margin:6px 6px 0 0}
-.yk{border-bottom:1px solid var(--line);border-left:6px solid var(--r)}.yk>summary{display:grid;grid-template-columns:46px 1fr auto 18px;gap:10px;align-items:center;min-height:58px;padding:6px 0 6px 11px;cursor:pointer;list-style:none}.yk>summary::-webkit-details-marker{display:none}.yk>summary b{font-size:calc(22px*var(--b))}.yk>summary strong{text-align:right;font-size:calc(19px*var(--b))}
-.yk>summary i{display:block;height:9px;background:var(--line)}.yk>summary em{display:block;font:700 calc(16px*var(--b))/1.2 var(--dar);color:var(--r);margin-top:4px}
-.yk>summary::after{margin:0;width:18px;font-size:calc(26px*var(--b))}.yk[open]>summary{border-bottom:1px solid var(--line)}.yk[open]>summary i{background:var(--ink)}
-.yi{padding:4px 0 16px 11px}.yi h3{margin:18px 0 4px}.yi .hk{font-size:calc(17px*var(--b))}
-.ym{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1px 12px;padding:11px 0 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}.ym>b{font:700 calc(20px*var(--b))/1.25 var(--dar)}.ym>i{grid-column:2;grid-row:1;font-style:normal;font-weight:700;font-size:calc(19px*var(--b))}.ym>.s,.ym>.yo,.ym>.es{grid-column:1/-1}.ym>.yo{font-size:calc(17px*var(--b))}.ym{grid-auto-flow:row}
-.rk{display:block;border:2px solid var(--ink);padding:12px 14px 14px;margin-top:-2px;color:inherit;text-decoration:none}.ru{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.ru b{font:700 calc(21px*var(--b))/1.2 var(--dar)}.ru strong{font-size:calc(20px*var(--b));white-space:nowrap}
-.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px 10px;margin-top:8px}.rg small{display:block;font-size:calc(16px*var(--b));line-height:1.25;color:var(--soft)}.rg b{font-size:calc(18px*var(--b))}
-.kn{margin:22px 0 6px}.kr{display:grid;grid-template-columns:1fr auto 66px;gap:12px;align-items:center;width:100%;min-height:50px;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font-size:calc(17px*var(--b))}.kr b{font:700 calc(18px*var(--b))/1.15 var(--dar);color:var(--r);text-align:right;max-width:40vw}.kr i{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.kr u{height:14px;background:var(--r)}.kr u.bos{background:none;border:1px solid var(--line)}
-.kac{border-left:6px solid var(--r);padding:2px 0 2px 12px;margin:14px 0 8px;font-size:calc(17px*var(--b));line-height:1.42}
-.es{display:block}.psi{list-style:none;margin:8px 0 12px;padding:0;border:1px solid var(--line)}.psi li+li{border-top:1px solid var(--line)}.psi a{display:flex;justify-content:space-between;gap:12px;min-height:50px;align-items:center;padding:7px 12px;color:var(--ink);text-decoration:none;font-size:calc(17px*var(--b))}.psi b{font:700 calc(18px*var(--b))/1.2 var(--dar);white-space:nowrap}.psi .bu a{background:var(--ink);color:var(--bg);font-weight:700}
+.tkl{margin:0}.tk{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:12px 10px 13px 13px;background:var(--kart);border-bottom:1px solid var(--line);border-left:6px solid var(--line)}.tk.r1,.tk.r2,.tk.r3{border-left-color:var(--r)}
+.tk dt{font-size:calc(17px*var(--b))}.tk dd{margin:0;text-align:right;font:700 calc(20px*var(--b))/1.25 var(--dar);font-variant-numeric:tabular-nums;max-width:56vw}.tk dd small{display:block;font:500 calc(15px*var(--b))/1.3 Barlow,sans-serif;color:var(--soft)}
+.tk p{grid-column:1/-1;margin:5px 0 0;font-size:calc(16px*var(--b));line-height:1.42;color:var(--soft)}.tk p b{color:var(--r)}
+.huk{display:block;width:100%;text-align:left;margin:14px 0;padding:12px 14px 13px;border:2px solid var(--r);border-left-width:8px;background:var(--kart);color:var(--ink)}.huk span{display:block;font-size:calc(16px*var(--b));color:var(--soft)}.huk>b{display:block;font:700 calc(27px*var(--b))/1.15 var(--dar);color:var(--r)}.huk p{margin:4px 0 0;font-size:calc(16px*var(--b));line-height:1.42}
+.et{display:inline-block;font:700 calc(15px*var(--b))/1 var(--dar);color:var(--r);border:1.5px solid var(--r);padding:4px 7px 5px;margin:6px 6px 0 0}
+.yk{border-bottom:1px solid var(--line);border-left:6px solid var(--r);background:var(--kart)}.yk>summary{display:grid;grid-template-columns:46px 1fr auto 18px;gap:10px;align-items:center;min-height:56px;padding:6px 6px 6px 11px;cursor:pointer;list-style:none}.yk>summary::-webkit-details-marker{display:none}.yk>summary b{font-size:calc(21px*var(--b))}.yk>summary strong{text-align:right;font-size:calc(18.5px*var(--b))}
+.yk>summary i{display:block;height:9px;background:var(--line)}.yk>summary em{display:block;font:700 calc(15px*var(--b))/1.2 var(--dar);color:var(--r);margin-top:4px}
+.yk>summary::after{margin:0;width:18px;font-size:calc(25px*var(--b))}.yk[open]>summary{border-bottom:1px solid var(--line)}.yk[open]>summary i{background:var(--ana)}
+.yi{padding:4px 10px 16px 11px}.yi h3{margin:16px 0 4px}.yi .hk{font-size:calc(16.5px*var(--b))}
+.ym{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1px 12px;padding:11px 0 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}.ym>b{font:700 calc(19px*var(--b))/1.25 var(--dar)}.ym>i{grid-column:2;grid-row:1;font-style:normal;font-weight:700;font-size:calc(18.5px*var(--b))}.ym>.s,.ym>.yo,.ym>.es{grid-column:1/-1}.ym>.yo{font-size:calc(16px*var(--b))}.ym{grid-auto-flow:row}
+.rk{display:block;border:2px solid var(--ink);background:var(--kart);padding:12px 14px 14px;margin-top:-2px;color:inherit;text-decoration:none}.ru{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.ru b{font:700 calc(20px*var(--b))/1.2 var(--dar)}.ru strong{font-size:calc(19.5px*var(--b));white-space:nowrap}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px 10px;margin-top:8px}.rg small{display:block;font-size:calc(15px*var(--b));line-height:1.25;color:var(--soft)}.rg b{font-size:calc(17.5px*var(--b))}
+.kac{border-left:6px solid var(--r);background:var(--kart);padding:8px 12px;margin:12px 0 8px;font-size:calc(16px*var(--b));line-height:1.42}
+.es{display:block}.psi{list-style:none;margin:8px 0 12px;padding:0;border:1.5px solid var(--line);background:var(--kart)}.psi li+li{border-top:1px solid var(--line)}.psi a{display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center;padding:7px 12px;color:var(--ink);text-decoration:none;font-size:calc(16.5px*var(--b))}.psi b{font:700 calc(17.5px*var(--b))/1.2 var(--dar);white-space:nowrap}.psi .bu a{background:var(--ana);color:var(--anaust);font-weight:700}
 
-.deger small{display:block;font-size:calc(16px*var(--b));line-height:1.35;color:var(--soft);margin-top:3px}.ksa{margin:10px 0 0;font-size:calc(17px*var(--b));color:var(--soft)}
-.kare dd small{display:block;font-weight:400;font-size:calc(15px*var(--b));color:var(--soft)}.psi small{font-weight:400;font-size:calc(15px*var(--b))}
+.deger small{display:block;font-size:calc(15px*var(--b));line-height:1.35;color:var(--soft);margin-top:3px}.ksa{margin:10px 0 0;font-size:calc(16px*var(--b));color:var(--soft)}
+.kare dd small{display:block;font-weight:500;font-size:calc(14.5px*var(--b));color:var(--soft)}.psi small{font-weight:400;font-size:calc(14.5px*var(--b))}
 </style>
 </head>
 <body>
@@ -232,11 +355,11 @@ const M=[
 {b:'Volkswagen',n:'Tayron',g:'suv',L:4792,V:885,y:{M:7.6},k:['yeni','dsgsor'],p:['Life|1.5 eTSI DSG|150|A|M|4083100|','Life 7 koltuk|1.5 eTSI DSG|150|A|M|4194100|','Elegance|1.5 eTSI DSG|150|A|M|4962100|','Elegance 7 koltuk|1.5 eTSI DSG|150|A|M|5074100|','R-Line|1.5 eTSI DSG|150|A|M|5295100|','R-Line 7 koltuk|1.5 eTSI DSG|150|A|M|5402100|']},
 {b:'Volkswagen',n:'Passat Variant',g:'sw',L:4917,V:690,y:{M:6.4,D:6.3,B:8.8},k:['dsgsor'],p:['Impression|1.5 eTSI DSG|150|A|M|4010100|','Business|1.5 eTSI DSG|150|A|M|4553100|','Elegance|1.5 eTSI DSG|150|A|M|5053100|','R-Line|1.5 eTSI DSG|150|A|M|5193100|','Elegance 4Motion|2.0 TDI DSG|193|A|D|7623100|','R-Line 4Motion|2.0 TSI DSG|265|A|B|7666100|','R-Line 4Motion|2.0 TDI DSG|193|A|D|7805100|']},
 {b:'Renault',n:'Clio',g:'hb',L:4116,V:391,y:{B:6.3},k:['yeni','edc'],d:'Evolution Plus: 16 inç jant, 10,1 inç ekran, anahtarsız giriş, adaptif hız sabitleyici; klima manuel. Esprit Alpine: 18 inç jant, otomatik klima, kör nokta uyarısı, kablosuz şarj.',du:'https://www.donanimhaber.com/yeni-renault-clio-2026-turkiye-fiyati-aciklandi--201848',p:['Evolution Plus|1.2 TCe EDC|115|A|B|1830000|','Esprit Alpine|1.2 TCe EDC|115|A|B|2035000|']},
-{b:'Renault',n:'Megane Sedan',g:'sd',L:4632,V:550,y:{B:7,D:5.2},k:[],p:['Touch|1.3 TCe|140|M|B|1841000||tce13','Touch|1.3 TCe EDC|140|A|B|2199000||tce13,edc','Icon|1.3 TCe EDC|140|A|B|2349000||tce13,edc','Icon|1.5 Blue dCi EDC|115|A|D|2699000||dci15,edc']},
-{b:'Renault',n:'Duster',g:'suv',L:4343,V:472,y:{L:9.5,B:7.4,H:5.8,M:6.5},k:[],p:['Evolution|Eco-G LPG|120|M|L|1865000||yeni','Evolution|1.3 TCe EDC|145|A|B|2050000||tce13,edc','Evolution 4x4|Hybrid 4x4|150|A|M|2850000||yeni','Techno|1.3 TCe EDC|145|A|B|2200000||tce13,edc','Techno|Full hybrid E-Tech|160|A|H|2725000||yeni','Techno 4x4|Hybrid 4x4|150|A|M|2920000||yeni']},
-{b:'Renault',n:'Captur',g:'suv',L:4239,V:484,y:{M:6.4},k:['tce13','edc'],p:['Techno|Mild hybrid EDC|140|A|M|2325000|']},
-{b:'Renault',n:'Boreal',g:'suv',L:4556,V:545,y:{B:7.6,H:5.9,M:6.7},k:['yeni'],p:['Evolution|1.3 TCe EDC|145|A|B|2379000|2269000|tce13,edc','Evolution 4x4|Hybrid 4x4|150|A|M|3159000|','Techno|1.3 TCe EDC|145|A|B|2899000|2760000|tce13,edc','Techno|Full hybrid E-Tech|160|A|H|3149000|','Techno 4x4|Hybrid 4x4|150|A|M|3319000|','Iconic|1.3 TCe EDC|145|A|B|3199000||tce13,edc','Iconic|Full hybrid E-Tech|160|A|H|3399000|']},
-{b:'Renault',n:'Austral',g:'suv',L:4510,V:500,y:{M:7,H:5.6},k:[],p:['Esprit Alpine|Mild hybrid|150|A|M|3220000|','Esprit Alpine|Full hybrid E-Tech|200|A|H|3650000|']},
+{b:'Renault',n:'Megane Sedan',g:'sd',L:4632,V:503,y:{B:7,D:5.2},k:[],p:['Touch|1.3 TCe|140|M|B|1841000||tce13','Touch|1.3 TCe EDC|140|A|B|2199000||tce13,edc','Icon|1.3 TCe EDC|140|A|B|2349000||tce13,edc','Icon|1.5 Blue dCi EDC|115|A|D|2699000||dci15,edc']},
+{b:'Renault',n:'Duster',g:'suv',L:4343,V:472,y:{L:9.5,B:7.4,H:5.8,M:6.5},k:[],p:['Evolution|Eco-G LPG|120|M|L|1865000||yeni','Evolution|1.3 TCe EDC|145|A|B|2050000||tce13,edc','Evolution 4x4|1.2 Benzin Hybrid 4x4|150|A|M|2850000||yeni','Techno|1.3 TCe EDC|145|A|B|2200000||tce13,edc','Techno|Full hybrid E-Tech|160|A|H|2725000||yeni','Techno 4x4|1.2 Benzin Hybrid 4x4|150|A|M|2920000||yeni']},
+{b:'Renault',n:'Captur',g:'suv',L:4239,V:422,y:{M:6.4},k:['tce13','edc'],p:['Techno|1.3 TCe Mild hybrid EDC|140|A|M|2325000|']},
+{b:'Renault',n:'Boreal',g:'suv',L:4556,V:545,y:{B:7.6,H:5.9,M:6.7},k:['yeni'],p:['Evolution|1.3 TCe EDC|145|A|B|2379000|2269000|tce13,edc','Evolution 4x4|1.2 Benzin Hybrid 4x4|150|A|M|3159000|','Techno|1.3 TCe EDC|145|A|B|2899000|2760000|tce13,edc','Techno|Full hybrid E-Tech|160|A|H|3149000|','Techno 4x4|1.2 Benzin Hybrid 4x4|150|A|M|3319000|','Iconic|1.3 TCe EDC|145|A|B|3199000||tce13,edc','Iconic|Full hybrid E-Tech|160|A|H|3399000|']},
+{b:'Renault',n:'Austral',g:'suv',L:4510,V:500,y:{M:7,H:5.6},k:[],p:['Esprit Alpine|1.3 TCe Mild hybrid|150|A|M|3220000|','Esprit Alpine|Full hybrid E-Tech|200|A|H|3650000|']},
 {b:'Renault',n:'Rafale',g:'suv',L:4710,V:530,y:{H:5.6},k:['yeni'],p:['Esprit Alpine|Full hybrid E-Tech|200|A|H|4050000|']},
 {b:'Renault',n:'R5 E-Tech',g:'hb',L:3922,V:326,y:{E:15.5},k:['yeni'],p:['Techno EV52|Elektrik|150|A|E|2140000|']},
 {b:'Renault',n:'Scenic E-Tech',g:'suv',L:4470,V:545,y:{E:18},k:['yeni'],p:['Esprit Alpine EV87|Elektrik|220|A|E|3490000|']},
@@ -244,7 +367,7 @@ const M=[
 {b:'Dacia',n:'Sandero Stepway',g:'suv',L:4120,V:328,y:{L:8.6},k:['yeni'],p:['Expression|Eco-G 120 otomatik|120|A|L|1806000|1630000','Extreme|Eco-G 120 otomatik|120|A|L|1871000|1705000']},
 {b:'Dacia',n:'Logan',g:'sd',L:4396,V:528,y:{B:6.2,L:8.4},k:[],p:['Essential|TCe 100|100|M|B|1470000|1328000|tce10','Expression|Eco-G 120 otomatik|120|A|L|1734000|1615000|yeni','Journey|Eco-G 120 otomatik|120|A|L|1809000|1690000|yeni']},
 {b:'Dacia',n:'Jogger',g:'mpv',L:4547,V:708,y:{L:9,B:6.8},k:[],p:['Expression 5 koltuk|Eco-G 120|120|M|L|1750000|1650000|yeni','Expression 7 koltuk|Eco-G 120|120|M|L|1790000|1700000|yeni','Extreme 7 koltuk|TCe 110|110|M|B|1650000|1550000|tce10','Extreme 5 koltuk|Eco-G 120|120|M|L|1760000|1660000|yeni','Extreme 7 koltuk|Eco-G 120 otomatik|120|A|L|1904000|1830000|yeni']},
-{b:'Dacia',n:'Striker',g:'suv',L:4620,V:602,y:{L:9.4,H:5.8},k:['yeni'],p:['Expression|Mild hybrid-G 140|140|A|L|2199000|1999000','Journey|Mild hybrid-G 140|140|A|L|2299000|2099000','Journey|Hybrid 155|155|A|H|2449000|2249000']},
+{b:'Dacia',n:'Striker',g:'suv',L:4620,V:602,y:{L:9.4,H:5.8},k:['yeni'],p:['Expression|Benzin+LPG Mild hybrid-G 140|140|A|L|2199000|1999000','Journey|Benzin+LPG Mild hybrid-G 140|140|A|L|2299000|2099000','Journey|Hybrid 155|155|A|H|2449000|2249000']},
 {b:'Citroën',n:'ë-C3',g:'hb',L:4015,V:310,y:{E:17},k:['yeni'],p:['Max|Elektrik 83 kW|113|A|E|1740000|1620000']},
 {b:'Citroën',n:'C3 Aircross',g:'suv',L:4395,V:460,y:{M:6.4},k:['hyb145'],p:['Plus|1.2 Hybrid 145|145|A|M|2280000|','Collection|1.2 Hybrid 145|145|A|M|2290000|2190000','Max|1.2 Hybrid 145|145|A|M|2320000|2220000']},
 {b:'Citroën',n:'C4',g:'hb',L:4360,V:380,y:{M:6},k:['hyb145'],p:['You|1.2 Hybrid 145|145|A|M|2295000|2140000','Max|1.2 Hybrid 145|145|A|M|2345000|']},
@@ -279,19 +402,19 @@ const M=[
 {b:'Kia',n:'Picanto',g:'hb',L:3605,V:255,y:{B:5.8},k:[],p:['Feel|1.0 AMT|67|A|B|1460000|','Cool|1.0 AMT|67|A|B|1470000|']},
 {b:'Kia',n:'Stonic',g:'suv',L:4165,V:352,y:{B:6.6},k:['dct7'],p:['Cool|1.0 T-GDI DCT|100|A|B|1960000|1830000','Elegance|1.0 T-GDI DCT|100|A|B|1995000|1875000','Prestige|1.0 T-GDI DCT|100|A|B|2290000|2190000']},
 {b:'Kia',n:'XCeed',g:'suv',L:4395,V:426,y:{M:6.6},k:['dct7'],p:['Cool|1.0 T-GDI MHEV DCT|115|A|M|2099000|']},
-{b:'Kia',n:'Seltos',g:'suv',L:null,V:null,y:{B:8},k:['yeni','dct7'],p:['Cool|1.6 T-GDI DCT|180|A|B|2549000|2249000','Elegance|1.6 T-GDI DCT|180|A|B|3215000|2965000','X-Line|1.6 T-GDI DCT|180|A|B|3399000|3149000']},
+{b:'Kia',n:'Seltos',g:'suv',L:4430,V:483,y:{B:8},k:['yeni','dct7'],p:['Cool|1.6 T-GDI DCT|180|A|B|2549000|2249000','Elegance|1.6 T-GDI DCT|180|A|B|3215000|2965000','X-Line|1.6 T-GDI DCT|180|A|B|3399000|3149000']},
 {b:'Kia',n:'Sportage',g:'suv',L:4540,V:591,y:{B:8.4},k:['dct7'],d:'Dur-kalklı akıllı hız sabitleyici tüm paketlerde standart.',du:'https://www.makinaegitimi.com/hyundai-tucson-vs-kia-sportage-ayni-altyapi-iki-farkli-strateji/',p:['Live|1.6 T-GDI DCT|150|A|B|2249000|2139000','Vision|1.6 T-GDI DCT|150|A|B|2550000|2387000','Cool|1.6 T-GDI DCT|150|A|B|2750000|2650000','Elegance|1.6 T-GDI DCT|150|A|B|3075000|2925000','GT-Line Design|1.6 T-GDI DCT|150|A|B|3140000|2990000','Prestige|1.6 T-GDI DCT|150|A|B|3340000|3240000','GT-Line|1.6 T-GDI DCT|150|A|B|3500000|3250000']},
 {b:'Kia',n:'Sorento',g:'suv',L:4815,V:null,y:{H:7.4},k:[],p:['Elegance 7 koltuk|1.6 T-GDI Hibrit|239|A|H|5980000|5780000','Prestige Smart 5 koltuk|1.6 T-GDI Hibrit|239|A|H|6390000|6240000','Prestige Smart 7 koltuk|1.6 T-GDI Hibrit|239|A|H|6530000|6380000']},
 {b:'Kia',n:'EV2',g:'suv',L:4060,V:362,y:{E:16},k:['yeni'],p:['Cool|Elektrik|147|A|E|1819000|1749000','Elegance|Elektrik|147|A|E|1999000|1929000','Elegance Long Range|Elektrik|135|A|E|2199000|2099000']},
 {b:'Kia',n:'EV3',g:'suv',L:4300,V:460,y:{E:16.5},k:['yeni'],p:['Cool Long Range|Elektrik|204|A|E|2450000|','Elegance Comfort|Elektrik|204|A|E|2485000|','Elegance Long Range|Elektrik|204|A|E|3199000|','Prestige|Elektrik|204|A|E|3199000|','GT-Line Long Range|Elektrik|204|A|E|3790000|']},
 {b:'Kia',n:'Niro EV',g:'suv',L:4420,V:475,y:{E:16.5},k:[],p:['Elegance|Elektrik|204|A|E|2299000|']},
 {b:'Kia',n:'EV6',g:'suv',L:4695,V:490,y:{E:18},k:[],p:['Elegance|Elektrik|170|A|E|3790000|']},
-{b:'Kia',n:'EV9',g:'suv',L:5010,V:null,y:{E:22},k:[],p:['Prestige 7 koltuk|Elektrik|203|A|E|6540000|6390000','GT-Line 6 koltuk|Elektrik|385|A|E|7870000|7720000']},
+{b:'Kia',n:'EV9',g:'suv',L:5010,V:312,y:{E:22},k:[],p:['Prestige 7 koltuk|Elektrik|203|A|E|6540000|6390000','GT-Line 6 koltuk|Elektrik|385|A|E|7870000|7720000']},
 {b:'Suzuki',n:'Swift',g:'hb',L:3860,V:265,y:{M:5.2},k:[],p:['Hibrit (başlangıç)|1.2 Hybrid|83|A|M|2079000|']},
 {b:'Suzuki',n:'Vitara',g:'suv',L:4185,V:null,y:{M:6.3},k:['suz14'],p:['Hibrit (başlangıç)|1.4 BoosterJet Hybrid|129|A|M|2178000|2133000']},
 {b:'Suzuki',n:'S-Cross',g:'suv',L:4300,V:430,y:{M:6.3},k:['suz14'],p:['Hibrit (başlangıç)|1.4 BoosterJet Hybrid|129|A|M|2365000|2235000']},
-{b:'Subaru',n:'Crosstrek',g:'suv',L:4495,V:null,y:{M:8.3},k:[],p:['Xclusive (2025 model)|2.0i e-BOXER|136|A|M|3977671|3249900']},
-{b:'Subaru',n:'Forester',g:'suv',L:4670,V:null,y:{M:8.8},k:[],p:['Style (2026 model)|2.0i e-BOXER|136|A|M|5779900|','Style (2025 model)|2.0i e-BOXER|136|A|M|4979900|4879900']},
+{b:'Subaru',n:'Crosstrek',g:'suv',L:4495,V:315,y:{M:8.3},k:[],p:['Xclusive (2025 model)|2.0i e-BOXER|136|A|M|3977671|3249900']},
+{b:'Subaru',n:'Forester',g:'suv',L:4670,V:508,y:{M:8.8},k:[],p:['Style (2026 model)|2.0i e-BOXER|136|A|M|5779900|','Style (2025 model)|2.0i e-BOXER|136|A|M|4979900|4879900']},
 {b:'Togg',n:'T10X',g:'suv',L:4599,V:441,y:{E:19},k:['togg'],p:['V1 Standart Menzil|Elektrik|218|A|E|1909048|','V1 Uzun Menzil|Elektrik|218|A|E|2219668|','V2 Uzun Menzil|Elektrik|218|A|E|2411000|','V2 4More Obsidiyen|Elektrik 4x4|435|A|E|3218137|']}
 ];
 
@@ -702,7 +825,7 @@ Renault|Fluence|Fluence|2009|2016|462|530|60|Çok geniş arka koltuk;Uygun fiyat
 Renault|Symbol|Symbol|2008|2020|426-435|510|50|Büyük bagaj;Çok ucuz bakım|Güvenlik donanımı az;Sade iç mekân
 Renault|Taliant|Taliant|2021|2025|440|528|50|LPG seçeneği;Büyük bagaj|Sade malzeme;Yalıtım zayıf
 Renault|Captur|Captur 1|2013|2019|412|377|45|Yüksek oturuş;Kaydırmalı arka koltuk|1.2 TCe riskli;Sert plastik
-Renault|Captur|Captur 2|2020|2026|423|422|48|Geniş bagaj;Güvenlik donanımı|EDC titremesi
+Renault|Captur|Captur 2|2020|2026|423|422-536|48|Geniş bagaj;Kaydırmalı arka koltuk;Güvenlik donanımı|EDC titremesi
 Renault|Kadjar|Kadjar|2015|2022|445|472|55|Rahat, geniş;Qashqai ile ortak parça|1.2 TCe riskli;Yavaş multimedya
 Renault|Austral|Austral|2022|2026|451|500|55|Kaliteli iç mekân;Hibritte az yakıt|Sert süspansiyon;Pahalı parça
 Renault|Talisman|Talisman|2015|2022|485|608|51|Çok büyük bagaj;Donanımlı|Hızlı değer kaybı;Büyük kasada küçük motor
@@ -946,7 +1069,11 @@ Kia|EV2|EV2|2026|2026|406|362|batarya 42/61 kWh|Kompakt boyut;Hızlı şarj|Yeni
 Kia|EV3|EV3|2025|2026|430|460|batarya|Uzun menzil;Geniş bagaj|Yeni model, uzun dönem verisi az
 Kia|EV6|EV6|2022|2026|470|490|batarya|Çok hızlı 800V şarj;Performans|2022-2024’te ICCU geri çağırması
 Fiat|Grizzly|Grizzly|2026|2026|439|545|44|Geniş bagaj;Uygun fiyat|Yeni model, uzun dönem verisi yok
-Chery|Omoda 5|Omoda 5|2023|2026|440|378|51|Zengin donanım;5 yıldız Euro NCAP|Şehirde çok yakar;Bagaj sınıfına göre küçük`;
+Chery|Omoda 5|Omoda 5|2023|2026|440|378|51|Zengin donanım;5 yıldız Euro NCAP|Şehirde çok yakar;Bagaj sınıfına göre küçük
+Kia|EV9|EV9|2023|2026|501|312|batarya 99,8 kWh|7 koltuk seçeneği (5 koltukta 828 lt);Çok hızlı 800V şarj;Geniş iç mekân|Çok büyük, şehirde park zor;Fiyat yüksek
+Kia|Seltos|Seltos|2020|2026|443|483|50|Geniş bagaj;Yüksek oturuş|Yeni nesil Türkiye verisi sınırlı
+Subaru|Crosstrek|Crosstrek|2023|2026|450|315|48|Sürekli 4x4;Güvenlik donanımı zengin|Küçük bagaj;Yüksek yakıt
+Subaru|Forester|Forester 6|2025|2026|467|508|48|Sürekli 4x4;Geniş bagaj ve görüş açısı|Yakıtı yüksek;Fiyat yüksek`;
 // Şanzımanlar: [marka deseni, ad deseni, tür, açıklama, bakım, kronik]
 const S_=[
 ['*','E-?CVT','e-CVT (hibrit)','Klasik kavraması ve vitesi yoktur. En dayanıklı otomatiklerden.','Yağını 100.000 km civarında kontrol ettir.',''],
@@ -962,7 +1089,7 @@ const S_=[
 ['*','DCT|E-?DCS\\d?|E-?DCT|PDK|POWERSHIFT|TCT|DDCT|DGT|\\bDKG','Çift kavrama','İki kavramalı hızlı otomatik.','Türüne göre yağ değişimi ister.',''],
 ['*','EASYTRON|DUALOG|\\bEGS|\\bETG|EASY-?R|\\bBMP|\\bMCP|\\bAMT|SENSODR|ROBOT|M\\.?MATIC|SOFTOUCH|DURASHIFT','Robotize manuel','Manuel kutuya eklenmiş otomatik kavrama. Yavaş ve sarsıntılı.','Kavrama aşınır, hidrolik ünite kontrol edilmeli.',''],
 ['*','(?:\\b|\\d)EAT ?\\d|\\d ?ATX|GEARTR|AUTO ?6R|AISIN|STEPTRON|G-?TRONIC|GEARTRON|TIPTRON|\\bAT ?\\d{1,2}\\b|\\b\\d{1,2}AT4?\\b','Klasik otomatik (tork konvertörlü)','Dayanıklı ve yumuşak.','Yağını 60-80 bin km’de değiştir.',''],
-['*','\\bOV\\b|\\bAT\\b|A/T|OTOMAT|\\bOTM|\\bOTO\\b|\\bAUTO','Otomatik (türü listede yazmıyor)','Listede yalnız otomatik olduğu yazıyor.','Türünü ilandan veya şasi numarasından doğrula.',''],
+['*','\\bOV\\b|\\bAT\\b|A/T|OTOMAT|\\bOTM|\\bOTO\\b|\\bAUTO','Otomatik (türü ilandan doğrula)','TSB listesinde yalnız otomatik olduğu geçiyor.','Şanzıman türünü ilandan veya şasi numarasından doğrula.',''],
 ['*','\\bMT ?\\d?\\b|\\dMT\\b|MANUEL|M/T|BVM ?\\d','Manuel','En basit ve ucuz yapı.','Baskı balata 100-200 bin km.','']
 ];
 /* Aralık 2026 denetimi: iki ayrı turun kaynakla gösterdiği düzeltmeler */
@@ -6078,7 +6205,7 @@ const yakit=(b,mo,ad)=>{const a=ad.toLocaleUpperCase('en').replace(/İ/g,'I'),ic
  if(b==='Lexus'&&/\d{3}H\+?/.test(a)||/PLUG|DM-?P\b|TFSI ?E\b|\bE-?DCS7\b/.test(a)||b==='Mercedes-Benz'&&/\b\d{3} ?E\b/.test(a)&&!/\bEQ/.test(a))return'H';
  if(/^(HILUX|L200|NAVARA|BT-50|PROACE)/.test(a)||/^RANGER/.test(a)&&!/3\.0/.test(a)||/^VITO|^SPACETOURER/.test(a)||b==='Opel'&&(/1\.5 ?(102|120|122|130)\b/.test(a)||/^ZAFIRA.*2\.[02] ?(145|180)\b/.test(a)||/\bDTE?\b/.test(a))||/^(Hyundai|Kia)$/.test(b)&&/1\.6.*136.*MHEV/.test(a)||/\bDSL\b|\bMJT\b|\bMJ II|DI-?DC|D-CAT|D 4D|\bCRD\b|2\.2 VGT|BLUE 130|QUADROJET|ECOJET|\bM\.ET\b/.test(a)||b==='Fiat'&&mo==='Egea'&&/1\.6.*(?:\.JET|120 DCT)/.test(a)||/[1-4]\.\d ?D(\d{3})?(?![\w\/-])/.test(a)||/MHEV/.test(a)&&/TDI|CRDI|DIZEL/.test(a))return'D';
  if(EVB.test(b)||EVM.test(mo)&&!/DM-?I|HYBRID/.test(a)||/ELEK|KWH|\bBEV\b|^E-(208|2008|308|408|3008|5008|C3|C4|C5|UP|GOLF|DOBLO)|E-TECH ELEC/.test(a)||!icten&&/\d ?KW\b/.test(a))return'E';
- if(/MHEV|M-?HYBRID|MILD|E-?TSI|\b48V|\bE-?DCS6\b/.test(a)||b==='Volvo'&&/\bB[3-6]\b/.test(a)||b==='Jeep / Chrysler'&&/AVENGER.*4XE.*1\.2/.test(a))return/\bB[3-6]\b.*(DIZEL|\(D|\bD\b)/.test(a)?'D':'M';
+ if(/MHEV|M-?HYBRID|MILD|E-?TSI|\b48V|\bE-?DCS6\b/.test(a)||b==='Volvo'&&/\bB[3-6]\b/.test(a)||b==='Jeep / Chrysler'&&/AVENGER.*4XE.*1\.2/.test(a)){if(/LPG|ECO-?G|MILD HYBRID-G/.test(a))return'L';if(/\bB[3-6]\b.*(DIZEL|\(D|\bD\b)|TDI|DCI|HDI|CDTI|CRDI|M\.? ?JET|MULTIJET|TDCI|CDI|DIZEL|DIESEL|ECOBLUE|BLUETEC/.test(a)||/^(BMW|Mini)$/.test(b)&&/\d\d ?L?DA?\b/.test(a)||/^(Mercedes-Benz|Jaguar|Range Rover|Land Rover)$/.test(b)&&/\d{3} ?D\b|\bD\d{3}\b/.test(a))return'D';return'M'}
  if(/HYBR|HIBR|HYB\b|HEV|\bE-?TECH|E-?POWER|DM-?I|RECHARGE|E-?HYBRID|\bT[68] (TWIN|RE)|\d{3}E\b/.test(a))return/^(Peugeot|Citroën|Opel|Fiat|DS|Jeep|Suzuki)/.test(b)&&/1\.[02456]/.test(a)&&!/PLUG|PHEV|225|\b300\b|\b1[89][05]\b/.test(a)?'M':'H';
  if(/TDI|DCI|HDI|CDTI|CRDI|D-?4D|M\.? ?JET|MULTIJET|TDCI|CDI|DIZEL|DIESEL|DTEC|CTDI|ECOBLUE|TD4|SD4|TDV|SDV|JTD|SKY-?D|BLUETEC|XDI|DI-?D\b|DDIS|\bD[2345]\b/.test(a)||/^(BMW|Mini)$/.test(b)&&/\d\d ?L?DA?\b|\bCOOPER S?D\b|\bONE D\b/.test(a)||/^(Mercedes-Benz|Jaguar|Range Rover|Land Rover)$/.test(b)&&/\d{3} ?D\b|\bD\d{3}\b/.test(a))return'D';
  if(b==='Jeep / Chrysler'&&/1\.6|2\.2/.test(a)||b==='Ford'&&/^TOURNEO/.test(a)&&!/1\.0|ECOBOOST|PHEV/.test(a))return'D';if(/LPG|ECO-?G|BI-?FUEL|TGI/.test(a))return'L';return'B'};
@@ -6088,7 +6215,7 @@ const motorBul=(b,ad,y,f)=>{const an=b+'|'+ad+'|'+y+'|'+f;if(an in EO)return EO[
 const GENEL=Object.fromEntries(Object.entries({B:['Çevrede bakımı kolay','Şehirde dizel ve hibritten çok yakar'],D:['Uzun yolda az yakar;Güçlü çekiş','Kısa mesafede partikül filtresi tıkanır'],L:['En ucuz yakıt gideri','Bagaj veya stepne yeri azalır;Tüp muayenesi gerekir'],H:['Şehirde az yakar','Hibrit akü garantisi sorulmalı'],M:['Benzinliye göre biraz az yakar','48V sistemin parçası pahalı'],E:['Yakıt ve bakım gideri düşük;Sessiz ve hızlanması iyi','Batarya sağlığı raporu istenmeli;Uzun yolda şarj planı gerekir']}).map(([f,v])=>[f,{t:'',gen:1,n:'Bu motorun ailesi kayıtlı değil, genel bilgi gösteriliyor.',arti:v[0].split(';'),eksi:v[1].split(';'),k:[]}]));
 const EVSANZ={t:'Tek vites',n:'Elektrikli araçta klasik şanzıman yoktur.',bak:'Redüktör yağını üretici takvimine göre sor.',k:''};
 const hacim=ad=>{if(/\b1\.750\b/.test(ad))return 1.75;const m=ad.match(/(?:^|[^\d.]|[A-ZÇĞİÖŞÜ]\.)([0-6]\.\d)(?:\d?(?!\d)|(?=16V))/i);return m?+m[1]:null};
-const LUKS=/^(Mercedes-Benz|BMW|Land Rover|Range Rover|Jaguar|Lexus|Infiniti|Maserati|Porsche|Cupra)$/,LOTO={t:'Otomatik (büyük olasılıkla)',n:'Listede vites türü yazmıyor. Bu araçların çoğu otomatiktir.',bak:'Türünü ilandan doğrula.',k:''},LMAN={t:'Manuel (büyük olasılıkla)',n:'Listede otomatik ibaresi yok, bu genelde manuel demektir.',bak:'İlandan doğrula. Baskı balata 100-200 bin km.',k:''};
+const LUKS=/^(Mercedes-Benz|BMW|Land Rover|Range Rover|Jaguar|Lexus|Infiniti|Maserati|Porsche|Cupra)$/,LOTO={t:'Otomatik (ilandan doğrula)',n:'Listede vites türü ayrı belirtilmemiş; bu sınıfta ağırlıkla otomatiktir.',bak:'Şanzıman türünü ilandan doğrula.',k:''},LMAN={t:'Manuel (ilandan doğrula)',n:'Listede otomatik ibaresi geçmiyor; ağırlıkla düz vitestir.',bak:'Vites türünü ilandan doğrula. Baskı balata 100-200 bin km.',k:''};
 const sanzBul=(b,ad,f)=>{if(f==='E')return EVSANZ;ad=ad.replace('POWERSIFT','POWERSHIFT').replace('ESASY-R','EASY-R');const s=SS.find(s=>(!s.b||s.b.includes(b))&&s.r.test(ad));if(s)return s;if(/E-?POWER/i.test(ad))return EVSANZ;if(f==='H')return/^(Toyota|Lexus|Honda)$/.test(b)?SS[0]:LOTO;if(f==='M'&&(/^(Peugeot|Citroën|Opel|Fiat|DS|Jeep \/ Chrysler)$/.test(b)&&/1\.[25]/.test(ad)))return SS.find(q=>q.t==='Çift kavrama');if(b==='Toyota'&&/^C-HR/.test(ad))return SS[1];return LUKS.test(b)||/^(Volvo|Jeep)/.test(b)&&f==='M'||/^(RS|S\d|R8|SQ|Q[78]|A8|MINI |PATROL|JEEP GRAND|LAND CRUISER|GENESIS|MULTIVAN|CAMRY|HIGHLANDER|EQUUS)/i.test(ad)?LOTO:LMAN};
 const otomatik=s=>s?!/^Manuel/.test(s.t):null;
 const GOV=[['CB',/CABRIO|ROADSTER/],['SW',/VARIANT|\bCOMBI\b|\bSW\b|ESTATE|TOURING|SPORTS ?TOURER|ACTIVE TOURER|AVANT|GRANDTOUR|S?\.?WAGON|\bSTW?\b|\bTS\b|SPORTSTOURER|\bMCV\b/],['HB',/\bHB\b|HATCHBACK|\b5K\b|SPORTBACK|GRAN COUPE|EGEA CROSS(?! WAGON)/],['SD',/SEDAN|\bSD\b|\b4K\b|\b4D\b|SALOON|\bNB\b/],['CP',/COUPE|\bGTC\b/]],GAD={HB:'hatchback',SD:'sedan',SW:'station',CP:'coupe',CB:'cabrio',HB3:'3 kapı',HB5:'5 kapı'};
@@ -6144,9 +6271,10 @@ const adblue=x=>{if(x.f!=='D')return null;const a=(x.ham||x.ad).toUpperCase(),b=
 const ABT=['Yok','Büyük olasılıkla yok','Yıla ve motora göre değişir','Büyük olasılıkla var','Var'],ABN=['Bu yılki motorda AdBlue sistemi yoktur. Deposu, pompası ve masrafı da olmaz.','Bu yıllarda bu sınıftaki dizellerin çoğunda AdBlue yoktu. Yakıt kapağının yanında mavi kapak yoksa araçta da yoktur.','Yakıt kapağının yanında mavi kapak varsa AdBlue’ludur. Satıcıya sor.','Yakıt kapağının yanındaki mavi kapaktan doğrula. Sistem iptal edilmişse muayenede sorun çıkar.','Depoya ara ara AdBlue eklenir. Sistem iptal edilmişse muayenede sorun çıkar.'];
 const adsiz=x=>{const q=x.ab===0||x.ab===1;if(q&&x.e&&/AdBlue/.test(JSON.stringify([x.e.t,x.e.n,x.e.eksi]))||q&&/Blue dCi/.test(x.e?.t))x.e={...x.e,t:x.e.t.replace(' / Blue dCi',''),n:x.e.n.replace(/[^.]*AdBlue[^.]*\./g,'').trim(),eksi:x.e.eksi.map(t=>t.replace('Enjektör, AdBlue ve filtre','Enjektör ve filtre')).filter(t=>!/AdBlue/.test(t))};
  if(q)x.k=x.k.map(k=>k==='dci15'?'dci15e':k);x.ks=x.ks.map(k=>({...k,eksi:k.eksi.filter(t=>!(/AdBlue/i.test(t)&&(q||x.f!=='D'))&&!(/dizel/i.test(t)&&x.f!=='D'))}))};
+const yakAd=x=>x.f==='D'&&/MHEV|M-?HYBRID|MILD|\b48V\b/i.test((x.ham||'')+' '+(x.motor||''))?'Dizel (hafif hibrit)':YAK[x.f];
 const tamamla=x=>{if(x.tam)return x;x.tam=1;const t=x.motor?x.motor+' '+x.ad:x.ad;x.e=motorBul(x.b,x.motor||x.ad,x.y,x.f);x.s=x.motor&&!x.oto?SS.at(-1):sanzBul(x.b,t,x.f);
- if(x.motor&&x.oto&&(!x.s||x.s===LMAN||/^Manuel/.test(x.s.t))){x.s=/^(Volkswagen|Audi|Skoda|Seat|Cupra)$/.test(x.b)?SS.find(s=>/^DSG/.test(s.t)):/^(Nissan|Subaru)$/.test(x.b)||x.b==='Suzuki'&&x.mo==='Swift'||x.b==='Renault'&&x.mo==='Austral'&&x.f==='M'?SS[1]:x.b==='Suzuki'?SS.find(s=>/^Klasik otomatik/.test(s.t)):x.b==='Ford'&&x.mo==='Puma'?SS.find(s=>s.t==='PowerShift'):x.b==='MG'&&x.f==='B'?SS.find(s=>s.t==='Çift kavrama'):{t:'Otomatik',n:'Türü bayi listesinde yazmıyor.',bak:'Bayiden türünü sor.',k:''};delete x.tekk}
- if(/^Manuel \(b/.test(x.s?.t)&&/^(Volkswagen|Audi|Skoda|Seat|Cupra|BMW|Mercedes-Benz|Volvo)$/.test(x.b)&&tek(x)&&tek(x).man===0){x.s=/^(BMW|Mercedes-Benz|Volvo)$/.test(x.b)||x.f==='H'?LOTO:SS.find(s=>/^DSG/.test(s.t));delete x.tekk}
+ if(x.motor&&x.oto&&(!x.s||x.s===LMAN||x.s===LOTO||/^Manuel|ilandan doğrula/.test(x.s.t))){x.s=/^(Volkswagen|Audi|Skoda|Seat|Cupra)$/.test(x.b)?SS.find(s=>/^DSG/.test(s.t)):/^(Renault|Dacia)$/.test(x.b)&&x.f==='H'?{t:'E-Tech multimode otomatik',n:'Elektrik destekli, kavramasız çok modlu hibrit şanzıman.',bak:'Yazılım ve vites aktüatörü kontrolünü yetkili serviste yaptır.',k:''}:/^(Renault|Dacia)$/.test(x.b)&&(/ECO-?G 120|HYBRID 4X4/i.test(t))?SS.find(s=>/EDC/.test(s.t)):x.b==='Kia'&&x.mo==='Sorento'&&x.f==='H'?SS.find(s=>/^Klasik otomatik/.test(s.t)):x.b==='MG'&&x.f==='H'?{t:'Hibrit DHT otomatik',n:'Elektrik destekli çok kademeli hibrit şanzıman.',bak:'Yetkili servis yazılım ve yağ bakımını kontrol ettir.',k:''}:/^(Nissan|Subaru)$/.test(x.b)||x.b==='Suzuki'&&x.mo==='Swift'||x.b==='Renault'&&x.mo==='Austral'&&x.f==='M'?SS[1]:x.b==='Suzuki'?SS.find(s=>/^Klasik otomatik/.test(s.t)):x.b==='Ford'&&x.mo==='Puma'?SS.find(s=>s.t==='PowerShift'):x.b==='MG'&&x.f==='B'?SS.find(s=>s.t==='Çift kavrama'):{t:'Otomatik',n:'Türü bayi listesinde ayrı belirtilmemiş.',bak:'Bayiden şanzıman türünü sor.',k:''};delete x.tekk}
+ if(x.s===LMAN&&/^(Volkswagen|Audi|Skoda|Seat|Cupra|BMW|Mercedes-Benz|Volvo)$/.test(x.b)&&tek(x)&&tek(x).man===0){x.s=/^(BMW|Mercedes-Benz|Volvo)$/.test(x.b)||x.f==='H'?LOTO:SS.find(s=>/^DSG/.test(s.t));delete x.tekk}
  if(x.s===LMAN&&kardes(x))x.s={...LMAN,t:'Manuel',n:'Aynı motorun otomatiği listede ayrı satırdır, bu satır düz vitestir.'};
  x.k=x.motor&&x.xk.length?[...new Set(x.xk)]:kronikBul(x.b,t,x.y,x.f,x.e,x.s);{const q=/^(Volkswagen|Audi|Skoda|Seat|Cupra)$/.test(x.b)&&kavrama(x);if(q)x.k=q.tip==='K'&&q.kod==='DQ200'?[...new Set(x.k.map(k=>k==='dsgsor'?'dq200':k))]:q.tip==='?'?x.k:[...x.k.filter(k=>!/^(dq200|dsgsor)$/.test(k)),...(q.tip==='I'&&/^DQ(250|381)$/.test(q.kod)?['dsgyag']:[])]}x.ks=kasaBul(x.b,x.mo,x.y);if(x.b==='Opel'&&x.mo==='Astra'&&govde(x)==='SD')x.ks=[...x.ks.filter(k=>k.ad==='Astra J'),...x.ks.filter(k=>k.ad!=='Astra J')];x.ab=adblue(x);adsiz(x);return x};
 const TS={};
@@ -6156,10 +6284,10 @@ const T=id=>{const x=getir(id);return x&&tamamla({...x,...(x.tam?{}:{ad:x.ad}),h
 const tamTsb=x=>{if(!x.tam){if(x.r){const ad=x.ad;x.ad=x.ham;tamamla(x);x.ad=ad}else tamamla(x)}return x};
 const yol=x=>'p/'+encodeURIComponent(x.id), myol=(b,mo,y)=>'m/'+encodeURIComponent(b)+'/'+encodeURIComponent(mo)+(y?'/'+y:'');
 const agir=x=>x.k.filter(k=>C[k].s===3).length;
-const ozet=x=>[x.motor||'',x.hp?x.hp+' beygir':'',x.s&&x.s!==EVSANZ?x.s.t.replace(/ \(.*/,''):'',YAK[x.f].toLocaleLowerCase('tr')].filter(Boolean).join(', ');
+const ozet=x=>[x.motor||'',x.hp?x.hp+' beygir':'',x.s&&x.s!==EVSANZ?vitAd(x).replace(/ \(.*/,''):'',yakAd(x).toLocaleLowerCase('tr')].filter(Boolean).join(', ');
 
-const VARS={q:'',bt:{max:1500000,y:2018,f:'',v:'',k:false},cmp:[],fav:[],tk:{},km:15000,yf:{...AKARYAKIT,E:5},ek:0,sor:{b:'',n:'',y:'',p:'',is:'tam',ek:''},rap:[],son:[],buyuk:false,akm:''};
-let S=VARS,A=null,SUZ={},HEP=false;
+const VARS={q:'',bt:{max:1500000,y:2018,f:'',v:'',k:false},cmp:[],fav:[],tk:{},km:15000,yf:{...AKARYAKIT,E:5},ek:0,bak:0,sig:0,mod:'karma',chk:{},sor:{b:'',n:'',y:'',p:'',is:'tam',ek:''},rap:[],son:[],buyuk:false,akm:''};
+let S=VARS,A=null,PROV=null,SUZ={},HEP=false,KRK_B=0;
 const oku=()=>{try{return JSON.parse(localStorage.getItem('araba2')||localStorage.getItem('araba1'))||{}}catch(e){return{}}};
 const yaz=()=>{try{localStorage.setItem('araba2',JSON.stringify(S))}catch(e){}};
 let zam;const duy=t=>{const d=$('#duy');d.textContent=t;d.hidden=false;clearTimeout(zam);zam=setTimeout(()=>d.hidden=true,1600)};
@@ -6173,7 +6301,7 @@ let SEK={m:'pak',p:'oz'},PAN=null;
 const sekme=(g,l,kim)=>`<div class="kim" id="kim"><span>${kim}</span></div><div id="sk"></div><div class="sek" role="tablist">${l.map(([k,t])=>`<button role="tab" aria-selected="${k===SEK[g]}" data-sek="${g+k}">${t}</button>`).join('')}</div><div id="pan" role="tabpanel">${PAN()}</div>`;
 const panel=()=>{const p=$('#pan');if(p&&PAN)p.innerHTML=PAN()};
 const sekGit=(g,k)=>{SEK[g]=k;document.querySelectorAll('.sek button').forEach(b=>{const v=b.dataset.sek===g+k;b.setAttribute('aria-selected',v);});panel();const u=$('#sk').getBoundingClientRect().top+scrollY-46;if(scrollY>u)scrollTo(0,u)};
-const vtYaz=v=>v.replace(/ \(büyük olasılıkla\)/,'<br><span class="s">Kesin değil</span>');
+const vtYaz=v=>v.replace(/ \((?:türü )?ilandan doğrula\)/,'<br><span class="s">İlandan doğrula</span>');
 const kareler=l=>`<dl class="kare">${l.filter(x=>x[1]).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`;
 const opt=(v,t,s)=>`<option value="${esc(v)}"${String(v)===String(s)?' selected':''}>${esc(t)}</option>`;
 const sorBtn=(t,o,bos)=>`<button class="btn tam ${bos?'bos':''}" data-sor="${esc(JSON.stringify(o))}">${t}</button>`;
@@ -6185,8 +6313,9 @@ const kronikler=ks=>[...ks].sort((a,b)=>C[b].s-C[a].s).map(kronik).join('');
 const dl=l=>`<dl class="dl">${l.filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
 const foto=(b,mo,y)=>F.g.filter(g=>g[0]===b&&g[1]===mo).sort((p,q)=>uz(p,y)-uz(q,y))[0];
 const uz=(g,y)=>y>=g[2]&&y<=g[3]?(y-g[2])/100:1;
-const galeri=(b,mo,y)=>{const l=F.g.filter(g=>g[0]===b&&g[1]===mo&&y>=g[2]&&y<=g[3]).sort((p,q)=>q[2]-p[2]);if(!l.length)return'';const g=l[0];
- return `<div class="gal" tabindex="0" role="group" aria-label="Fotoğraflar">${Array.from({length:g[6]},(_,i)=>`<div role="img" aria-label="${esc(b+' '+mo)} fotoğraf ${i+1}" style="background-image:url(f/${g[4]});background-size:100% ${g[7]*100}%;background-position:0 ${g[7]>1?(g[5]+i)/(g[7]-1)*100:0}%"></div>`).join('')}</div>${g[6]>1?`<span class="gs num"><span id="gs">1</span> / ${g[6]}</span>`:''}`};
+const kasaEtiketi=(b,mo,y)=>{const k=kasaBul(b,mo,y)[0];if(!k)return'';const m=(MAK[b+'|'+mo]||[]).filter(v=>v>=k.y1&&v<=k.y2&&y>=v).at(-1);const ySon=k.y2>=SON?'2026':k.y2;return m?`${k.ad} · Makyajlı · ${m}–${ySon}`:`${k.ad} · ${k.y1}–${ySon}`};
+const galeri=(b,mo,y)=>{const l=F.g.filter(g=>g[0]===b&&g[1]===mo&&y>=g[2]&&y<=g[3]).sort((p,q)=>q[2]-p[2]);if(!l.length)return'';const g=l[0],et=kasaEtiketi(b,mo,y);
+ return `${et?`<span class="gk-tag">${esc(et)}</span>`:''}<div class="gal" tabindex="0" role="group" aria-label="Fotoğraflar">${Array.from({length:g[6]},(_,i)=>`<div role="img" aria-label="${esc(b+' '+mo)} fotoğraf ${i+1}" style="background-image:url(f/${g[4]});background-size:100% ${g[7]*100}%;background-position:0 ${g[7]>1?(g[5]+i)/(g[7]-1)*100:0}%"></div>`).join('')}</div>${g[6]>1?`<span class="gs num" aria-label="Fotoğraf sırası"><span class="gs-dots" aria-hidden="true">${Array.from({length:Math.min(g[6],7)},(_,i)=>`<i${i===0?' class="on"':''}></i>`).join('')}</span><span id="gs">1</span> / ${g[6]}</span>`:''}`};
 const fkay=(b,mo,y)=>{const g=F.g.filter(g=>g[0]===b&&g[1]===mo&&y>=g[2]&&y<=g[3]).sort((p,q)=>q[2]-p[2])[0];return g?ac('Fotoğraflar hakkında','',`<p>${esc(g[9]||'Aynı kasanın örnek fotoğraflarıdır, paket ve makyaj farkı olabilir.')}</p><p class="k">Çekenler: Wikimedia Commons, boyutlandırıldı. ${g[8].map((c,i)=>`${i+1}: ${esc(c)}`).join('; ')}</p>`):''};
 const kucuk=(b,mo,y)=>{const l=F.g.filter(g=>g[0]===b&&g[1]===mo).sort((p,q)=>q[2]-p[2]),g=y?l.find(g=>y>=g[2]&&y<=g[3]):l[0];return g?`<img class="kf" src="f/t-${g[4]}" alt="" width="360" height="240" loading="lazy" decoding="async">`:`<span class="kf bos" aria-hidden="true"><svg viewBox="0 0 88 42"><path fill="currentColor" d="M2 31c0-7 3-9 13-11l14-9c3-2 6-3 10-3h14c5 0 9 2 13 5l8 6c8 1 11 4 11 12z"/><g fill="currentColor" stroke="var(--alt)" stroke-width="2.5"><circle cx="21" cy="32" r="7.5"/><circle cx="67" cy="32" r="7.5"/></g></svg></span>`};
 const enAz=(b,mo)=>{if(!V)return null;let m=1/0,y=0;for(const r of V[b][mo])r[2].forEach((v,i)=>{if(v&&v<m){m=v;y=r[1]+i}});return y?[m*1e3,y]:null};
@@ -6233,9 +6362,36 @@ const arListe=x=>{const km=alimKm(x),m=arizaBul(x),g=m?null:arizaAile(x),o=otoma
  else if(g)h+=`<h3 class="arb">Aynı motoru taşıyan ${esc(g.m.b+' '+g.m.mo)} için bildirilenler</h3><p class="k">Bu modele ait kayıt yok. Yalnız motor arızaları alındı.</p>${sira(g.a).map((a,i)=>arVeri(a,km,i+1)).join('')}`;
  const y=yipranma(x).map(q=>arKart(q[0],q[1],q[2],q[3],'',`<p class="s">${q[4]}</p>`,km,1)).join('');
  return h+(m||g?ac('Genel yıpranma aralıkları','Buji, kayış, debriyaj, fren',y):`<h3 class="arb">Genel yıpranma aralıkları</h3>${y}`)+'<p class="k">Genel aralıklar ustaların kabul ettiği kaba değerlerdir, bu modelin arıza istatistiği değildir. Üreticinin bakım takvimi önce gelir.</p>'};
-const arizalar=x=>{const m=arizaBul(x),g=m||arizaAile(x)?.m;return `<h2 id="b-km">Kaçıncı kilometrede ne çıkar?</h2>${kmGir(x)}<div id="arl">${arListe(x)}</div>${m?.k?.length?ac('Bakımı ne zaman, kaça?','',dl(m.k.map(k=>[esc(A.bk[k[0]])+`<br><span class="k">${esc(k[1])}</span>`,k[2]!=null?say3(k[2])+' - '+say3(k[3])+' TL':'Yazmıyor']))):''}${g?'<p class="k">Bildirilen arızaların kaynağı: otokronik.com.tr. Forum ve şikâyet kayıtlarından derlenmiş, resmî değil. Masraflar tahmindir.</p>':''}`};
-const kmGir=x=>`<div class="kmg"><label for="akm">Baktığın arabanın kilometresi</label><div class="kmr"><button data-km="-10000" aria-label="10 bin azalt">−10 bin</button><input id="akm" data-id="${esc(x.id)}" type="text" inputmode="numeric" autocomplete="off" value="${say(alimKm(x))}"><button data-km="10000" aria-label="10 bin artır">+10 bin</button></div><div class="izg u4">${[50,100,150,200].map(k=>`<button data-km="=${k}000" aria-pressed="${alimKm(x)===k*1000}">${k} bin</button>`).join('')}</div></div>`;
-const kmYaz=(v,yazili)=>{const g=$('#akm');if(!g)return;S.akm=v?String(Math.min(999000,Math.max(0,v))):'';const z=tamTsb(getir(g.dataset.id)),r=$('#arl'),m=$('#alm');if(!yazili)g.value=say(alimKm(z));document.querySelectorAll('.kmg .izg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.km.slice(1)===+S.akm));if(r)r.innerHTML=arListe(z);if(m)m.innerHTML=alimYaz(z);yaz()};
+/* Canlı KM Risk Zaman Çizelgesi (Sorunlar sekmesi) */
+const kmTimeline=x=>{const km=alimKm(x),m=arizaBul(x),g=m?null:arizaAile(x),o=otomatik(x.s),farkli=m&&o!=null&&(m.v==='A')!==o;
+ const sira=l=>[...l].filter(a=>a[2]!=null&&!(/EA211/.test(x.e?.t)&&/zincir/i.test(A.t[a[0]]))).filter(adSuz(x)).filter(trSuz(x)).filter(a=>!farkli||!/şanzıman|vites|kavrama|debriyaj|volan|DSG|EDC/i.test(A.t[a[0]]));
+ const items=[];
+ if(A&&(m||g)){for(const a of sira(m?m.a:g.a))items.push({ad:A.t[a[0]].replace(/^(.{6,}?) ?\(.+\)$/,'$1'),s:a[1],k1:a[2],k2:a[3],c1:a[4],c2:a[5],kay:1})}
+ for(const y of yipranma(x)){if(!items.some(q=>Math.abs(q.k1-y[2])<15000&&q.ad.toLowerCase().includes(y[0].split(' ')[0].toLowerCase())))items.push({ad:y[0],s:y[1],k1:y[2],k2:y[3],c1:null,c2:null,kay:0})}
+ const MAXK=240000,px=v=>Math.max(14,Math.min(346,14+(Math.min(MAXK,Math.max(0,v))/MAXK)*332));
+ const aktif=items.filter(it=>km>=it.k1-15000&&km<=(it.k2||MAXK));
+ // Alırken sekmesiyle %100 aynı kaynak ve hesap: beklenenMasraflar(x, km)
+ const maliyetli=beklenenMasraflar(x,km)||[];
+ const topMin=maliyetli.reduce((t,a)=>t+a[4],0),topMax=maliyetli.reduce((t,a)=>t+a[5],0);
+ const ticks=[0,60000,120000,180000,240000];
+ const pinSvg=items.slice(0,10).map((it,idx)=>{const cx=px(it.k1),act=km>=it.k1-15000&&km<=(it.k2||MAXK),cy=idx%2===0?30:50,col=it.s===3?'var(--kir)':it.s===2?'var(--sar)':'var(--yes)';
+  return `<g opacity="${act?1:0.35}"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="66" stroke="${col}" stroke-width="${act?2:1}"/><circle cx="${cx}" cy="${cy}" r="${act?6.5:4.5}" fill="${act?col:'var(--kart)'}" stroke="${col}" stroke-width="2"/></g>`}).join('');
+ const curX=px(km);
+ return `<div class="tl-kutu"><div class="tl-bas"><b>KM Risk Zaman Çizelgesi</b><span class="num">${say(km)} km · ${aktif.length} aktif kontrol</span></div>
+  <svg class="tl-svg" viewBox="0 0 360 96" role="img" aria-label="Kilometreye göre risk ve bakım zaman çizelgesi">
+   <line x1="14" y1="66" x2="346" y2="66" stroke="var(--ink)" stroke-width="2.5"/>
+   <line x1="14" y1="66" x2="${curX}" y2="66" stroke="var(--ana)" stroke-width="5"/>
+   ${ticks.map(tk=>`<g><line x1="${px(tk)}" y1="60" x2="${px(tk)}" y2="72" stroke="var(--ink)" stroke-width="1.5"/><text x="${px(tk)}" y="90" text-anchor="middle" font-family="var(--dar)" font-size="14" font-weight="700" fill="var(--soft)">${tk===0?'0':(tk/1000)+'k'}</text></g>`).join('')}
+   ${pinSvg}
+   <line x1="${curX}" y1="18" x2="${curX}" y2="74" stroke="var(--ana)" stroke-width="2.5"/>
+   <rect x="${Math.max(4,Math.min(280,curX-38))}" y="1" width="76" height="20" fill="var(--ana)"/><text x="${Math.max(42,Math.min(318,curX))}" y="15.5" text-anchor="middle" font-family="var(--dar)" font-size="14" font-weight="700" fill="var(--anaust)">${Math.round(km/1000)}b km</text>
+  </svg>
+  <div class="tl-pin-list">${items.slice(0,8).map(it=>`<span class="tl-chip s${it.s}${km>=it.k1-15000&&km<=(it.k2||MAXK)?' akt':''}">${esc(it.ad)} (${Math.round(it.k1/1000)}b+)</span>`).join('')}</div>
+  <div class="tl-pay${maliyetli.length?'':' yok'}"><span>Faturası yoksa gerekçeli pazarlık payı (${say(km)} km)</span><b class="num">${maliyetli.length?`${say3(topMin)} – ${say3(topMax)} TL`:'Kayıtlı TL bandı yok; fatura iste'}</b></div>
+ </div>`};
+const arizalar=x=>{const m=arizaBul(x),g=m||arizaAile(x)?.m;return `<h2 id="b-km">Kaçıncı kilometrede ne çıkar?</h2>${kmGir(x)}<div id="kmtl">${kmTimeline(x)}</div><div id="arl">${arListe(x)}</div>${m?.k?.length?ac('Bakımı ne zaman, kaça?','',dl(m.k.map(k=>[esc(A.bk[k[0]])+`<br><span class="k">${esc(k[1])}</span>`,k[2]!=null?say3(k[2])+' - '+say3(k[3])+' TL':'Yazmıyor']))):''}${g?'<p class="k">Bildirilen arızaların kaynağı: otokronik.com.tr. Forum ve şikâyet kayıtlarından derlenmiş, resmî değil. Masraflar tahmindir.</p>':''}`};
+const kmGir=x=>{const km=alimKm(x);return `<div class="kmg"><label for="akm">Baktığın arabanın kilometresi</label><div class="kmr"><button data-km="-10000" aria-label="10 bin azalt">−10 bin</button><input id="akm" data-id="${esc(x.id)}" type="text" inputmode="numeric" autocomplete="off" value="${say(km)}"><button data-km="10000" aria-label="10 bin artır">+10 bin</button></div><div class="kmg-sl"><input id="km-sl" data-id="${esc(x.id)}" type="range" min="0" max="240000" step="5000" value="${Math.min(240000,km)}" aria-label="Kilometre kaydırıcısı"><div class="kmg-sl-uc"><span>0 km</span><span>60b</span><span>120b</span><span>180b</span><span>240b+</span></div></div><div class="izg u4">${[50,100,150,200].map(k=>`<button data-km="=${k}000" aria-pressed="${km===k*1000}">${k}b${k===200?'+':''}</button>`).join('')}</div></div>`};
+const kmYaz=(v,yazili)=>{const g=$('#akm'),sl=$('#km-sl');if(!g)return;S.akm=(v===0||v>0)?String(Math.min(999000,Math.max(0,v))):'';const z=tamTsb(getir(g.dataset.id)),km=alimKm(z),r=$('#arl'),m=$('#alm'),tlEl=$('#kmtl');if(!yazili)g.value=say(km);if(sl)sl.value=Math.min(240000,km);document.querySelectorAll('.kmg .izg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.km.slice(1)===km));if(tlEl)tlEl.innerHTML=kmTimeline(z);if(r)r.innerHTML=arListe(z);if(m)m.innerHTML=alimYaz(z);yaz()};
 const bakildi=(b,mo,y)=>{const k=b+'|'+mo;if(S.son[0]&&S.son[0].k===k&&S.son[0].y===y)return;S.son=[{k,y},...S.son.filter(s=>s.k!==k)].slice(0,5);yaz()};
 const suzgec=(rows)=>{const f=[...new Set(rows.map(x=>x.f))],v=[...new Set(rows.map(x=>otomatik(x.s)))];const c=(a,k,t)=>`<button class="cip" data-suz="${a}${k}" aria-pressed="${SUZ[a]===k}">${t}</button>`;return rows.length<8||f.length+v.length<3?'':`<div class="cips">${f.length>1?f.map(k=>c('f',k,YAK[k])).join(''):''}${v.includes(true)&&v.includes(false)?c('v','A','Otomatik')+c('v','M','Manuel'):''}</div>`};
 const paketL=rows=>{const l=rows.filter(x=>(!SUZ.f||x.f===SUZ.f)&&(!SUZ.v||otomatik(x.s)===(SUZ.v==='A'))),n=HEP?l.length:15;return `<p class="s" role="status">${l.length} paket, ucuzdan pahalıya. Sigorta Birliği ortalama değeri.</p><ul class="list">${l.slice(0,n).map(x=>psat(x)).join('')}</ul>${l.length>n?`<button class="btn bos tam" data-hep="1" style="margin-top:14px">Kalan ${l.length-n} paketi göster</button>`:''}`};
@@ -6392,66 +6548,231 @@ const yillar=(b,mo,y)=>{if(!V)return bekle;const d=DZ[b][mo],Y=[];for(let j=d[2]
 const rakip=(L,y)=>{const S1=L.map(a=>yilVeri(a[0],a[1],y)).filter(Boolean);if(S1.length<2)return'<p>Bu yılda satılan rakip kaydı yok.</p>';const P=S1.map(v=>orn(v.R)),en=(f,az)=>{const v=P.map(f).filter(q=>q!=null);return v.length>1?Math[az?'min':'max'](...v):null},bg=x=>{const k=x.ks[0];if(!k)return null;const o=olcu(k,x);return o.cok?null:parseInt(o.V)||null},eT=en(tuketim,1),eB=en(bg),eS=en(x=>orta(tek(x)?.s),1),eF=en(x=>x.val,1);
  return P.map((x,i)=>{const T=tek(x),t=tasir(x),k=kavrama(x),v=S1[i];return`<a class="rk" href="#${yol(x)}"><span class="ru"><b>${x.b} ${x.mo}</b><strong class="num">${mil(x.val)}</strong></span><span class="s">${motAd(x)}, ${vitesTur(x).toLocaleLowerCase('tr')}</span><span class="rg">${[['Yakıt',birim(x),tuketim(x)===eT],['Bagaj',bg(x)?bg(x)+' lt':'',bg(x)===eB],['0-100',T?.s?ar4(T.s)+' sn':'',T?.s&&orta(T.s)===eS],['Pahalı arıza',agir(x)?agir(x)+' kayıt':'Yok',!agir(x)]].filter(q=>q[1]).map(q=>`<span><small>${q[0]}</small><b class="num${q[2]?' s1':''}">${q[1]}</b></span>`).join('')}</span>${t?`<span class="et r${t[0]}">${t[1]}</span>`:''}${k?`<span class="et r${KAVACI[k.tip][0]}">${KAVAD[k.tip]}</span>`:''}${x.val===eF?'<span class="et r1">En ucuzu</span>':''}</a>`}).join('')};
 
-/* Karne: her konu tek satırda, renkle */
-const karne=x=>{const T=tek(x),k=kavrama(x),t=tasir(x),g=x.ks[0],o=g&&olcu(g,x),n=agir(x),R=[['Motor arabayı taşır mı?',t&&[t[0],t[1]]],['Yokuş ve yükte çekiş',(h=>h&&[h[0],h[1]])(HUK.tork(x))],['Hızlanma',(h=>h&&[h[0],h[1]])(HUK.hiz(x))],['Yakıt',(h=>h&&[h[0],h[1]])(HUK.tuk(x))],['Şanzıman ömrü',k&&[k.tip==='C'&&x.b==='Nissan'?3:KAVACI[k.tip][0],KAVAD[k.tip]]],['Bagaj',o&&!o.cok&&(h=>h&&[h[0],h[1]])(HUK.bag(x,parseInt(o.V)))],['Bilinen sorun',n>1?[3,n+' pahalı kayıt']:n?[2,'1 pahalı kayıt']:x.k.length?x.k.some(k=>C[k].s===2)?[2,x.k.length+' kayıt, orta']:[1,x.k.length+' küçük not']:x.e?[1,'Öne çıkan yok']:[2,'İncelenmedi']]].filter(r=>r[1]);
- return`<div class="kn"><h2>Bu arabanın karnesi</h2>${R.map(([a,h])=>`<button class="kr r${h[0]}" data-sek="${a==='Bilinen sorun'?'pso':'pte'}"><span>${a}</span><b>${h[1]}</b><i aria-hidden="true"><u></u><u${h[0]>2?' class="bos"':''}></u><u${h[0]>1?' class="bos"':''}></u></i></button>`).join('')}${t?`<p class="kac r${t[0]}">${t[2]}</p>`:''}<p class="k">Satıra dokun, ne demek olduğunu oku.</p></div>`};
+/* Gerçek Hayat Tercümesi (Plain-Turkish Micro-Captions) & 3 Saniyede Karar Damgası */
+const ALCAK_R=/^(911|718|TT|R8|Z4|MX-5|SLK|SLC|SL|GT|F-Type|4C|A110|BRZ|GR86|Scirocco|Mustang|Camaro|Corvette|Taycan|e-tron GT|Cyberster|Model S|Panamera|CLS|CLA|A5|A7|4 Serisi|6 Serisi|8 Serisi|2 Serisi|CC|Arteon)/i;
+const binisTipi=x=>{const k=x.ks[0],pv=k&&PROV?.generations?.[kAnah(k)];if(pv?.et)return pv.et;if(SUVR.test(x.mo))return'Yüksek SUV';if(ALCAK_R.test(x.mo))return'Alçak';return'Orta'};
+const binisTercume=t=>t==='Yüksek SUV'?'Eğilmeden rahat inip binilir':t==='Alçak'?'Alçak oturum; diz/bel için dene':'Standart biniş yüksekliği';
+const bagajTercume=v=>{if(!v||isNaN(v))return'';if(v<260)return'2 küçük kabin çantası alır';if(v<350)return'2 orta valiz alır; bebek arabası dar kalır';if(v<450)return'3 orta valiz rahat sığar';if(v<550)return'3 büyük valiz + bebek arabası sığar';if(v<700)return'4 büyük valiz rahat sığar';return'5+ büyük valiz, dev aile yükü'};
+const uzunlukTercume=L=>{if(!L||isNaN(L))return'';if(L<415)return'Dar sokakta park etmesi çok kolay';if(L<=445)return'Park etmesi kolay';if(L<=465)return'Standart park yerine sığar';return'Şehir parkında uzun'};
+const ondalik2=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const yakitTercume=x=>{const y=yilYak(x);return S.km>0?`Ayda ${tl(y/12)} · km’de ${ondalik2(y/S.km)} TL`:''};
+
+const gecerliBagaj=x=>{const k=x.ks[0],o=k&&olcu(k,x);return k&&o&&/^\d/.test(o.V)&&!o.bil&&!o.cok&&(o.g||!stw(x))?{txt:o.V,n:parseInt(o.V)}:null};
+const kronikAdTemiz=(x,k)=>{let t=C[k]?.t||'';if(x.b==='Audi')t=t.replace(/\bDSG\b/g,'S tronic');return t.replace(/^[A-ZÇĞİÖŞÜ][a-zçğıöşü]+/,w=>/^(Ford|Honda|Toyota|Tesla|Volvo|Mercedes|Subaru|Togg|Egea|Audi|BMW|Mini)$/.test(w)?w:w.toLocaleLowerCase('tr'))};
+const kararVeri=x=>{const n=agir(x),k=kavrama(x),tr=trg(x),bg=gecerliBagaj(x),bgV=bg?bg.n:null,bt=binisTipi(x);
+ const sag=n>=2||tr==='Y'?[3,'Dikkatli seç']:n===1||k?.tip==='K'||k?.tip==='R'?[2,'Kontrollü']:x.e&&!x.e.gen?[1,'Güven veren']:[2,'Kayıt sınırlı'];
+ const refYak=tuketim(x)*150*yfiy(x.f),topYil=refYak+(mtv(x)||0);
+ const mas=topYil<=60000?[1,'Ekonomik']:topYil<=105000?[2,'Orta masraf']:[3,'Yüksek masraf'];
+ const kon=bt==='Yüksek SUV'?[1,'Yüksek biniş']:bt==='Alçak'?[2,'Alçak biniş']:[1,'Dengeli biniş'];
+ const p1=bt==='Yüksek SUV'?'Yüksek binişiyle inip binmesi rahat':bt==='Alçak'?'Alçak oturumlu sportif sürüşlü':'Günlük kullanıma dengeli';
+ const p2=bgV>=500?`ve ${bgV} lt geniş bagajıyla aileye uygun`:bgV&&bgV<330?`ama ${bgV} lt küçük bagajlı`:'';
+ const p3=mas[0]===1?'yürütme gideri düşük':mas[0]===2?'yürütme gideri orta seviyede':'yakıt/vergi gideri yüksek';
+ const ciddiK=n>0?[...x.k].sort((a,b)=>C[b].s-C[a].s).find(q=>C[q].s===3):null;
+ const p4=ciddiK?`alırken ${kronikAdTemiz(x,ciddiK)} geçmişini faturalı doğrula`:k?.tip==='K'?'sıkışık trafikte kuru kavrama durumunu test et':tr==='K'?'triger kayışı değişim faturasını sor':'ekspertiz ve düzenli servis kaydıyla tercih edilebilir';
+ const cumle=`${p1}${p2?' '+p2:''}; ${p3}, ${p4}.`;
+ return{sag,mas,kon,cumle}};
+
+const aracPaylasMetni=x=>{const kd=kararVeri(x),bg=gecerliBagaj(x),yt=yakitTercume(x);
+ return [`${x.y} ${x.b} ${x.mo} — ${x.ad}`,`• Değer: ${tl(x.val)} (${x.r?'TSB Kasko':'Bayi Liste'}, Aralık 2026)`,`• Motor/Vites: ${yakAd(x)}, ${guc(x)?guc(x)+' bg, ':''}${x.s?vitAd(x):'—'}`,`• 3 Saniyede Karar: Sağlamlık ${kd.sag[1]} | Masraf ${kd.mas[1]} | ${kd.kon[1]}`,`• Yıllık Yakıt (${say(S.km)} km): ${tl(yilYak(x))}${yt?` (${yt})`:''}`,`• 2027 MTV (tahmini): ${mtv(x)?tl(mtv(x)):'Ayrıca sor'} | Bagaj: ${bg?bg.txt+' lt':'—'}`,`• Özet: ${kd.cumle}`].join('\n')};
+
+const kararDamgasi=x=>{const kd=kararVeri(x),txt=aracPaylasMetni(x);
+ return `<section class="kd" aria-label="3 saniyede karar özeti"><div class="kd-ust"><span>3 Saniyede Bu Araba</span><span class="num">${x.y} · ${esc(binisTipi(x))}</span></div>
+  <div class="kd-roz">
+   <div class="kd-r st${kd.sag[0]}"><small>Sağlamlık</small><b>${kd.sag[1]}</b></div>
+   <div class="kd-r st${kd.mas[0]}"><small>Yürütme Masrafı</small><b>${kd.mas[1]}</b></div>
+   <div class="kd-r st${kd.kon[0]}"><small>Konfor / Biniş</small><b>${kd.kon[1]}</b></div>
+  </div>
+  <p class="kd-huk">${esc(kd.cumle)}</p>
+  <div class="pay-bar"><a class="pay-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp’ta Paylaş</a><button type="button" class="pay-btn" data-kopya="arac" data-id="${esc(x.id)}">Özeti Kopyala</button></div>
+ </section>`};
+
+/* Etkileşimli Karne: her satırda açılır "Neden?" kartı + ham teknik gerekçe + sınıf içi konum */
+const karne=x=>{const T=tek(x),k=kavrama(x),t=tasir(x),bg=gecerliBagaj(x),bgV=bg?bg.n:null,n=agir(x),hp=guc(x),kg=orta(T?.kg||T?.kgT),sec=orta(T?.s);
+ const clp=v=>Math.max(8,Math.min(96,Math.round(v)));
+ const satirlar=[
+  t&&{ad:'Motor arabayı taşır mı?',st:t[0],v:t[1],sek:'pte',ham:[hp&&kg?`${hp} bg / ${say3(kg)} kg = ${Math.round(hp/kg*1000)} bg/ton`:null,sec?`0–100: ${ar4(T.s)} sn`:null,T?.nm?`${T.nm} Nm`:null].filter(Boolean).join(' · '),pos:hp&&kg?clp((hp/kg*1000-50)/100*100):t[0]===1?78:t[0]===2?50:22,yor:t[2]},
+  (()=>{const h=HUK.tork(x);return h&&{ad:'Yokuş ve yükte çekiş',st:h[0],v:h[1],sek:'pte',ham:T?.nm?`${T.nm} Nm`+(kg?` (${Math.round(T.nm/kg*1000)} Nm/ton)`:''):'Katalog tork verisi yok',pos:torkT(x)?clp((torkT(x)-80)/170*100):h[0]===1?78:h[0]===2?50:24,yor:h[2]}})(),
+  (()=>{const h=HUK.hiz(x);return h&&{ad:'Hızlanma (0–100)',st:h[0],v:h[1],sek:'pte',ham:T?.s?`0–100 km/sa: ${ar4(T.s)} sn`:'Fabrika 0–100 verisi yok',pos:sec?clp((15.5-sec)/9*100):50,yor:h[2]}})(),
+  (()=>{const h=HUK.tuk(x),tk=tuketim(x),yt=yakitTercume(x);return h&&{ad:'Yakıt ekonomisi',st:h[0],v:h[1],sek:'pma',ham:`Tahmini karma: ${birim(x)}${yt?' · '+yt:''}`,pos:x.f==='E'?clp((24-tk)/10*100):clp((11-(x.f==='L'?tk*.55:tk))/7*100),yor:h[2]}})(),
+  k&&(()=>{const st=k.tip==='C'&&x.b==='Nissan'?3:KAVACI[k.tip][0];return{ad:'Şanzıman ömrü',st,v:KAVAD[k.tip],sek:'pte',ham:`${vitAd(x)}${k.kod?' · Kod: '+k.kod:''}`,pos:st===1?84:st===2?52:20,yor:KAVACI[k.tip][2]+yagla(x,k)+k.neden}})(),
+  bgV&&(()=>{const h=HUK.bag(x,bgV);return h&&{ad:'Bagaj kullanışlılığı',st:h[0],v:h[1],sek:'pte',ham:`${bg.txt} litre · ${bagajTercume(bgV)}`,pos:clp((bgV-200)/450*100),yor:h[2]}})(),
+  (()=>{const st=n>1?3:n?2:x.k.length?x.k.some(q=>C[q].s===2)?2:1:x.e?1:2;const v=n>1?n+' pahalı kayıt':n?'1 pahalı kayıt':x.k.length?x.k.length+' kayıt':x.e?'Öne çıkan yok':'İncelenmedi';
+   const sirali=[...x.k].sort((a,b)=>C[b].s-C[a].s);
+   const ham=sirali.length?sirali.slice(0,2).map(q=>x.b==='Audi'?C[q].t.replace(/\bDSG\b/g,'S tronic'):C[q].t).join(' · '):'Kayıtlı yüksek masraflı kronik bulunmadı';
+   const yor=n?'Almadan önce bu parçaların servis faturasını iste ve ekspertizde özel kontrol yaptır.':'Kayıtlı büyük kronik görünmese de bakım geçmişi ve bağımsız ekspertiz şarttır.';
+   return{ad:'Bilinen sorun profili',st,v,sek:'pso',ham,pos:st===1?85:st===2?50:18,yor}})()
+ ].filter(Boolean);
+ return`<div class="kn"><h2>Bu arabanın karnesi</h2><p class="s" style="margin:-4px 0 10px">Herhangi bir satıra dokun, teknik gerekçesini ve sınıf içindeki yerini gör.</p>${satirlar.map((r,i)=>`<div class="kr-item r${r.st}"><button type="button" class="kr-btn" data-kr="${i}" aria-expanded="false"><span>${r.ad}</span><b>${r.v}</b><i aria-hidden="true"><u></u><u${r.st>2?' class="bos"':''}></u><u${r.st>1?' class="bos"':''}></u></i><span class="kr-ok" aria-hidden="true">▾</span></button><div class="kr-det" hidden><div class="kr-ham">${esc(r.ham)}</div><div class="kr-pos" aria-hidden="true"><i style="width:${r.pos}%"></i></div><div class="kr-pos-lbl" aria-hidden="true"><span>Zayıf</span><span>Sınıf ortalaması</span><span>İyi</span></div><p style="margin:8px 0 2px">${esc(r.yor)}</p><button type="button" class="kr-git" data-sek="${r.sek}">${r.sek==='pso'?'Sorunlar sekmesine git':r.sek==='pma'?'Masraf hesaplayıcıya git':'Teknik ayrıntıları aç'} →</button></div></div>`).join('')}</div>`};
 
 
 const kardes=x=>{if(x.motor||!x.r||!x.h)return false;return V[x.b][x.mo].some(r=>r!==x.r&&r[2][x.y-r[1]]&&yakit(x.b,x.mo,r[0])===x.f&&hacim(r[0])===x.h&&(!x.hp||!beygir(x.b,x.mo,r[0])||beygir(x.b,x.mo,r[0])===x.hp)&&(s=>s!==LMAN&&s&&!/^Manuel/.test(s.t))(sanzBul(x.b,kisaAd(x.mo,r[0]),x.f)))};
 /* Aynı yıl, aynı motor, aynı vites: paketlerin sırası */
 const paketSira=x=>{if(x.motor||!x.r)return'';const g=govde(x),T0=V[x.b][x.mo].filter(r=>r[2][x.y-r[1]]).map(r=>tamTsb(tsb(x.b,x.mo,r,x.y))).filter(p=>p.f===x.f&&p.h===x.h&&guc(p)===guc(x)&&govde(p)===g).sort((a,b)=>a.val-b.val),L1=T0.filter(p=>otomatik(p.s)===otomatik(x.s)),ay=L1.length>1,L=ay?L1:T0,i=L.findIndex(p=>p.id===x.id);if(L.length<2||i<0)return'';
  const dn=DONA.find(d=>d[0]===x.mo&&x.y>=d[1]&&x.y<=d[2]&&new RegExp(d[3],'i').test(x.ham||x.ad));
- return`<h2>Bu paketin yeri</h2><p class="s">${x.y} modelde aynı motorla${ay?' ve vitesle':''} ${L.length} paket var. ${ay?'':'Fiyat farkının bir kısmı vitesten gelir. '}Ucuzdan pahalıya:</p><ol class="psi">${L.slice(Math.max(0,Math.min(i-2,L.length-6)),Math.max(6,i+4)).map(p=>`<li${p.id===x.id?' class="bu"':''}><a href="#${yol(p)}"><span>${p.ad}${ay?'':` <small>(${otomatik(p.s)?'otomatik':'manuel'})</small>`}</span><b class="num">${mil(p.val)}</b></a></li>`).join('')}</ol>${dn?`<p class="kac r1"><b>Bu pakette var:</b> ${dn[4]}.</p><p class="kac r2"><b>Bu pakette yok:</b> ${dn[5]}.</p><p class="k">Kaynak: <a href="${dn[6]}" target="_blank" rel="noopener">${x.b} Türkiye donanım listesi</a>, ${x.y}.</p>`:i===0?'<p class="kac r2"><b>En ucuz paket.</b> Donanımı kayıtlı değil. İlanda ekran, CarPlay, geri görüş kamerası, park sensörü ve hız sabitleyici var mı, tek tek sor.</p>':i===L.length-1?'<p class="kac r1"><b>En pahalı paket.</b> Donanımı en dolu olan genelde budur, yine de ilandaki listeyi oku.</p>':`<p>Bir altındaki paketten ${mil(x.val-L[i-1].val)} TL pahalı. Farkın hangi donanımdan geldiğini satıcıya sor.</p>`}`};
+ return`<h2>Bu paketin yeri</h2><p class="s">${x.y} modelde aynı motorla${ay?' ve vitesle':''} ${L.length} paket var. ${ay?'':'Fiyat farkının bir kısmı vitesten gelir. '}Ucuzdan pahalıya:</p><ol class="psi">${L.slice(Math.max(0,Math.min(i-2,L.length-6)),Math.max(6,i+4)).map(p=>`<li${p.id===x.id?' class="bu"':''}><a href="#${yol(p)}"><span>${esc(p.ad)}${ay?'':` <small>(${otomatik(p.s)?'otomatik':'manuel'})</small>`}</span><b class="num">${mil(p.val)}</b></a></li>`).join('')}</ol>${dn?`<p class="kac r1"><b>Bu pakette var:</b> ${dn[4]}.</p><p class="kac r2"><b>Bu pakette yok:</b> ${dn[5]}.</p><p class="k">Kaynak: <a href="${dn[6]}" target="_blank" rel="noopener">${x.b} Türkiye donanım listesi</a>, ${x.y}.</p>`:i===0?'<p class="kac r2"><b>En ucuz paket.</b> Donanımı kayıtlı değil. İlanda ekran, CarPlay, geri görüş kamerası, park sensörü ve hız sabitleyici var mı, tek tek sor.</p>':i===L.length-1?'<p class="kac r1"><b>En pahalı paket.</b> Donanımı en dolu olan genelde budur, yine de ilandaki listeyi oku.</p>':`<p>Bir altındaki paketten ${mil(x.val-L[i-1].val)} TL pahalı. Farkın hangi donanımdan geldiğini satıcıya sor.</p>`}`};
 
 /* Başlığın altındaki kimlik satırı ve verinin ne kadar sağlam olduğu */
 const kimlik=x=>{const k=x.ks[0];return k?`<p class="ksa">${k.ad} kasası, ${k.y1} - ${k.y2>=SON?'bugün':k.y2}${x.f==='M'?'. 48V hafif hibrit, prizden dolmaz':x.f==='H'?FISLI.test((x.ham||x.ad||'').toUpperCase())?'. Prizden dolan hibrit':'. Hibrit, prize takılmaz':''}</p>`:''};
-const guven=x=>{if(x.motor)return'';const L=[['Fiyat',1],['Motor ailesi',!!x.e],['Tork, 0-100, ağırlık',!!tek(x)],['Kasa ve ölçü',!!x.ks[0]],['Şanzıman tipi',!!x.s&&!/belirsiz|büyük olasılıkla|türü/i.test(x.s.t)]],v=L.filter(a=>a[1]).length;return ac('Bu kartın verisi ne kadar sağlam?',`${L.length} başlıktan ${v} tanesi eşleşti`,`<ul class="ae">${L.map(a=>`<li>${a[0]}: <b class="s${a[1]?1:2}">${a[1]?'kaynakla eşleşti':'eksik, satıcıya veya servise sor'}</b></li>`).join('')}</ul><p>Bulunamayan değer uydurulmaz, boş bırakılır. Donanım listesi pakete göre kayıtlı değildir, ilandan ve broşürden doğrula.</p>`)};
+/* Veri & Kaynak Doğrulaması ("Güven Mührü") — provenance_index.json'dan canlı okur */
+const guven=x=>{const k=x.ks[0],pv=k&&PROV?.generations?.[kAnah(k)],mk=PROV?.market||{},stLabel=s=>s==='VERIFIED'?'Çift Kaynaklı Doğrulanmış':s==='SINGLE_SOURCE'?'Tek Kaynaklı':'Doğrulama Bekliyor';
+ const sonTar=PROV?.verified_at?PROV.verified_at.split('-').reverse().join('.'):FIYAT_TARIHI;
+ const kaynaklar=[];
+ kaynaklar.push(x.r?{ad:'TSB Kasko',st:mk.tsb?.status||'SINGLE_SOURCE',ac:`Türkiye Sigorta Birliği ${mk.tsb?.period||'Aralık 2026'} Kasko Değer Listesi (TTL: ${mk.tsb?.ttl||35} gün)`}:{ad:x.b+' Resmî Liste',st:'SINGLE_SOURCE',ac:`${x.b} Türkiye fiyat listesi (${FIYAT_TARIHI})`});
+ kaynaklar.push({ad:'EPDK',st:mk.fuel?.status||'VERIFIED',ac:`${mk.fuel?.city||'İstanbul Avrupa'} akaryakıt ortalaması (TTL: ${mk.fuel?.ttl||7} gün)`});
+ kaynaklar.push({ad:'GİB MTV',st:mk.mtv?.status||'VERIFIED',ac:`2026 resmî MTV tarifesi × %${mk.mtv?.ydo??27.83} YDO tahmini (TTL: ${mk.mtv?.ttl||365} gün)`});
+ kaynaklar.push({ad:'TNB Devir',st:mk.tnb?.status||'VERIFIED',ac:`${mk.tnb?.law_ref||'7566 s. Kanun'}: binde ${mk.tnb?.rate_per_thousand??2} nispi noter harcı, asgari ${say(mk.tnb?.min_fee_tl??1000)} TL (TTL: ${mk.tnb?.ttl||365} gün)`});
+ if(pv){kaynaklar.push({ad:'Kasa/Ölçü',st:pv.st,ac:`Uzunluk: ${stLabel(pv.u)} · Bagaj: ${stLabel(pv.b)} · Depo: ${stLabel(pv.d)}`})}
+ if(k&&NCAP[kAnah(k)])kaynaklar.push({ad:'Euro NCAP '+NCAP[kAnah(k)].y,st:'SINGLE_SOURCE',ac:`Euro NCAP ${NCAP[kAnah(k)].y} resmî çarpışma testi (${NCAP[kAnah(k)].s} yıldız)`});
+ const eksik=[];
+ if(!tek(x))eksik.push('Fabrika tork, 0–100 ve boş ağırlık değeri bu paket için katalogla eşleşmedi (uydurulmadı).');
+ if(!k)eksik.push('Kasa ölçü/bagaj/depo verisi henüz eklenmedi.');
+ if(!x.s||/ilandan doğrula|türü/i.test(x.s.t))eksik.push('Şanzıman alt türü TSB adında geçmediği için ilandan doğrulanmalı.');
+ eksik.push('Genişlik, aks mesafesi, son hız ve Spritmonitor gerçek tüketim verileri henüz tek tek üretici PDF’lerinden taranmadı; tahminler açıkça işaretlendi.');
+ const ustDurum=pv?.st==='VERIFIED'&&tek(x)?'Çift Kaynaklı + Tarife Doğrulamalı':'Kaynaklı · Şeffaf Eksik Listeli';
+ return `<details class="muhur"><summary><div class="muhur-ust"><b>Veri &amp; Kaynak Doğrulaması (Güven Mührü)</b><small>${ustDurum} · Son kontrol: ${esc(sonTar)}</small><div class="muhur-tags">${kaynaklar.slice(0,5).map(q=>`<span class="muhur-tag ${q.st==='VERIFIED'?'ok':'ss'}">${esc(q.ad)}</span>`).join('')}</div></div></summary><div class="muhur-ic"><p style="margin-top:10px"><b>Doğrulanan kaynaklar:</b></p><ul class="ae">${kaynaklar.map(q=>`<li><b>${esc(q.ad)}:</b> ${esc(q.ac)}</li>`).join('')}</ul><p><b>Henüz taranmamış veya tek kaynaklı kalemler:</b></p><ul class="ae">${eksik.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class="k">Bu uygulamada doğrulanmamış veya çelişkili hiçbir rakam tahminle doldurulmaz; üretim verisi şema ve TTL denetiminden geçer.</p></div></details>`};
 
 /* Kaynağı resmî liste olan paket donanımı: [model, yıl, yıl, paket, var, yok, adres] */
 const DONA=[
 ['Sportage',2023,2023,'COOL','8 inç ekran, Apple CarPlay ve Android Auto, geri görüş kamerası, arka park sensörü, hız sabitleyici, otomatik klima, cam tavan','ön park sensörü, 12,3 inç ekran, navigasyon, ısıtmalı koltuk, elektrikli bagaj kapağı, kör nokta uyarısı','https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2023/Sportage-Foy.pdf'],
 ['Sportage',2023,2023,'ELEGANCE','12,3 inç ekran, navigasyon, CarPlay, geri görüş kamerası, ön ve arka park sensörü, ısıtmalı koltuklar, elektrikli bagaj kapağı, hız sabitleyici','kör nokta uyarısı, çevre görüş kamerası, dur-kalk yapan akıllı hız sabitleyici, soğutmalı koltuk','https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2023/Sportage-Foy.pdf'],
 ['Sportage',2023,2023,'PRESTIGE','12,3 inç ekran, navigasyon, CarPlay, çevre görüş kamerası, ön ve arka park sensörü, kör nokta uyarısı, dur-kalk yapan akıllı hız sabitleyici, deri, ısıtmalı ve soğutmalı koltuklar','bu listede eksik görünen önemli bir donanım yok','https://www.kia.com/content/dam/kwcms/tr/tr/files/brosur/2023/Sportage-Foy.pdf']];
-/* Motor ailesi adını arabanın kendi hacmine indir: "1.0 / 1.2 / 1.4 TSI" -> "1.4 TSI" */
-const motTek=(x,t)=>{if(!t||!x.h)return t;const h=x.h.toFixed(1),m=t.match(/^((?:\d\.\d ?\/ ?)+\d\.\d)(?=\s)/);return m&&m[1].includes(h)?h+t.slice(m[1].length):t};
+/* Motor ailesi adını arabanın kendi marka/hacim/yakıtına indir (sıfır '/' birleşimi) */
+const motTek=(x,t)=>{if(!t)return t;let s=String(t);const u=((x.ham||'')+' '+(x.motor||'')+' '+(x.ad||'')).toUpperCase(),h=x.h?x.h.toFixed(1):null;
+ const m=s.match(/^((?:\d\.\d\d? ?\/ ?)+\d\.\d\d?)(?=\s)/);if(m&&h&&m[1].includes(h))s=h+s.slice(m[1].length);
+ if(/1\.5 TSI \/ eTSI/.test(s))s=s.replace('1.5 TSI / eTSI',x.f==='M'||/E-?TSI|MHEV/.test(u)?'1.5 eTSI':'1.5 TSI');
+ if(/TCe \/ DIG-T/.test(s))s=s.replace('TCe / DIG-T',x.b==='Nissan'?'DIG-T':'TCe');
+ if(/1\.2 TCe \/ Eco-G/.test(s))s=s.replace('1.2 TCe / Eco-G',x.f==='L'?'1.2 Eco-G':'1.2 TCe');
+ if(/1\.5 dCi \/ Blue dCi/.test(s))s=s.replace('1.5 dCi / Blue dCi',x.ab>=3||/BLUE/.test(u)?'1.5 Blue dCi':'1.5 dCi');
+ if(/2\.0 HDi \/ BlueHDi/.test(s))s=s.replace('2.0 HDi / BlueHDi',x.ab>=3||/BLUE/.test(u)?'2.0 BlueHDi':'2.0 HDi');
+ if(/HDi \/ TDCi/.test(s))s=s.replace('HDi / TDCi',x.b==='Ford'?'TDCi':/^(Volvo|Mazda|Mini)$/.test(x.b)?'Dizel':'HDi');
+ if(/1\.5 TDCi \/ EcoBlue/.test(s))s=s.replace('1.5 TDCi / EcoBlue',/ECOBLUE/.test(u)||x.y>=2019?'1.5 EcoBlue':'1.5 TDCi');
+ if(/1\.4 T-Jet \/ MultiAir/.test(s))s=s.replace('1.4 T-Jet / MultiAir',/MULTI ?AIR|M\.?AIR/.test(u)?'1.4 MultiAir':'1.4 T-Jet');
+ if(/1\.0 TCe \(H4D\/H5D\)/.test(s))s='1.0 TCe (H4D)';
+ if(/1\.0 EcoBoost \(zincirli \/ mHEV\)/.test(s))s=x.f==='M'?'1.0 EcoBoost mHEV (zincirli)':'1.0 EcoBoost (zincirli)';
+ if(/BMW modüler benzinli \(B38 \/ B48 \/ B58\)/.test(s))s=`BMW modüler benzinli (${h&&+h<=1.5?'B38':h&&+h>=2.9?'B58':h&&+h>=1.9?'B48':'B serisi'})`;
+ if(/BMW dizel \(B37 \/ B47 \/ B57\)/.test(s))s=`BMW dizel (${h&&+h<=1.5?'B37':h&&+h>=2.9?'B57':h&&+h>=1.9?'B47':'B serisi'})`;
+ if(/BMW 2\.0 \/ 3\.0 dizel \(N47 \/ N57\)/.test(s))s=h&&+h>=2.5?'BMW 3.0 dizel (N57)':'BMW 2.0 dizel (N47)';
+ if(/Mini modüler motor \(B38 \/ B48\)/.test(s))s=`Mini modüler motor (${h&&+h>=1.9?'B48':h&&+h<=1.5?'B38':'B serisi'})`;
+ if(/Hyundai \/ Kia hibrit/.test(s))s=`${x.b} tam hibrit`;
+ if(/SsangYong \/ KGM/.test(s))s=s.replace('SsangYong / KGM','KGM (SsangYong)');
+ if(/MPI \/ CVVT/.test(s))s=s.replace('MPI / CVVT','MPI');
+ if(/1\.6 THP \/ Prince/.test(s))s=s.replace('1.6 THP / Prince','1.6 THP (Prince)');
+ if(/Atmosferik benzinli \(1\.0 \/ 1\.2 \/ 1\.6\)/.test(s))s=h?`${h} atmosferik benzinli`:'Atmosferik benzinli';
+ if(/MG hibrit \(EHS \/ Hybrid\+\)/.test(s))s=/EHS|PHEV/.test(u)?'MG EHS şarjlı hibrit':'MG Hybrid+ tam hibrit';
+ if(/Chery 1\.5 \/ 1\.6 turbo/.test(s))s=h?`Chery ${h} turbo`:'Chery turbo benzinli';
+ if(/Volvo 1\.5 \/ 2\.0 benzinli/.test(s))s=h?`Volvo ${h} benzinli (VEA)`:'Volvo benzinli (VEA)';
+ if(/Mercedes 1\.3 \/ 1\.5 turbo benzinli/.test(s))s=h?`Mercedes ${h} turbo benzinli`:(/^(A|B|CLA|GLA|GLB)/.test(x.mo)?'Mercedes 1.3 turbo benzinli':'Mercedes 1.5 turbo benzinli');
+ if(/Mercedes 1\.6 \/ 2\.0 turbo benzinli \(M270 \/ M274\)/.test(s)){const kod=/^(A|B|CLA|GLA)/.test(x.mo)?'M270':'M274';s=`Mercedes ${h||'1.6'} turbo benzinli (${kod})`}
+ if(s.includes('/')){if(h)s=s.replace(/(?:\d\.\d\d? ?\/ ?)+\d\.\d\d?/g,g=>g.includes(h)?h:g);s=s.replace(/\s*\/\s*/g,' - ')}
+ return s};
 const VSAY={DQ200:7,DQ250:6,DQ381:7,DQ500:7,DQ400e:6,DL501:7,DL382:7};
-const vitAd=x=>{const s=x.s;if(!s||!/^DSG \/ S tronic/.test(s.t))return s?.t;const k=kavrama(x),n=k&&(VSAY[k.kod]||+tek(x)?.ga);return k?.tip==='T'?'Tiptronic otomatik':(x.b==='Audi'?'S tronic':'DSG')+(n>4?` (${n} ileri)`:'')};
+const vitAd=x=>{const s=x.s;if(!s||!/^DSG \/ S tronic/.test(s.t))return s?.t;const k=kavrama(x),rawN=k&&(VSAY[k.kod]||+tek(x)?.ga),n=Number.isInteger(rawN)&&rawN>4&&rawN<=10?rawN:0;return k?.tip==='T'?'Tiptronic otomatik':(x.b==='Audi'?'S tronic':'DSG')+(n?` (${n} ileri)`:'')};
+const dedupTxt=l=>{const seen=new Set(),out=[];for(const t of l){const k=nrm(t).replace(/[^a-z0-9]+/g,' ').trim();if(!k||seen.has(k))continue;seen.add(k);out.push(t)}return out};
 /* Makyaj yılları: iki yüz aynı yıl satılmış olabilir */
 const MAK={'Skoda|Octavia':[2017],'Skoda|Superb':[2019],'Skoda|Kodiaq':[2021],'Skoda|Karoq':[2022],'Skoda|Fabia':[2018],'Volkswagen|Golf':[2017,2024],'Volkswagen|Passat':[2019],'Volkswagen|Tiguan':[2020],'Volkswagen|Polo':[2021],'Volkswagen|T-Roc':[2022],'Audi|A3':[2016,2024],'Audi|A4':[2019],'Audi|A6':[2014,2023],'Nissan|Qashqai':[2017,2024],'Nissan|X-Trail':[2017],'Nissan|Juke':[2014],'Kia|Sportage':[2018,2025],'Hyundai|Tucson':[2018,2024],'Toyota|Corolla':[2016,2023],'Toyota|C-HR':[2019],'Seat|Leon':[2016],'Seat|Ibiza':[2021]};
 const yuzNot=x=>{const a=kasaBul(x.b,x.mo,x.y).map(k=>k.ad),b=kasaBul(x.b,x.mo,x.y-1).map(k=>k.ad);if(a.length>1)return` ${x.y} yılında ${a.join(' ve ')} birlikte satıldı, kasasını sor.`;if(a[0]&&b[0]&&a[0]!==b[0])return' Ama o eski kasa.';const m=(MAK[x.b+'|'+x.mo]||[]).find(y=>y===x.y||y===x.y-1);return m?` Makyaj ${m} yılında geldi, ön yüzü eski mi yeni mi bak.`:''};
 
-Object.assign(YOLCU,{'Kia|Sportage|Sportage (NQ5)':[['PHEV|PLUG|265',2022,2026,0,'540'],['CRDI|TDI|\\b136\\b|115',2022,2026,0,'526'],['(^|[^M])HEV|\\bHYB|\\b2[13]\\d\\b',2022,2026,0,'587'],['MHEV|\\b150\\b|\\b160\\b',2022,2026,0,'562'],['\\b180\\b',2022,2026,0,'591']],'Hyundai|Tucson|Tucson (NX4)':[['PHEV|PLUG',2021,2026,0,'558'],['MHEV',2021,2026,0,'546-577'],['HEV|HYB',2021,2026,0,'616']]});
+Object.assign(YOLCU,{'Kia|Sportage|Sportage (NQ5)':[['PHEV|PLUG|265',2022,2026,0,'540'],['CRDI|TDI|\\b136\\b|115',2022,2026,0,'526'],['(^|[^M])HEV|\\bHYB|\\b2[13]\\d\\b',2022,2026,0,'587'],['MHEV|\\b150\\b|\\b160\\b',2022,2026,0,'562'],['\\b180\\b',2022,2026,0,'591']],'Hyundai|Tucson|Tucson (NX4)':[['PHEV|PLUG',2021,2026,0,'558'],['MHEV',2021,2026,0,'546-577'],['HEV|HYB',2021,2026,0,'616']],'Renault|Captur|Captur 2':[['E-?TECH|FULL HYBRID',2020,2026,0,'326-440']],'Renault|Megane|Megane 4':[['E-?TECH|EV60|ELEKTR',2022,2026,420,'440']],'Kia|Niro|Niro 2':[['EV|ELEKTR|\\b204\\b',2022,2026,0,'475'],['PHEV|PLUG',2022,2026,0,'348']]});
+let sonArac='';
 /* Paket kartı */
 function paket(id){if(!V&&id[0]!=='*'){ana.innerHTML=ustbar('Paket','','araclar')+'</header>'+bekle;return}
- const x=getir(id);if(!x)return araclar();tamTsb(x);bakildi(x.b,x.mo,x.y);const k=x.ks[0],e=x.e,s=x.s,a=agir(x),yv=x.r?x.r[2].map((v,i)=>[x.r[1]+i,v*1000]).filter(v=>v[1]).reverse():[],es=yv.find(v=>v[0]===x.y-1),mx=Math.max(...yv.map(v=>v[1]));
- const ar=[...new Set(vitesSuz(x,[...(e?e.arti:[]),...(k?k.arti:[])]))],ek=[...new Set(vitesSuz(x,[...(e?e.eksi:[]),...(k?k.eksi:[])]))],fv=S.fav.some(f=>f.id===x.id),cm=S.cmp.includes(x.id),so={b:x.b,n:x.mo,y:x.y,p:x.ham&&x.r?guzel(x.ham):(x.ad+' '+(x.motor||''))};
- const alir=x.y<SON||x.r,bg=k&&/^\d/.test(olcu(k,x).V)&&!olcu(k,x).bil&&!olcu(k,x).cok&&(olcu(k,x).g||!stw(x))?olcu(k,x).V+' litre':'';if(!alir&&SEK.p==='al')SEK.p='oz';
- PAN=()=>SEK.p==='al'?`<h2>Satın alırken</h2>${kmGir(x)}<div id="alm">${alimYaz(x)}</div>`:SEK.p==='so'?`<h2>Bilinen sorunlar</h2>${x.k.length?kronikler(x.k):'<p>Bu motor ve vites için kayıtlı bir kronik sorun yok. Yine de her arabada olduğu gibi ekspertize göster.</p>'}${arizalar(x)}${ustaL(x)}`:SEK.p==='te'?`<h2>Teknik bilgi</h2>${ac('Motor',e&&e.t?motTek(x,e.t):x.h?x.h.toLocaleString('tr-TR')+' litre '+YAK[x.f].toLocaleLowerCase('tr'):YAK[x.f],`${motorTk(x)}${x.ab!=null?`<p>${ABN[x.ab]}</p>`:''}${e?`<p>${e.n}</p>`:'<p>Bu motor ailesinin ayrıntısı kayıtlı değil.</p>'}<p class="k">Motor ailesi, paket adı ve yıla göre eşleştirildi. Motor kodunu ruhsattan doğrula. Tork, 0-100 ve ağırlık Avrupa sürümünün fabrika değeridir, donanıma göre biraz oynar. Kaynak: Almanca Vikipedi yazarları, CC BY-SA 4.0, tablodan derlendi.</p>`,1)}
+ const x=getir(id);if(!x)return araclar();if(sonArac!==x.id){KRK_B=0;sonArac=x.id}tamTsb(x);bakildi(x.b,x.mo,x.y);const k=x.ks[0],e=x.e,s=x.s,a=agir(x),yv=x.r?x.r[2].map((v,i)=>[x.r[1]+i,v*1000]).filter(v=>v[1]).reverse():[],es=yv.find(v=>v[0]===x.y-1),mx=Math.max(...yv.map(v=>v[1]));
+ const ar=dedupTxt(vitesSuz(x,[...(e?e.arti:[]),...(k?k.arti:[])])),ek=dedupTxt(vitesSuz(x,[...(e?e.eksi:[]),...(k?k.eksi:[])])),fv=S.fav.some(f=>f.id===x.id),cm=S.cmp.includes(x.id),so={b:x.b,n:x.mo,y:x.y,p:x.ham&&x.r?guzel(x.ham):(x.ad+' '+(x.motor||''))};
+ const alir=x.y<SON||x.r,oK=k&&olcu(k,x),bgObj=gecerliBagaj(x),bgNum=bgObj?bgObj.n:null,bg=bgObj?bgObj.txt+' litre'+(bagajTercume(bgNum)?`<small class="trc">${bagajTercume(bgNum)}</small>`:''):'',bt=binisTipi(x);if(!alir&&SEK.p==='al')SEK.p='oz';
+ PAN=()=>SEK.p==='al'?`<h2>Satın alırken · Aracın başında modu</h2>${kmGir(x)}<div id="alm">${alimYaz(x)}</div>`:SEK.p==='so'?`<h2>Bilinen sorunlar</h2>${x.k.length?kronikler(x.k):'<p>Bu motor ve vites için kayıtlı bir kronik sorun yok. Yine de her arabada olduğu gibi ekspertize göster.</p>'}${arizalar(x)}${ustaL(x)}`:SEK.p==='te'?`<h2>Teknik bilgi</h2>${ac('Motor',e&&e.t?motTek(x,e.t):x.h?x.h.toLocaleString('tr-TR')+' litre '+yakAd(x).toLocaleLowerCase('tr'):yakAd(x),`${motorTk(x)}${x.ab!=null?`<p>${ABN[x.ab]}</p>`:''}${e?`<p>${e.n}</p>`:'<p>Bu motor ailesinin ayrıntısı kayıtlı değil.</p>'}<p class="k">Motor ailesi, paket adı ve yıla göre eşleştirildi. Motor kodunu ruhsattan doğrula. Tork, 0-100 ve ağırlık Avrupa sürümünün fabrika değeridir, donanıma göre biraz oynar. Kaynak: Almanca Vikipedi yazarları, CC BY-SA 4.0, tablodan derlendi.</p>`,1)}
  ${ac('Şanzıman',s?vitAd(x):'Paket adında yazmıyor',s?`${tkl([kavSatir(x)])}<p>${s.n}</p><p><b>Bakımı:</b> ${s.bak}</p>`:'<p>Listede vites türü belirtilmemiş. Çoğu zaman manueldir, ilandan doğrula.</p>',1)}
- ${k?ac('Ölçü, bagaj, depo',k.ad,tkl([hk('Uzunluk',olcu(k,x).Lm,HUK.boy(x,olcu(k,x).L)),hk('Bagaj',bagaj(k,x),HUK.bag(x,olcu(k,x).cok?null:parseInt(olcu(k,x).V))),hk('Yakıt deposu',x.f==='E'?'Yok, elektrikli':/batarya/.test(k.D)?k.D:k.D+' litre',x.f==='E'||/batarya/.test(k.D)?null:HUK.depo(x,parseInt(k.D))),hk('Dolu depo tahmini',x.f!=='E'&&parseInt(k.D)?tl(parseInt(k.D)*yfiy(x.f)):'',null)])+olcuNot(k),1):''}${guvenlik(k)}<h2>Donanım</h2><p>Koltuk, ekran, güvenlik gibi madde madde donanım listesi pakete göre internetten getirilir.</p><div class="dug">${sorBtn('Bu paketin bütün donanımı',{...so,is:'donanim'})}${sorBtn('Bu aracın her şeyini araştır',{...so,is:x.r&&x.y<SON?'ikinci':'tam'},1)}${sorBtn('Bakım ve parça masrafı',{...so,is:'masraf'},1)}</div>`:SEK.p==='ma'?`<h2>Yılda ne kadar tutar?</h2>${ayar(x)}<div id="mal">${mal(x)}</div>`:`${kareler([['Yakıt',YAK[x.f]],['Vites',s&&s!==EVSANZ?(kavrama(x)&&/[KI]/.test(kavrama(x).tip)?KAVAD[kavrama(x).tip].replace(' kavrama',' çift kavrama'):vtYaz(s.t).replace(/ \([^)]*\)/,'')):x.f==='E'?'Tek vites':'Yazmıyor'],['Güç',guc(x)?guc(x)+' beygir':''],['Bagaj',bg],['100 km’de',birim(x)],[`Yakıt, yılda ${say(S.km)} km`,tl(yilYak(x))+(x.f==='E'?'':`<small>litresi ${yfiy(x.f).toLocaleString('tr-TR')} TL</small>`)],['Vergi (MTV), 2027 tahmini',mtvYaz(x)]])}
+ ${k?ac('Ölçü, bagaj, depo',k.ad,tkl([hk('Uzunluk',oK.Lm+(uzunlukTercume(oK.L)?`<small>${uzunlukTercume(oK.L)}</small>`:''),HUK.boy(x,oK.L)),hk('Biniş yüksekliği',bt+`<small>${binisTercume(bt)}</small>`,bt==='Alçak'?[2,'Alçak','İnip binerken eğilmek gerekir.']:[1,bt==='Yüksek SUV'?'Rahat biniş':'Dengeli',binisTercume(bt)+'.']),hk('Bagaj',bagaj(k,x)+(bgNum?`<small>${bagajTercume(bgNum)}</small>`:''),HUK.bag(x,oK.cok?null:parseInt(oK.V))),hk('Yakıt deposu',x.f==='E'?'Yok, elektrikli':/batarya|elektrik/i.test(k.D)?k.D:k.D+' litre',x.f==='E'||/batarya|elektrik/i.test(k.D)?null:HUK.depo(x,parseInt(k.D))),hk('Dolu depo tahmini',x.f!=='E'&&parseInt(k.D)?tl(parseInt(k.D)*yfiy(x.f)):'',null)])+olcuNot(k),1):''}${guvenlik(k)}<h2>Donanım</h2><p>Koltuk, ekran, güvenlik gibi madde madde donanım listesi pakete göre internetten getirilir.</p><div class="dug">${sorBtn('Bu paketin bütün donanımı',{...so,is:'donanim'})}${sorBtn('Bu aracın her şeyini araştır',{...so,is:x.r&&x.y<SON?'ikinci':'tam'},1)}${sorBtn('Bakım ve parça masrafı',{...so,is:'masraf'},1)}</div>`:SEK.p==='ma'?`<h2>Yılda ve ayda ne kadar tutar?</h2>${malKontrol(x)}<div id="mal">${mal(x)}</div>${ayar(x)}`:`${kareler([['Yakıt',yakAd(x)],['Vites',s&&s!==EVSANZ?(kavrama(x)&&/[KI]/.test(kavrama(x).tip)?KAVAD[kavrama(x).tip].replace(' kavrama',' çift kavrama'):vtYaz(vitAd(x)).replace(/ \([^)]*\)/,'')):x.f==='E'?'Tek vites':'Yazmıyor'],['Güç',guc(x)?guc(x)+' beygir':''],['Biniş / Boy',bt+(oK?.Lm?`<small class="trc">${oK.Lm} · ${uzunlukTercume(oK.L)}</small>`:`<small class="trc">${binisTercume(bt)}</small>`)],['Bagaj',bg],['100 km’de',birim(x)+`<small class="trc">${x.f==='E'?'Ortalama tüketim tahmini':'Karma kullanım tahmini'}</small>`],[`Yakıt, yılda ${say(S.km)} km`,tl(yilYak(x))+(yakitTercume(x)?`<small class="trc">${yakitTercume(x)}</small>`:'')],['Vergi (MTV), 2027 tahmini',mtvYaz(x)]])}
  ${karne(x)}${paketSira(x)}<button class="risk ${a?'kotu':''}" data-sek="pso"><span><b>${a?`Dikkatli bak: ${a} pahalı kronik riski`:x.e?'Bizdeki kayıtlarda pahalı kronik yok':'Bu motorun sorunları incelenmedi'}</b>${a?'Ne olduğunu ve belirtisini gör':x.k.length?`Daha hafif ${x.k.length} kayıt var, oku`:'Bu, sorunsuz demek değil. Ekspertize göster'}</span><svg viewBox="0 0 10 17" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M1.5 1.5l7 7-7 7"/></svg></button>
  ${es?`<p>${x.y-1} modeli ${tl(x.val-es[1])} daha ucuz.${yuzNot(x)}</p>`:''}${ar.length?`<h2>Artısı ve eksisi</h2>${arti(ar,ek)}`:''}${yv.length>1?`<h2 id="b-yil">Yıl yıl değeri</h2><p class="s">Aynı paketin her model yılı. Yıla dokunup kartını aç.</p><div class="yb">${yv.map(v=>`<a href="#${yol(tsb(x.b,x.mo,x.r,v[0]))}" ${v[0]===x.y?'aria-current="true"':''}><span class="num">${v[0]}</span><i style="width:${Math.max(3,v[1]/mx*100)}%"></i><b class="num">${mil(v[1])}</b></a>`).join('')}</div>`:''}<p class="k">Fiyat kaynağı: ${x.r?`<a href="https://www.tsb.org.tr/tr/kasko-deger-listesi" target="_blank" rel="noopener">Türkiye Sigorta Birliği</a>. Listedeki adı: ${esc(x.ham)}`:`<a href="${x.kay}" target="_blank" rel="noopener">${x.b} fiyat listesi</a>`}. Yakıt fiyatı: ${FIYAT_TARIHI}, litresi ${(yfiy(x.f)||0).toLocaleString('tr-TR')} TL.</p>${guven(x)}${fkay(x.b,x.mo,x.y)}`;
- ana.innerHTML=basl(x.b,x.mo,x.y,`${x.b} ${x.mo}`,`${x.y} model, ${esc(x.ad)}`,myol(x.b,x.mo,x.y),`<div class="deger"><span>${x.c?`Kampanyalı bayi fiyatı, liste ${tl(x.l)}`:`${x.r?'Kasko değeri (Sigorta Birliği)':'Bayi liste fiyatı'}, Aralık 2026`}</span><b class="num">${tl(x.val)}</b>${x.r?'<small>Satış fiyatı kilometre, hasar ve boyaya göre değişir.</small>':''}</div>${kimlik(x)}`)+`<div class="dug iki"><button class="btn isr ${cm?'':'bos'}" data-cmp="${esc(x.id)}">${cm?'Listede':'Karşılaştır'}</button><button class="btn isr ${fv?'':'bos'}" data-fav="${esc(x.id)}">${fv?'Kaydedildi':'Kaydet'}</button></div>${sekme('p',[['oz','Özet'],alir&&['al','Alırken'],['so','Sorunlar'],['te','Teknik'],['ma','Masraf']].filter(Boolean),`${x.mo} ${x.y}, ${esc(x.ad)}`,myol(x.b,x.mo,x.y))}`}
-/* Satın alırken: araca ve kilometreye göre soru, kontrol, pazarlık */
-const alimKm=x=>+S.akm||Math.max(1,SON-x.y)*15000;
-const alimVeri=x=>{const km=alimKm(x),n=x.e?.n||'',s=x.s?.t||'',yas=SON-x.y,soru=[],bak=[],evrak=[];
- if(x.f==='E'){soru.push('Batarya sağlık raporu var mı, yüzde kaç?','Bataryanın garantisi hangi tarihte ve kaç kilometrede bitiyor?','Şarj kablosu ve ev tipi şarj cihazı veriliyor mu?');bak.push('Tam şarjda gösterdiği menzil ile fabrika menzilini karşılaştır.','Hızlı şarjda bir kez dene.')}
- else{if(trg(x)==='Y')soru.push('Yağ içindeki kayış değişti mi, hangi yağ kullanıldı? Faturası var mı?');else if(trg(x)==='K')soru.push(km>=80000||yas>=5?'Triger seti ne zaman değişti? Faturası yoksa masrafını fiyattan düş.':'Triger setinin değişim tarihi ve kilometresi üreticiye göre ne zaman?');else if(/doğrulat/.test(n))soru.push('Bu motor triger kayışlı mı, zincirli mi? Şasi numarasıyla yetkili servise sor. Kayışlıysa değişim faturasını iste.');else if(trg(x)==='Z'&&km>=100000)bak.push('Araç tamamen soğukken çalıştır, ilk birkaç saniyede zincir şıkırtısı dinle.');
-  soru.push('Motor yağı kaç kilometrede bir değişmiş, faturaları var mı?');}
- if(x.f==='D'){soru.push('Partikül filtresi duruyor mu, iptal edilmiş mi?');if(x.ab>=2)soru.push(x.ab===2?'Bu motor AdBlue’lu mu? Öyleyse sistemi çalışıyor mu, iptal edilmiş mi?':'AdBlue sistemi çalışıyor mu, iptal edilmiş mi?');bak.push('Arıza tespit cihazıyla filtre doluluğunu ve enjektör değerlerini okut.')}
- if(x.f==='L'){soru.push('LPG fabrika çıkışlı mı, sonradan mı takılmış? Ruhsata işli mi?');bak.push('Gaz sızdırmazlık raporuna ve tüpün son kullanma yılına bak.')}
- if(x.f==='H')bak.push('Yetkili serviste hibrit akü testi yaptır.');
- const o=otomatik(x.s);if(x.f!=='E'){if(/DSG|EDC|DCT|çift kavrama|Powershift/i.test(s))soru.push('Kavrama veya mekatronik değişti mi? Şanzıman yağı ne zaman değişti?'),bak.push('Yokuşta ve dur-kalkta 15 dakika sür. Titreme, vuruntu, gecikme olmamalı.');else if(o)soru.push('Otomatik şanzıman yağı değişti mi?'),bak.push('D ve R arasında geçerken vuruntu var mı bak.');else bak.push('Dördüncü viteste yavaşken gaza yüklen. Devir artıp araç hızlanmıyorsa debriyaj bitmiştir.')}
- [...x.k].sort((a,b)=>C[b].s-C[a].s).slice(0,3).forEach(k=>bak.push(`<b>${C[k].t}.</b> ${C[k].y}`));
- evrak.push('Şasi numarasını al, geri çağırma var mı yetkili servise sor.','Tramer kaydını ve muayenelerdeki kilometreleri karşılaştır.','Rehin, haciz ve vergi borcu var mı sorgula.','Bağımsız ekspertizde boya, değişen parça, şasi ve arıza kodlarına baktır.');
- if(yas<=3)evrak.push('Üretici garantisi sürüyor mu, bakımlar yetkili serviste mi yapılmış bak.');
- return{km,soru,bak,evrak}};
-const alimMasraf=(x,yasa)=>{const km=yasa?Math.max(1,SON-x.y)*15000:alimKm(x),m=arizaBul(x)||null,g=m?{a:m.a}:arizaAile(x);if(!g)return null;const l=g.a.filter(a=>a[4]!=null&&a[1]>1&&a[2]!=null&&km>=a[2]-15000&&km<=a[3]&&adSuz(x)(a)&&trSuz(x)(a)&&!(/EA211/.test(x.e?.t)&&/zincir/i.test(A.t[a[0]]))).sort((a,b)=>b[1]-a[1]||b[5]-a[5]).slice(0,3);return l.length?l:null};
-const alimYaz=x=>{const v=alimVeri(x),l=alimMasraf(x),t=(b,q)=>q.length?`<h3>${b}</h3><ul class="duz2">${q.map(z=>`<li>${z}</li>`).join('')}</ul>`:'';return `<p class="s">${S.akm?'Aşağıdakiler '+say(v.km)+' km’deki bir araba için.':'Yaşına göre yaklaşık '+say(v.km)+' km kabul edildi. Kendi kilometresini yukarıdan seç.'}</p>${l?`<div class="not"><h3>Pazarlıkta hesaba kat</h3>${dl(l.map(a=>[esc(A.t[a[0]].replace(/^(.{6,}?) ?\(.+\)$/,'$1')),say3(a[4])+' - '+say3(a[5])+' TL']))}<p class="k">Bu kilometrede görülebilen büyük masraflar. Yapıldığına dair fatura varsa düşme.</p></div>`:''}${t('Satıcıya sor',v.soru)}${t('Arabada bak',v.bak)}${t('Parayı vermeden önce',v.evrak)}`};
+ ana.innerHTML=basl(x.b,x.mo,x.y,`${x.b} ${x.mo}`,`${x.y} model, ${esc(x.ad)}`,myol(x.b,x.mo,x.y),`<div class="deger"><span>${x.c?`Kampanyalı bayi fiyatı, liste ${tl(x.l)}`:`${x.r?'Kasko değeri (Sigorta Birliği)':'Bayi liste fiyatı'}, Aralık 2026`}</span><b class="num">${tl(x.val)}</b>${x.r?'<small>Satış fiyatı kilometre, hasar ve boyaya göre değişir.</small>':''}</div>${kararDamgasi(x)}${kimlik(x)}`)+`<div class="dug iki"><button class="btn isr ${cm?'':'bos'}" data-cmp="${esc(x.id)}">${cm?'Listede':'Karşılaştır'}</button><button class="btn isr ${fv?'':'bos'}" data-fav="${esc(x.id)}">${fv?'Kaydedildi':'Kaydet'}</button></div>${sekme('p',[['oz','Özet'],alir&&['al','Alırken'],['so','Sorunlar'],['te','Teknik'],['ma','Masraf']].filter(Boolean),`${x.mo} ${x.y}, ${esc(x.ad)}`,myol(x.b,x.mo,x.y))}`}
+/* Satın alırken: 5 Bölge Krokisi + Aracın Başında Modu */
+const alimKm=x=>(S.akm!==''&&S.akm!=null&&!isNaN(+S.akm))?+S.akm:Math.max(1,SON-x.y)*15000;
+const beklenenMasraflar=(x,km)=>{const m=arizaBul(x)||null,g=m?{a:m.a}:arizaAile(x);if(!g)return null;const l=g.a.filter(a=>a[4]!=null&&a[1]>1&&a[2]!=null&&km>=a[2]-15000&&km<=a[3]&&adSuz(x)(a)&&trSuz(x)(a)&&!(/EA211/.test(x.e?.t)&&/zincir/i.test(A.t[a[0]]))).sort((a,b)=>b[1]-a[1]||b[5]-a[5]).slice(0,3);return l.length?l:null};
+const BOLGELER={1:'Motor / Kaput',2:'Şanzıman / Sürüş',3:'Kabin / Donanım',4:'Arka / Bagaj',5:'Evrak / SBM'};
+const alimVeri=x=>{const km=alimKm(x),n=x.e?.n||'',s=x.s?.t||'',yas=SON-x.y,maddeler=[];
+ const ek=(b,id,tip,txt)=>maddeler.push({b,id,tip,txt});
+ // 1: Motor / Kaput
+ if(x.f==='E'){ek(1,'ev-bat','Satıcıya sor','Batarya sağlık raporu (SoH) var mı, yüzde kaç?');ek(1,'ev-gar','Satıcıya sor','Batarya garantisi hangi tarihte ve kaç km’de bitiyor?')}
+ else{
+  if(trg(x)==='Y')ek(1,'tr-yag','Kaput altında','Yağ içinde çalışan kayış değişti mi, doğru yağ kullanıldı mı? Faturasını iste.');
+  else if(trg(x)==='K')ek(1,'tr-kay','Satıcıya sor',km>=80000||yas>=5?'Triger seti ne zaman değişti? Faturası yoksa masrafını fiyattan düş.':'Triger setinin değişim tarihi ve kilometresi ne zaman?');
+  else if(/doğrulat/.test(n))ek(1,'tr-sor','Servise sor','Bu motor kayışlı mı zincirli mi şasiden doğrulat; kayışlıysa faturasını iste.');
+  else if(trg(x)==='Z'&&km>=100000)ek(1,'tr-zin','Soğuk çalıştırma','Motor tamamen soğukken çalıştır, ilk birkaç saniyede zincir şıkırtısı dinle.');
+  ek(1,'yag-bak','Satıcıya sor','Motor yağı kaç km’de bir değişmiş, faturaları düzenli mi?');
+ }
+ if(x.f==='D'){ek(1,'dpf','Satıcıya sor','Partikül filtresi (DPF) duruyor mu, iptal edilmiş mi? Cihazla doluluk okut.');if(x.ab>=2)ek(1,'adblue','Kaput / yakıt kapağı',x.ab===2?'Bu motor AdBlue’lu mu? Öyleyse sistemi çalışıyor mu?':'AdBlue sistemi çalışıyor mu, iptal edilmiş mi?')}
+ if(x.f==='H')ek(1,'hyb-aku','Yetkili servis','Hibrit akü sağlık testi yaptır.');
+ // 2: Şanzıman / Sürüş
+ const o=otomatik(x.s);
+ if(x.f!=='E'){
+  if(/DSG|EDC|DCT|çift kavrama|PowerShift/i.test(s)){ek(2,'kav-fat','Satıcıya sor','Kavrama veya mekatronik değişti mi? Şanzıman yağı ne zaman değişti?');ek(2,'kav-test','Test sürüşü','Yokuşta ve dur-kalkta 15 dk sür: titreme, vuruntu, gecikme olmamalı.')}
+  else if(o){ek(2,'oto-yag','Satıcıya sor','Otomatik şanzıman yağı değişti mi?');ek(2,'oto-test','Test sürüşü','D ve R geçişlerinde sarsıntı veya vuruntu var mı dene.')}
+  else ek(2,'man-deb','Test sürüşü','4. viteste yavaşken gaza yüklen; devir artıp hızlanmıyorsa debriyaj bitmiştir.');
+ }else ek(2,'ev-alt','Test sürüşü','Bozuk yolda salıncak burcu, rot ve fren diski pasını kontrol et.');
+ [...x.k].sort((a,b)=>C[b].s-C[a].s).slice(0,2).forEach((k,idx)=>ek(/şanzıman|kavrama|DSG|EDC|DCT|CVT|PowerShift/i.test(C[k].t)?2:1,`kr-${k}`,'Özel kronik kontrolü',`<b>${C[k].t}:</b> ${C[k].y}`));
+ // 3: Kabin / Donanım
+ ek(3,'kab-ekr','Kabin içinde','Ekran, geri görüş kamerası, park sensörü, klima ve tüm düğmeleri tek tek dene.');
+ if(x.f==='E')ek(3,'ev-sarj','Kabin & şarj','Tam şarj menzilini kontrol et; hızlı şarjda bir kez dene ve şarj kablolarını gör.');
+ // 4: Arka / Bagaj
+ ek(4,'ark-bag','Bagaj altı','Bagaj halısını kaldır: havuz sacında ezik, boya veya kaynak izi var mı bak.');
+ if(x.f==='L')ek(4,'lpg-tup','Bagaj / ruhsat','LPG tüpünün son kullanma yılına, gaz sızdırmazlık raporuna ve ruhsat işlenmesine bak.');
+ // 5: Evrak / SBM
+ ek(5,'evr-rec','Evrak / SBM','Şasi numarasını al, açık geri çağırma var mı yetkili servise sorgulat.');
+ ek(5,'evr-trm','Evrak / SBM','Tramer kaydını ve TÜVTÜRK muayenelerindeki kilometre geçmişini karşılaştır.');
+ ek(5,'evr-reh','Evrak / SBM','Rehin, haciz ve vergi borcu sorgula; bağımsız ekspertizde boya, şasi ve arıza kodu okut.');
+ if(yas<=3)ek(5,'evr-gar','Evrak','Üretici garantisi sürüyor mu, bakımlar yetkili serviste mi yapılmış kontrol et.');
+ return{km,maddeler}};
+const alimMasraf=(x,yasa)=>beklenenMasraflar(x,yasa?Math.max(1,SON-x.y)*15000:alimKm(x));
+const alimYaz=x=>{const v=alimVeri(x),l=alimMasraf(x),chk=S.chk[x.id]||{};
+ const bDurum=b=>{const list=v.maddeler.filter(m=>m.b===b);if(list.some(m=>chk[m.id]==='err'))return'err';if(list.length&&list.every(m=>chk[m.id]==='ok'))return'ok';return''};
+ const pinler=[[1,68,94],[2,126,94],[3,190,94],[4,284,94],[5,332,32]];
+ const errList=v.maddeler.filter(m=>chk[m.id]==='err');
+ const okCount=v.maddeler.filter(m=>chk[m.id]==='ok').length;
+ const filList=KRK_B?v.maddeler.filter(m=>m.b===KRK_B):v.maddeler;
+ const pazMin=l?l.reduce((t,a)=>t+a[4],0):0,pazMax=l?l.reduce((t,a)=>t+a[5],0):0;
+ const kroki=`<div class="krk"><div class="krk-ust"><b>Dokunulabilir Bölge Krokisi</b><span class="s">${okCount}/${v.maddeler.length} temiz${errList.length?` · <b class="s3">${errList.length} sorunlu</b>`:''}</span></div>
+  <svg class="krk-svg" viewBox="0 0 360 182" role="img" aria-label="Araç kontrol bölgeleri krokisi">
+   <rect x="64" y="22" width="44" height="10" fill="var(--ink)"/><rect x="248" y="22" width="44" height="10" fill="var(--ink)"/>
+   <rect x="64" y="156" width="44" height="10" fill="var(--ink)"/><rect x="248" y="156" width="44" height="10" fill="var(--ink)"/>
+   <path class="car-o" d="M36 34 C16 38 10 58 10 94 C10 130 16 150 36 154 L306 154 C324 150 332 132 332 94 C332 56 324 38 306 34 Z"/>
+   <path class="car-l" d="M116 38 L152 52 L152 136 L116 150 M258 52 L292 38 M258 136 L292 150 M152 52 L258 52 L258 136 L152 136"/>
+   <text x="24" y="177" font-family="var(--dar)" font-size="14" font-weight="700" fill="var(--soft)">ÖN</text>
+   <text x="296" y="177" font-family="var(--dar)" font-size="14" font-weight="700" fill="var(--soft)">ARKA</text>
+   ${pinler.map(([b,cx,cy])=>{const st=bDurum(b),cls=`krk-pin${KRK_B===b?' sec':''}${st?' '+st:''}`;return `<g class="${cls}" data-krk="${b}" role="button" tabindex="0" aria-label="${b} ${BOLGELER[b]}"><circle cx="${cx}" cy="${cy}" r="24" style="fill:transparent;stroke:none"/><circle cx="${cx}" cy="${cy}" r="18"/><text x="${cx}" y="${cy}">${b}</text></g>`}).join('')}
+  </svg>
+  <div class="krk-bolg"><button type="button" class="krk-b" data-krk="0" aria-pressed="${KRK_B===0}">Tümü (${v.maddeler.length})</button>${[1,2,3,4,5].map(b=>{const st=bDurum(b);return `<button type="button" class="krk-b${st?' '+st:''}" data-krk="${b}" aria-pressed="${KRK_B===b}">${b} ${BOLGELER[b].split(' /')[0]}</button>`}).join('')}</div>
+ </div>`;
+ const ozet=`<div class="paz-oz${errList.length?' has-err':''}"><h3>Aracın Başında Pazarlık Özeti</h3>${errList.length?`<p><b class="s3">${errList.length} madde sorunlu işaretlendi</b> (${[...new Set(errList.map(m=>BOLGELER[m.b]))].join(', ')}).</p><ul class="ae ek">${errList.map(m=>`<li><b>${BOLGELER[m.b]}:</b> ${m.txt.replace(/<[^>]+>/g,'')}</li>`).join('')}</ul>`:'<p class="s">Henüz sorunlu işaretlenen madde yok. Aracın başında her maddeye dokunup <b>Temiz</b> veya <b>Sorunlu</b> işaretle.</p>'}${l?`<p style="margin-top:8px"><b>${say(v.km)} km beklenen bakım/arıza bandı:</b> <span class="num">${say3(pazMin)} – ${say3(pazMax)} TL</span> (faturası yoksa pazarlık gerekçesi).</p>`:''}</div>`;
+ return `<p class="s">${S.akm!==''&&S.akm!=null?'Aşağıdakiler '+say(v.km)+' km’deki bir araba için.':'Yaşına göre yaklaşık '+say(v.km)+' km kabul edildi. Kendi kilometresini yukarıdan seç.'}</p>${kroki}<ul class="chk-list" id="chk-list">${filList.map(m=>{const st=chk[m.id]||'';return `<li class="chk-it${st?' st-'+st:''}"><div class="chk-meta">${m.b} · ${BOLGELER[m.b]} · ${m.tip}</div><p class="chk-txt">${m.txt}</p><div class="chk-act"><button type="button" class="a-ok" data-chk="${esc(x.id)}|${m.id}|ok" aria-pressed="${st==='ok'}">✓ Temiz</button><button type="button" class="a-err" data-chk="${esc(x.id)}|${m.id}|err" aria-pressed="${st==='err'}">! Sorunlu</button></div></li>`}).join('')}</ul>${ozet}`};
+
+/* Orantılı Maliyet Dağılım Çubuğu & Kullanım Modu (Masraf sekmesi) */
+const modCarp=x=>{const m=S.mod||'karma';if(m==='karma')return 1;if(m==='sehir')return x.f==='E'?0.92:x.f==='H'?0.94:x.f==='D'?1.18:1.22;return x.f==='E'?1.16:x.f==='H'?1.10:x.f==='D'?0.85:0.84};
+const tuketimMod=x=>Math.round(tuketim(x)*modCarp(x)*10)/10;
+const yilYakMod=x=>tuketimMod(x)*S.km/100*yfiy(x.f);
+const tnbHarc=val=>Math.max(1000,Math.round(val*0.002));
 const birim=x=>ondalik(tuketim(x))+(x.f==='E'?' kWh':x.f==='L'?' lt LPG':' lt');
-const ayar=x=>`<div class="ikili"><label>Yılda kaç km?<input id="km" type="number" inputmode="numeric" min="0" value="${S.km}"></label>${x?`<label>100 km’de ${x.f==='E'?'kWh':'litre'}<input id="tk" data-id="${esc(x.id)}" type="number" inputmode="decimal" step="0.1" min="0" value="${tuketim(x)}"></label>`:''}<label>Sigorta, kasko, bakım<input id="ek" type="number" inputmode="numeric" min="0" value="${S.ek||''}" placeholder="TL, yıllık"></label></div>
-<details class="ac"><summary><b>Yakıt fiyatlarını değiştir</b></summary><div class="ic ikili">${[['B','Benzin, lt'],['D','Motorin, lt'],['L','LPG, lt'],['E','Elektrik, kWh (örnek)']].map(x=>`<label>${x[1]}<input id="yf-${x[0]}" data-yf="${x[0]}" type="number" inputmode="decimal" step="0.01" min="0" value="${S.yf[x[0]]}"></label>`).join('')}</div></details>`;
-const mal=x=>dl([['Yakıt',tl(yilYak(x))],['Vergi (MTV), 2027 tahmini',mtvYaz(x)],['Sigorta, kasko, bakım',S.ek?tl(S.ek):'Yazmadın'],['<b>Yıllık toplam</b>',tl(yilYak(x)+(mtv(x)||0)+(+S.ek||0))]])+`<p class="k">Tüketim kaba tahmindir, kendi değerini yazabilirsin. Yakıt fiyatı İstanbul, ${FIYAT_TARIHI}. Vergi, 2026 resmî tarifesinin %27,83 artmış hâlidir. 2027 tebliği 28 Aralık 2026’da henüz çıkmamıştı, kesin tutar değişebilir. ${mtvA(x)&&mtvA(x)[0]!==mtvA(x)[1]?'2018 ve sonrası tescilli araçta ilk alım değerine göre değişir, o yüzden iki tutar yazar. Toplamda '+tl(mtv(x))+' alındı.':x.y===2017||x.y===2018?'Tutar ilk tescil tarihine göre değişebilir.':''}</p>`;
+// Kaydırıcı ve sürüş modu #mal dışındadır ki sürükleme sırasında DOM ve odak asla kopmasın!
+const malKontrol=x=>`<div class="ml-kutu" style="margin-bottom:10px"><div><label for="km-m-sl" style="display:flex;justify-content:space-between;font-weight:700"><span>Yıllık kullanım</span><span id="km-m-val" class="num" style="color:var(--ana)">${say(S.km)} km</span></label><input id="km-m-sl" type="range" min="0" max="40000" step="1000" value="${Math.min(40000,Math.max(0,S.km))}"><div class="kmg-sl-uc"><span>0 km</span><span>10b</span><span>20b</span><span>30b</span><span>40b</span></div></div><div class="ml-mod" role="group" aria-label="Sürüş modu">${[['sehir','Şehir içi'],['karma','Karışık'],['uzun','Uzun yol']].map(([k,t])=>`<button type="button" data-mod="${k}" aria-pressed="${(S.mod||'karma')===k}">${t}</button>`).join('')}</div></div>`;
+const ayar=x=>`<div class="ikili" style="margin-top:12px"><label>Yıllık bakım (TL)<input id="bak" type="number" inputmode="numeric" min="0" value="${S.bak||''}" placeholder="Ör: 18000"></label><label>Sigorta + Kasko (TL)<input id="sig" type="number" inputmode="numeric" min="0" value="${S.sig||S.ek||''}" placeholder="Ör: 32000"></label>${x?`<label>100 km’de ${x.f==='E'?'kWh':'litre'} (karma)<input id="tk" data-id="${esc(x.id)}" type="number" inputmode="decimal" step="0.1" min="0" value="${tuketim(x)}"></label>`:''}<label>Yıllık KM (sayı)<input id="km" type="number" inputmode="numeric" min="0" value="${S.km}"></label></div>
+<details class="ac"><summary><b>Yakıt fiyatlarını değiştir (EPDK İstanbul)</b></summary><div class="ic ikili">${[['B','Benzin, lt'],['D','Motorin, lt'],['L','LPG, lt'],['E','Elektrik, kWh (örnek)']].map(q=>`<label>${q[1]}<input id="yf-${q[0]}" data-yf="${q[0]}" type="number" inputmode="decimal" step="0.01" min="0" value="${S.yf[q[0]]}"></label>`).join('')}</div></details>`;
+// En Büyük Kalan (Largest Remainder) yöntemi: toplam daima %100 (tümü 0 ise %0), 0 TL kalem daima %0!
+const yuzdePay=vals=>{const top=vals.reduce((a,b)=>a+b,0);if(top<=0)return vals.map(()=>0);const raw=vals.map(v=>v>0?v/top*100:0),fl=raw.map(Math.floor);let rem=100-fl.reduce((a,b)=>a+b,0);const idx=raw.map((r,i)=>[r-fl[i],i]).filter((_,i)=>vals[i]>0).sort((a,b)=>b[0]-a[0]);for(let k=0;k<rem&&k<idx.length;k++)fl[idx[k][1]]++;return fl};
+const mal=x=>{const yak=Math.round(yilYakMod(x)),mv=mtv(x)||0,bak=+S.bak||0,sig=+(S.sig||S.ek)||0,top=yak+mv+bak+sig,ay=Math.round(top/12),modAd={sehir:'Şehir içi',karma:'Karışık',uzun:'Uzun yol'}[S.mod||'karma'];
+ const [pY,pB,pS,pM]=yuzdePay([yak,bak,sig,mv]);
+ const devir=x.r?tnbHarc(x.val):null;
+ return `<div class="ml-kutu">
+  <div class="ml-top"><span>Aylık gerçek maliyet (${modAd} · ${say(S.km)} km/yıl)</span><b class="num">${tl(ay)} / ay</b></div>
+  <p class="s" style="margin:8px 0 0">${modAd} tahmini tüketim: <b class="num">${ondalik(tuketimMod(x))} ${x.f==='E'?'kWh':'lt'}/100 km</b>${S.km>0?` (${ondalik2(yak/S.km)} TL/km)`:''}</p>
+  <div class="ml-bar" role="img" aria-label="Maliyet dağılımı: Yakıt %${pY}, Bakım %${pB}, Sigorta %${pS}, MTV %${pM}">
+   ${pY?`<span class="ml-seg-y" style="width:${pY}%"></span>`:''}${pB?`<span class="ml-seg-b" style="width:${pB}%"></span>`:''}${pS?`<span class="ml-seg-s" style="width:${pS}%"></span>`:''}${pM?`<span class="ml-seg-m" style="width:${pM}%"></span>`:''}
+  </div>
+  <div class="ml-leg">
+   <div><i class="ml-seg-y"></i><span>Yakıt (%${pY})</span><strong>${tl(yak)}</strong></div>
+   <div><i class="ml-seg-b"></i><span>Bakım (%${pB})</span><strong>${bak?tl(bak):'Yazmadın'}</strong></div>
+   <div><i class="ml-seg-s"></i><span>Sigorta (%${pS})</span><strong>${sig?tl(sig):'Yazmadın'}</strong></div>
+   <div><i class="ml-seg-m"></i><span>MTV (%${pM})</span><strong>${mv?tl(mv):'Ayrıca sor'}</strong></div>
+  </div>
+ </div>`+dl([['Yıllık toplam (yakıt + MTV + girilenler)',tl(top)],['Aylık ortalama',tl(ay)],['Vergi (MTV), 2027 tahmini',mtvYaz(x)],devir?['Noter satış harcı (2026 TNB binde 2)',tl(devir)+'<small>asgari 1.000 TL; ruhsat/noter hizmeti hariç</small>']:null].filter(Boolean))+`<p class="k">Bakım ve sigorta/kasko tutarları uydurulmaz; aşağıdaki kutulara kendi teklifini yazdıkça grafik ve aylık tutar anında güncellenir. Yakıt fiyatı İstanbul, ${FIYAT_TARIHI}. MTV, 2026 resmî tarifesinin %27,83 YDO artmış tahminidir.</p>`};
 
 /* Bütçe */
 function butce(){const b=S.bt;ana.innerHTML=ustbar('Bütçene göre bul','Ortalama değere göre uygun arabalar','araclar')+`</header><form class="ikili" id="bf">
@@ -6478,24 +6799,32 @@ const kimeUygun=(P,ob)=>{const ad=p=>`<b>${p.y} ${p.mo}${P.some(q=>q!==p&&q.y===
  a=en(P,p=>ob(p)?parseInt(ob(p).V):null,1);if(a)o.push(`Aile ve yük: ${ad(a)}. Bagajı ${parseInt(ob(a).V)} litre.`);
  a=en(P,p=>p.k.reduce((t,k)=>t+C[k].s,0));if(a)o.push(`Tamirciyle az görüşmek: ${ad(a)}. Kayıtlı kroniği en hafif olan.`);
  a=en(P.filter(p=>degerK(p)!=null&&degerK(p)>=0),degerK);if(a)o.push(`Satarken az kaybetmek: ${ad(a)}. Son yıllarda yaş başına yaklaşık %${degerK(a)} düşüyor.`);return o};
+const kiyasPaylasMetni=P=>{const bas=`Araba Karşılaştırma Özeti (${P.length} araç):\n`+P.map((p,i)=>`${i+1}) ${p.y} ${p.b} ${p.mo} ${p.ad} — ${tl(p.val)} | ${yakAd(p)} | ${p.s?vitAd(p):'—'} | Yıllık yakıt: ${tl(yilYak(p))}`).join('\n');
+ const dF=P.map(p=>p.val).sort((a,b)=>a-b);const ucuz=P.find(p=>p.val===dF[0]);
+ return bas+(P.length>1&&dF[1]>dF[0]?`\n• Fiyat avantajı: ${ucuz.y} ${ucuz.mo} (${mil(dF[1]-dF[0])} TL daha ucuz)`:'')};
 function karsilastir(){const P=S.cmp.map(getir).filter(Boolean).map(tamTsb),n=P.length;
  let h=ustbar('Karşılaştır',n?`${n} araç yan yana. En fazla üç.`:'Bir aracın kartında “Karşılaştır”a dokun.')+'</header>';
- if(!V&&S.cmp.length)h+=bekle;if(n<3)h+=`<a class="btn ${n?'bos':''} tam" href="#araclar" style="margin-top:18px">${n?'Bir araç daha ekle':'Araba ara'}</a>`;
- if(n){const satir=(ad,f,yazf,iyi)=>{const v=P.map(f),g=v.filter(x=>x!=null&&!isNaN(x));if(!g.length||FARK&&n>1&&v.every(x=>x===v[0]))return'';const mx=Math.max(...g),best=iyi&&n>1&&new Set(g).size>1&&g.length===n?(iyi==='az'?Math.min(...g):mx):null;
-  return `<div class="cs">${ad}</div><div class="cr">${v.map((x,i)=>{const yok=x==null||isNaN(x);return `<div><div class="cv num ${yok?'yv':x===best?'iyi':''}">${yok?'Veri yok':yazf(x,P[i])}${!yok&&x===best?`<small>En ${iyi==='az'?'düşük':'yüksek'}</small>`:''}</div>${yok||g.length<n||new Set(g).size<2?'':`<div class="bar"><i style="width:${Math.max(4,x/mx*100)}%"></i></div>`}</div>`}).join('')}</div>`};
+ if(!V&&S.cmp.length)h+=bekle;if(n<3)h+=`<a class="btn ${n?'bos':''} tam" href="#araclar" style="margin-top:16px">${n?'Bir araç daha ekle':'Araba ara'}</a>`;
+ if(n){const satir=(ad,f,yazf,iyi,deltaFn)=>{const v=P.map(f),g=v.filter(x=>x!=null&&!isNaN(x));if(!g.length||FARK&&n>1&&v.every(x=>x===v[0]))return'';const mx=Math.max(...g),mn=Math.min(...g),best=iyi&&n>1&&new Set(g).size>1&&g.length===n?(iyi==='az'?mn:mx):null;
+  const sorted=[...g].sort((a,b)=>iyi==='az'?a-b:b-a),diff=best!=null&&sorted.length>1?Math.abs(sorted[1]-sorted[0]):0;
+  const deltaTxt=diff>0&&deltaFn?deltaFn(diff):'';
+  return `<div class="cs">${ad}</div><div class="cr">${v.map((x,i)=>{const yok=x==null||isNaN(x),kazan=!yok&&x===best;return `<div><div class="cv num ${yok?'yv':kazan?'iyi':''}">${yok?'Veri yok':yazf(x,P[i])}${kazan&&deltaTxt?`<span class="cmp-delta">${esc(deltaTxt)}</span>`:kazan?`<small>En ${iyi==='az'?'düşük':'yüksek'}</small>`:''}</div>${yok||g.length<n||new Set(g).size<2?'':`<div class="bar"><i style="width:${Math.max(4,x/mx*100)}%"></i></div>`}</div>`}).join('')}</div>`};
  const metin=(ad,f)=>{const v=P.map(f);if(FARK&&n>1&&v.every(q=>q===v[0]))return'';return `<div class="cs">${ad}</div><div class="cr">${v.map(q=>`<div class="cv ${/^(Veri yok|Listede yazmıyor)$/.test(q)?'yv':''}">${q}</div>`).join('')}</div>`},li=(ad,f)=>`<div class="cs">${ad}</div><div class="cr">${P.map(p=>`<div>${f(p).map(t=>`<p class="cl">${t}</p>`).join('')||'<p class="cl">Kayıt yok</p>'}</div>`).join('')}</div>`;
- const top=p=>5*(yilYak(p)+(mtv(p)||0)+(+S.ek||0)),kb=p=>p.ks[0],ob=p=>{if(!kb(p))return null;const o=olcu(kb(p),p);return o.bil||o.cok&&Object.keys(GOVDE[kAnah(kb(p))]).length>1||!o.g&&stw(p)?null:o};
+ const top=p=>{const mv=mtv(p);return mv==null?null:5*(yilYak(p)+mv+(+S.bak||0)+(+(S.sig||S.ek)||0))},kb=p=>p.ks[0],ob=p=>{if(!kb(p))return null;const o=olcu(kb(p),p);return o.bil||o.cok&&Object.keys(GOVDE[kAnah(kb(p))]).length>1||!o.g&&stw(p)?null:o};
  if(n>1){const en=(f,b)=>{const v=P.map(f);if(v.some(x=>x==null||isNaN(x)))return null;const x=b?Math.max(...v):Math.min(...v),w=P.filter((_,i)=>v[i]===x);return w.length===1?w[0]:null},ad=p=>`<b>${p.y} ${p.mo}${P.some(q=>q!==p&&q.y===p.y&&q.mo===p.mo)?' '+esc(p.ad):''}</b>`,o=[];
   let a=en(p=>p.val);if(a){const d=P.map(p=>p.val).sort((x,y)=>x-y);o.push(`${ad(a)} en ucuzu, sıradakinden ${tl(d[1]-d[0])} az.`)}
   a=en(yilYak);if(a)o.push(`${ad(a)} yakıta en az para isteyen.`);a=en(agir);if(a)o.push(agir(a)?`${ad(a)} pahalı kronik kaydı en az olan (${agir(a)}).`:`${ad(a)} için pahalı kronik kaydı yok. Bakım faturalarını yine de iste.`);a=en(p=>ob(p)?parseInt(ob(p).V):null,1);if(a)o.push(`${ad(a)} bagajı en büyük olan.`);
-  if(o.length)h+=`<div class="not"><h3>Kısaca</h3>${ul(o,'')}</div>`;const ku=kimeUygun(P,ob);if(ku.length)h+=`<h2>Hangisi kime uygun?</h2><ul class="duz2">${ku.map(q=>`<li>${q}</li>`).join('')}</ul>`;h+=`<label class="tik"><input type="checkbox" id="fark" ${FARK?'checked':''}>Yalnız farklı olanları göster</label>`}
+  const kTxt=kiyasPaylasMetni(P);
+  if(o.length)h+=`<div class="not"><h3>Kısaca</h3>${ul(o,'')}<div class="pay-bar"><a class="pay-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(kTxt)}">WhatsApp’ta Paylaş</a><button type="button" class="pay-btn" data-kopya="kiyas">Özeti Kopyala</button></div></div>`;
+  const ku=kimeUygun(P,ob);if(ku.length)h+=`<h2>Hangisi kime uygun?</h2><ul class="duz2">${ku.map(q=>`<li>${q}</li>`).join('')}</ul>`;
+  h+=`<button type="button" class="cmp-toggle" data-fark="1" aria-pressed="${FARK}"><span>Sadece kritik farkları göster</span><span>${FARK?'Açık ✓':'Kapalı'}</span></button>`}
  h+=`<div class="cmp" style="--n:${n}"><div class="cr">${P.map(p=>kucuk(p.b,p.mo,p.y)).join('')}</div><div class="cr cb">${P.map(p=>`<a href="#${yol(p)}"><b>${p.y} ${p.mo}</b></a>`).join('')}</div><div class="cr cd">${P.map(p=>`<div><span class="s">${p.b}<br>${esc(p.ad)}</span><button class="btn bos" data-cmp="${esc(p.id)}">Çıkar</button></div>`).join('')}</div>
- ${satir('Fiyat, TL',p=>p.val,mil,'az')}${satir('Yaşlandıkça yılda yüzde kaç düşüyor?',degerK,x=>'%'+x,'az')}${metin('Motor',p=>p.e&&p.e.t?motTek(p,p.e.t).replace(/DIG-T/,'DIG‑T').replace(' / ',' /<br>'):p.motor||(p.h?p.h+' litre':'Veri yok'))}${metin('Yakıt',p=>YAK[p.f])}${metin('Vites',p=>p.s?vtYaz(vitAd(p)):'Listede yazmıyor')}${satir('Beygir',guc,x=>x,'cok')}${metin('Motor bu arabayı taşır mı?',p=>{const q=tasir(p);return q?`<span class="s${q[0]}">${q[1]}</span>`:'Veri yok'})}${satir('Tork, Nm',p=>tek(p)?.nm,x=>x,'cok')}${satir('0-100, saniye',p=>orta(tek(p)?.s),(x,p)=>ar4(tek(p).s),'az')}${satir('Boş ağırlık, kg',p=>orta(tek(p)?.kg),(x,p)=>ar4(tek(p).kg))}${metin('Kavrama',p=>{const q=kavrama(p);return q?`<span class="s${KAVACI[q.tip][0]}">${KAVAD[q.tip]}</span>${q.kod?`<br><span class="s">${q.kod}</span>`:''}`:'Veri yok'})}
- ${satir('100 km’de tahmini',tuketim,(x,p)=>birim(p),new Set(P.map(p=>p.f==='E')).size===1&&'az')}${satir('Yıllık yakıt, TL',yilYak,(v,p)=>mil(v)+(p.f==='E'?'':`<br><span class="s">litresi ${yfiy(p.f).toLocaleString('tr-TR')} TL</span>`),'az')}${metin('Vergi (MTV), 2027 tahmini',mtvYaz)}${satir('5 yıllık yakıt, vergi, ek gider, TL',top,mil,'az')}
- ${satir('Bagaj, litre',p=>ob(p)?parseInt(ob(p).V):null,x=>x,'cok')}${metin('Yakıt deposu',p=>p.f==='E'?'Elektrikli':kb(p)?kb(p).D+' litre':'Veri yok')}${satir('Uzunluk, metre',p=>ob(p)?.L,x=>ondalikk(x/100))}
+ ${satir('Fiyat, TL',p=>p.val,mil,'az',d=>mil(d)+' TL ucuz')}${satir('Yaşlandıkça yılda yüzde kaç düşüyor?',degerK,x=>'%'+x,'az',d=>`%${d} daha az kayıp`)}${metin('Motor',p=>p.e&&p.e.t?motTek(p,p.e.t).replace(/DIG-T/,'DIG‑T'):p.motor||(p.h?p.h+' litre':'Veri yok'))}${metin('Yakıt',p=>yakAd(p))}${metin('Vites',p=>p.s?vtYaz(vitAd(p)):'Listede yazmıyor')}${satir('Beygir',guc,x=>x,'cok',d=>`+${d} bg daha güçlü`)}${metin('Motor bu arabayı taşır mı?',p=>{const q=tasir(p);return q?`<span class="s${q[0]}">${q[1]}</span>`:'Veri yok'})}${satir('Tork, Nm',p=>tek(p)?.nm,x=>x,'cok',d=>`+${d} Nm daha yüksek`)}${satir('0-100, saniye',p=>orta(tek(p)?.s),(x,p)=>ar4(tek(p).s),'az',d=>`${ondalik(d)} sn daha seri`)}${satir('Boş ağırlık, kg',p=>orta(tek(p)?.kg),(x,p)=>ar4(tek(p).kg))}${metin('Kavrama',p=>{const q=kavrama(p);return q?`<span class="s${KAVACI[q.tip][0]}">${KAVAD[q.tip]}</span>${q.kod?`<br><span class="s">${q.kod}</span>`:''}`:'Veri yok'})}
+ ${satir('100 km’de tahmini',tuketim,(x,p)=>birim(p),new Set(P.map(p=>p.f==='E')).size===1&&'az',d=>`${ondalik(d)} ${P[0].f==='E'?'kWh':'lt'} az`)}${satir('Yıllık yakıt, TL',yilYak,(v,p)=>mil(v)+(p.f==='E'?'':`<br><span class="s">litresi ${yfiy(p.f).toLocaleString('tr-TR')} TL</span>`),'az',d=>`${mil(d)} TL daha az yakıt`)}${satir('Vergi (MTV), 2027 tahmini',mtv,(v,p)=>mtvYaz(p),'az',d=>`${tl(d)} daha az vergi`)}${satir('5 yıllık yakıt, vergi, ek gider, TL',top,mil,'az',d=>`${mil(d)} TL daha ekonomik`)}
+ ${satir('Bagaj, litre',p=>ob(p)?parseInt(ob(p).V):null,x=>x,'cok',d=>`+${d} lt daha geniş`)}${metin('Yakıt deposu',p=>p.f==='E'?'Elektrikli':kb(p)?kb(p).D+' litre':'Veri yok')}${satir('Uzunluk, metre',p=>ob(p)?.L,x=>ondalikk(x/100))}
  ${P.some(p=>kb(p)&&NCAP[kAnah(kb(p))])?metin('Çarpışma testi',p=>{const d=kb(p)&&NCAP[kAnah(kb(p))];return d?yildiz(d.s)+`<br><span class="s">${d.y} testi</span>`:'Veri yok'}):''}
  ${metin('Triger',triger)}${P.some(p=>p.f==='D')?metin('AdBlue',p=>p.ab!=null?ABT[p.ab]:'Yok, dizel değil'):''}
- ${li('Yaşına göre çıkabilecek masraf',p=>(alimMasraf(p,1)||[]).map(a=>`${esc(A.t[a[0]])}<br><b>${say3(a[4])} - ${say3(a[5])} TL</b>`))}${li('Bilinen sorunlar',p=>[...p.k].sort((a,b)=>C[b].s-C[a].s).map(k=>`<b class="s${C[k].s}">${SEV[C[k].s]}</b>${C[k].t}`))}${li('Artısı',p=>vitesSuz(p,[...(p.e?.arti||[]),...(kb(p)?.arti||[])]))}${li('Eksisi',p=>vitesSuz(p,[...(p.e?.eksi||[]),...(kb(p)?.eksi||[])]))}</div>
+ ${li('Yaşına göre çıkabilecek masraf',p=>(alimMasraf(p,1)||[]).map(a=>`${esc(A.t[a[0]])}<br><b>${say3(a[4])} - ${say3(a[5])} TL</b>`))}${li('Bilinen sorunlar',p=>[...p.k].sort((a,b)=>C[b].s-C[a].s).map(k=>`<b class="s${C[k].s}">${SEV[C[k].s]}</b>${C[k].t}`))}${li('Artısı',p=>dedupTxt(vitesSuz(p,[...(p.e?.arti||[]),...(kb(p)?.arti||[])])))}${li('Eksisi',p=>dedupTxt(vitesSuz(p,[...(p.e?.eksi||[]),...(kb(p)?.eksi||[])])))}</div>
  <h2>Kullanımına göre hesapla</h2>${ayar()}${n>1?`<div style="margin-top:18px">${sorBtn('Donanımlarını madde madde karşılaştır',{n:P.map(p=>`${p.y} ${p.b} ${p.mo} ${p.ad}`).join(' ile '),is:'kiyas'})}</div>`:''}`}
  ana.innerHTML=h}
 
@@ -6568,9 +6897,18 @@ const sayac=()=>{$('#kt').textContent='Karşılaştır'+(S.cmp.length?` (${S.cmp
 const yenile=()=>{const y=scrollY;rota();scrollTo(0,y)};
 addEventListener('scroll',()=>{kay.simdi=scrollY;const k=$('#kim');if(k)k.classList.toggle('ac1',$('#sk').getBoundingClientRect().top<50)},{passive:true});
 addEventListener('hashchange',ciz);addEventListener('click',e=>{if(e.target.closest('[data-pak]'))SEK.m='pak';if(e.target.closest('[data-yil]'))YILAC=1},true);
-addEventListener('scroll',e=>{const g=e.target;if(g.classList?.contains('gal')){const s=$('#gs');if(s)s.textContent=Math.round(g.scrollLeft/g.clientWidth)+1}},{passive:true,capture:true});
-addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+addEventListener('scroll',e=>{const g=e.target;if(g.classList?.contains('gal')){const idx=Math.round(g.scrollLeft/g.clientWidth);const s=$('#gs');if(s)s.textContent=idx+1;const dots=g.parentElement?.querySelectorAll('.gs-dots i');if(dots?.length)dots.forEach((d,i)=>d.classList.toggle('on',i===Math.min(idx,dots.length-1)))}},{passive:true,capture:true});
+const kopyalaMetin=t=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>duy('Karar özeti kopyalandı')).catch(()=>duy('Kopyalanamadı'));else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');duy('Karar özeti kopyalandı')}catch(_){duy('Kopyalanamadı')}ta.remove()}};
+addEventListener('click',e=>{
+ const pin=e.target.closest('[data-krk]');
+ if(pin){const b=+pin.dataset.krk;KRK_B=KRK_B===b&&b!==0?0:b;const g=$('#akm'),m=$('#alm');if(g&&m){m.innerHTML=alimYaz(tamTsb(getir(g.dataset.id)));if(KRK_B)$('#chk-list')?.scrollIntoView({behavior:'smooth',block:'nearest'})}return}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.sek)sekGit(d.sek[0],d.sek.slice(1));
+ else if(d.kr!==undefined){const it=b.closest('.kr-item'),det=it?.querySelector('.kr-det');if(it&&det){const acik=it.classList.toggle('open');det.hidden=!acik;b.setAttribute('aria-expanded',acik)}}
+ else if(d.chk){const p=d.chk.split('|'),st=p.pop(),mid=p.pop(),id=p.join('|');S.chk[id]=S.chk[id]||{};S.chk[id][mid]=S.chk[id][mid]===st?'':st;yaz();const m=$('#alm');if(m)m.innerHTML=alimYaz(tamTsb(getir(id)))}
+ else if(d.mod){S.mod=d.mod;yaz();document.querySelectorAll('.ml-mod button').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.mod===S.mod));const m=$('#mal');if(m&&sonYol.startsWith('p/'))m.innerHTML=mal(tamTsb(getir(decodeURIComponent(sonYol.slice(2)))))}
+ else if(d.fark){FARK=!FARK;const t=scrollY;karsilastir();scrollTo(0,t)}
+ else if(d.kopya){if(d.kopya==='arac'){const x=getir(d.id);if(x)kopyalaMetin(aracPaylasMetni(tamTsb(x)))}else if(d.kopya==='kiyas'){const P=S.cmp.map(getir).filter(Boolean).map(tamTsb);if(P.length)kopyalaMetin(kiyasPaylasMetni(P))}}
  else if(d.km){const g=$('#akm');kmYaz(d.km[0]==='='?+d.km.slice(1):Math.max(1000,alimKm(getir(g.dataset.id))+ +d.km))}
  else if(d.tur){TURS=d.tur;$('#tur').innerHTML=turL()}
  else if(d.but){S.bt.max=+d.but;yaz();location.hash='butce'}
@@ -6584,20 +6922,24 @@ addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;con
  else if(d.sor){if(calis)return duy('Önce süren araştırma bitsin.');S.sor={b:'',n:'',y:'',p:'',is:'tam',ek:'',...JSON.parse(d.sor)};S.sor.y=String(S.sor.y);sonuc=null;yaz();kay.sor=0;location.hash='sor';if(aiDurum==='var')setTimeout(()=>{if(sonYol==='sor'&&!calis){calistir();$('#cik').scrollIntoView()}},120);else if(aiDurum==='yok')window.open(gYol(),'_blank','noopener')}
  else if(d.rap){if(calis)return duy('Önce süren araştırma bitsin.');sonuc=S.rap[+d.rap];cikti();$('#cik').scrollIntoView()}
 });
+addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-krk]')){e.preventDefault();e.target.closest('[data-krk]').click()}});
 addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='sf')calistir()});
 let gec;const boy=()=>document.documentElement.classList.toggle('buyuk',!!S.buyuk);
 addEventListener('input',e=>{const x=e.target,i=x.id;
  if(i==='q'){S.q=x.value;clearTimeout(gec);gec=setTimeout(liste,180)}
  else if(/^b-/.test(i)){const k=i.slice(2);S.bt[k]=k==='k'?x.checked:k==='max'||k==='y'?+x.value||0:x.value;clearTimeout(gec);gec=setTimeout(bliste,250)}
  else if(/^s-/.test(i))S.sor[i.slice(2)]=x.value;
- else if(i==='fark'){FARK=x.checked;const t=scrollY;karsilastir();scrollTo(0,t)}else if(i==='akm'){const v=+x.value.replace(/\D/g,'')||0;x.value=v?say(v):'';kmYaz(v,1)}
+ else if(i==='fark'){FARK=x.checked;const t=scrollY;karsilastir();scrollTo(0,t)}
+ else if(i==='akm'){const v=+x.value.replace(/\D/g,'')||0;x.value=v?say(v):'';kmYaz(v,1)}
+ else if(i==='km-sl'){kmYaz(+x.value||0,0)}
+ else if(i==='km-m-sl'){S.km=+x.value||0;const kEl=$('#km'),kv=$('#km-m-val');if(kEl)kEl.value=S.km;if(kv)kv.textContent=say(S.km)+' km';const m=$('#mal');if(m&&sonYol.startsWith('p/'))m.innerHTML=mal(tamTsb(getir(decodeURIComponent(sonYol.slice(2)))))}
  else if(x.dataset.not){const f=S.fav.find(f=>f.id===x.dataset.not);if(f)f.not=x.value}
- else if(['km','ek','tk'].includes(i)||x.dataset.yf){const v=Math.max(0,parseFloat(x.value)||0);if(x.dataset.yf)S.yf[x.dataset.yf]=v;else if(i==='tk'){if(v)S.tk[x.dataset.id]=v;else delete S.tk[x.dataset.id]}else S[i]=v;const m=$('#mal');if(m)m.innerHTML=mal(getir(decodeURIComponent(sonYol.slice(2))))}
+ else if(['km','ek','bak','sig','tk'].includes(i)||x.dataset.yf){const v=Math.max(0,parseFloat(x.value)||0);if(x.dataset.yf)S.yf[x.dataset.yf]=v;else if(i==='tk'){if(v)S.tk[x.dataset.id]=v;else delete S.tk[x.dataset.id]}else{S[i]=v;if(i==='sig')S.ek=0;if(i==='km'){const sl=$('#km-m-sl'),kv=$('#km-m-val');if(sl)sl.value=Math.min(40000,v);if(kv)kv.textContent=say(v)+' km'}}const m=$('#mal');if(m&&sonYol.startsWith('p/'))m.innerHTML=mal(tamTsb(getir(decodeURIComponent(sonYol.slice(2)))))}
  yaz()});
-addEventListener('change',e=>{const x=e.target;if(sonYol==='karsilastir'&&(x.id==='km'||x.id==='ek'||x.dataset.yf))yenile()});
+addEventListener('change',e=>{const x=e.target;if(sonYol==='karsilastir'&&(['km','ek','bak','sig'].includes(x.id)||x.dataset.yf))yenile()});
 
-function basla(v){const o=v&&v.S?v.S:oku(),eski=!o.bt;S={...VARS,...o,bt:{...VARS.bt,...o.bt},yf:{...VARS.yf,...o.yf},sor:{...VARS.sor,...o.sor},rap:Array.isArray(o.rap)?o.rap:[],fav:Array.isArray(o.fav)?o.fav:[],tk:o.tk||{},son:Array.isArray(o.son)?o.son:[]};boy();if(eski)S.cmp=[];S.cmp=(Array.isArray(S.cmp)?S.cmp:[]).slice(0,3);if(v&&v.sonuc)sonuc=v.sonuc;ciz();
- Promise.all([fetch('v.json').then(r=>r.json()),fetch('foto.json').then(r=>r.json()).catch(()=>F),fetch('ariza.json').then(r=>r.json()).catch(()=>null)]).then(([a,f,z])=>{V=a;F=f;A=z;for(const b in V)for(const m in V[b])for(const r of V[b][m])IDX.push([b,m,r,nrm(b+' '+m+' '+r[0])]);yenile()}).catch(()=>duy('Veriler yüklenemedi. İnterneti kontrol edip yeniden aç.'))}
+function basla(v){const o=v&&v.S?v.S:oku(),eski=!o.bt;S={...VARS,...o,bt:{...VARS.bt,...o.bt},yf:{...VARS.yf,...o.yf},sor:{...VARS.sor,...o.sor},chk:o.chk&&typeof o.chk==='object'?o.chk:{},rap:Array.isArray(o.rap)?o.rap:[],fav:Array.isArray(o.fav)?o.fav:[],tk:o.tk||{},son:Array.isArray(o.son)?o.son:[]};if(!S.sig&&S.ek){S.sig=S.ek;S.ek=0}boy();if(eski)S.cmp=[];S.cmp=(Array.isArray(S.cmp)?S.cmp:[]).slice(0,3);if(v&&v.sonuc)sonuc=v.sonuc;ciz();
+ Promise.all([fetch('v.json').then(r=>r.json()),fetch('foto.json').then(r=>r.json()).catch(()=>F),fetch('ariza.json').then(r=>r.json()).catch(()=>null),fetch('data/verified/provenance_index.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,f,z,pv])=>{V=a;F=f;A=z;PROV=pv;for(const b in V)for(const m in V[b])for(const r of V[b][m])IDX.push([b,m,r,nrm(b+' '+m+' '+r[0])]);yenile()}).catch(()=>duy('Veriler yüklenemedi. İnterneti kontrol edip yeniden aç.'))}
 window.claude?.hot?.snapshot?.(()=>({S,sonuc}));
 window.claude?.hot?.ready?window.claude.hot.ready(basla):basla(window.claude?.hot?.data??{});
 (async()=>{try{const s=window.claude?.use?await window.claude.use('sample'):null;if(s&&(await s.limits()).webSearch){AI=s;aiDurum='var'}else aiDurum='yok'}catch(e){aiDurum='yok'}if(aiDurum==='yok'&&gAnah()){AI=NEON;aiDurum='var'}if(!calis)durum()})();

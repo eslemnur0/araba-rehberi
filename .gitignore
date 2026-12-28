@@ -1,0 +1,3 @@
+# Karantina / staging ham çıktıları `npm run ingest` ile üretilir
+data/staging/*.json
+node_modules/

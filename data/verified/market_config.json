@@ -1,0 +1,100 @@
+{
+  "fuel_prices_tl": {
+    "B": 77.4,
+    "D": 89.2,
+    "L": 46.5,
+    "E": 5,
+    "city": "İstanbul Avrupa",
+    "provenance": {
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "source_name": "EPDK Akaryakıt Tavan / Pompa Fiyat İzleme",
+          "source_type": "EPDK",
+          "ref": "https://www.epdk.gov.tr/",
+          "fetched_at": "2026-12-28"
+        },
+        {
+          "source_name": "İstanbul Avrupa Dağıtım Pompa Ortalaması (28.12.2026)",
+          "source_type": "SERVICE_TR",
+          "ref": "https://www.opet.com.tr/akaryakit-fiyatlari",
+          "fetched_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "ttl_days": 7,
+      "note": "Benzin/Motorin/LPG EPDK + dağıtım verisiyle teyitli; elektrik (E: 5 TL/kWh) kullanıcıca değiştirilebilir örnek ev/AC birimidir."
+    }
+  },
+  "mtv_2027_estimate": {
+    "ydo_percent": 27.83,
+    "ev_discount_ratio": 0.25,
+    "base_tariff_year": 2026,
+    "provenance": {
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "source_name": "GİB 58 Seri No.lu MTV Genel Tebliği (2026 Tarifesi)",
+          "source_type": "GIB",
+          "ref": "Resmi Gazete 33124 (5. Mükerrer) 31.12.2025",
+          "fetched_at": "2026-12-28"
+        },
+        {
+          "source_name": "GİB 599 Sıra No.lu VUK Genel Tebliği (2026 YDO %27,83)",
+          "source_type": "GIB",
+          "ref": "Resmi Gazete 33440 24.11.2026",
+          "fetched_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "ttl_days": 365,
+      "note": "2027 kesin MTV tebliği henüz yayımlanmadığından 2026 tarifesi × %27,83 YDO tahminidir."
+    }
+  },
+  "tsb_snapshot": {
+    "period_label": "Aralık 2026",
+    "package_count": 12721,
+    "brand_count": 65,
+    "model_count": 631,
+    "provenance": {
+      "status": "SINGLE_SOURCE",
+      "sources": [
+        {
+          "source_name": "Türkiye Sigorta Birliği (TSB) Aralık 2026 Kasko Değer Listesi",
+          "source_type": "TSB",
+          "ref": "https://www.tsb.org.tr/tr/kasko-deger-listesi",
+          "fetched_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "ttl_days": 35,
+      "note": "TSB Kasko Değer Listesi tek resmî sektör otoritesi yayınıdır."
+    }
+  },
+  "tnb_transfer_fee": {
+    "proportional_rate_per_thousand": 2,
+    "min_fee_tl": 1000,
+    "base_year": 2026,
+    "law_ref": "7566 s. Kanun (492 s. Harçlar Kanunu)",
+    "provenance": {
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "source_name": "7566 Sayılı Kanun / 492 Sayılı Harçlar Kanunu (01.01.2026)",
+          "source_type": "TNB",
+          "ref": "Resmi Gazete 7566 s. Kanun",
+          "fetched_at": "2026-12-28"
+        },
+        {
+          "source_name": "Türkiye Noterler Birliği 2026 Araç Satış ve Devir Harcı Uygulaması",
+          "source_type": "TNB",
+          "ref": "https://portal.tnb.org.tr/",
+          "fetched_at": "2026-12-28"
+        }
+      ],
+      "verified_at": "2026-12-28",
+      "ttl_days": 365,
+      "note": "Bireysel araç satış/devirlerinde satış bedelinin binde 2 (%0,2) nispi harcı, asgari 1.000 TL (ruhsat ve noter hizmet bedeli hariç)."
+    }
+  }
+}
