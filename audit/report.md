@@ -1,7 +1,7 @@
 # Veri Denetim ve Doğrulama Raporu
 
-- **Denetim zamanı:** 2026-12-28T13:07:28.561Z
-- **Staging SHA-256:** `e82f75f5d6d92811...`
+- **Denetim zamanı:** 2026-12-28T13:19:32.620Z
+- **Staging SHA-256:** `7286d12def6a712b...`
 - **Şema doğrulaması (`schema/vehicle.schema.json`):** GEÇTİ (0 hata)
 - **Kritik bloklayıcı hata:** 0
 
